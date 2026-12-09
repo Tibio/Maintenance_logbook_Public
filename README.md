@@ -6,7 +6,7 @@ Letecká technika nie je v kóde, je v databáze: pridáva, archivuje a maže sa
 > Tento verejný repozitár obsahuje len popis projektu (README) a licenciu. Zdrojové kódy, testy a interná dokumentácia sú v súkromnom repozitári.
 
 ## Stav projektu (9. 12. 2026)
-- **Aktuálna verzia 0.54.4** (build a testy potvrdené).
+- **Aktuálna verzia 0.61.0** (build a testy potvrdené).
 - **Platforma:** jeden súbor `MaintenanceLogbook.exe`, .NET Framework 4.8 x64, WinForms, SQLite zo System32 (`winsqlite3.dll`), bez knižníc tretích strán a bez sieťovej komunikácie (okrem zdieľaného disku).
 - **Databáza je lokálna** (per účet Windows, WAL); kópia sa synchronizuje cez zdieľaný disk medzi 2–3 PC (prevzatie novšej kópie, zápis počas práce na pozadí, konflikt sa uloží bokom). Databáza priamo na sieťovom disku sa nepoužíva.
 - **Bezpečnosť:** audit log len na pridávanie, oprávnenia kontrolované aj v dátovej vrstve, kópie DB na share zakryté, ochrana databázy v pokoji organizačne (celodiskové šifrovanie, práva NTFS). Podpis exe je odložený (chýba certifikát).
@@ -18,12 +18,14 @@ Letecká technika nie je v kóde, je v databáze: pridáva, archivuje a maže sa
 | **Fleet overview** | Prehľad všetkej leteckej techniky: trupové číslo, sériové číslo (SN), typ a verzia, **stav prevádzkyschopnosti** (SERVICEABLE / LIMITED / UNSERVICEABLE), nálet, zvyšok do PMS a PMI, Next PMD, vybavenie (Installed / Not installed), crew chief; farebné upozornenie na blížiace sa termíny. Dôvody stavu ukazuje okno Aircraft info. |
 | **Operations – Flight log** | Denník letov: dátum, počet letov, nálet, priebežný súčet letov a náletu, štarty a hodiny APU, pristátia, štarty motorov, TGT / MARGIN ako čísla, technik. |
 | **Operations – Maintenance records** | Záznamy porúch a údržby, uzavretie poruchy (Close fault), **odklad poruchy podľa MEL** (Defer – kategória, termín dátumom a / alebo náletom), história záznamu, technik (PID). |
-| **Inspections** | Prehliadky podľa dátumu, hodín, špeciálne prehliadky, batérie a Due list; zostatok do termínu s farbami, tolerancie +/−, dvojité limity (hodiny aj kalendár), vykonanie tlačidlom Complete s históriou a upozornením na predčasné vykonanie; **Forecast** termínov celej flotily na 30 / 60 / 90 dní podľa priemerného náletu. |
-| **Components** | Výmeny komponentov a Hoist (cykly). |
+| **Operations – Flight log: Add multiple** | Hromadné zadanie letov: tabuľka (riadok = let), vloženie riadkov skopírovaných z Excelu, import zo súboru .xlsx podľa vzoru; kontrola ako pri jednom lete, varovanie pri dátume v budúcnosti a duplicitnom lete, uloženie všetkého naraz. |
+| **Inspections** | Prehliadky podľa dátumu, hodín, špeciálne prehliadky, batérie a SAF / AWR; zostatok do termínu s farbami, tolerancie +/−, dvojité limity (hodiny aj kalendár), vykonanie tlačidlom Complete s históriou a upozornením na predčasné vykonanie. SAF / AWR: druhy správ AWR, SOF, ASAM, AMAM, AD, SB z číselníka. |
+| **Components** | Výmeny komponentov a Hoist (cykly); nastavenie vybavenia HOIST / IAFTS / FRIESBAR (Installed / Not installed). |
+| **Reports** | Formátované **hlásenia** na tlač / PDF (stav lietadla, prehľad za obdobie, plnenie prehliadok, stav flotily); Due list; **Forecast** termínov celej flotily na 30 / 60 / 90 dní podľa priemerného náletu. |
 | **Schedules** | PMD (platnosť 7 dní vrátane času) / PMI / PMS, HIT, história ENG / APU. |
-| **Records** | Kalibrácie, referencie, SAF / AWR (druhy správ AWR, SOF, ASAM, AMAM z číselníka), Journal, šablóna prehliadok, zoznam kódov (Code lists vrátane AWR types a Deferral categories). |
+| **Records** | Kalibrácie, referencie, Journal, šablóna prehliadok, zoznam kódov (Code lists vrátane AWR types a Deferral categories). |
 | **Administration** | Letecká technika (typy, verzie, pridanie, archivácia), používatelia a roly, audit log, Data transfer (export / import databázy cez Excel, import pôvodnej `.mdb`), **Verify database** (kontrola integrity a schémy). |
-| **Ďalšie** | Settings v záložkách, záznam chýb (fault log), export do CSV a PDF, tlač, návod (Guide / F1), slovenské a anglické UI, automatické odhlásenie po nečinnosti, zálohy, indikátor stavu databázy a zdieľaného disku, okná s meniteľnou veľkosťou. |
+| **Ďalšie** | Settings v záložkách, záznam chýb (fault log), export do CSV a PDF, tlač, návod (Guide / F1), slovenské a anglické UI, automatické odhlásenie po nečinnosti, zálohy, indikátor stavu databázy a zdieľaného disku, okná s meniteľnou veľkosťou, **tmavý režim** (Settings alebo tlačidlá slniečko / mesiac), oznámenie novšej verzie aplikácie na inom PC. |
 
 Osoby (crew chief, technik, PID) sa vyberajú zo zoznamu používateľov (user name veľkými písmenami).
 
@@ -56,15 +58,17 @@ Osoby (crew chief, technik, PID) sa vyberajú zo zoznamu používateľov (user n
 | 0.52 | **Stav prevádzkyschopnosti lietadla** (RED X, CIRCLED RED X, položky po termíne, neplatné PMD); PMD platí 7 dní vrátane času. |
 | 0.53 | **MEL / odklady porúch:** kategórie s limitom v dňoch (A, B 3, C 10, D 120 – upraviteľné), termín dátumom a / alebo náletom; platný odklad = LIMITED, prekročený = UNSERVICEABLE. |
 | 0.54 | Odklad v samostatnom okne (tlačidlo Defer); všetky okná s meniteľnou veľkosťou a maximalizáciou (okrem prihlásenia). |
+| 0.55 | **AD / SB** ako druhy správ v SAF / AWR. |
+| 0.56 | **PDF hlásenia** – stránka Reports so štyrmi hláseniami (stav lietadla, prehľad za obdobie, plnenie prehliadok, stav flotily). |
+| 0.57 | **Hromadné zadanie letov** (Add multiple, vloženie z Excelu, import .xlsx a vzor). |
+| 0.58 | **Kontrola aktualizácie** – oznámenie, že iný PC používa novšiu verziu aplikácie (cez kópiu na zdieľanom disku; nič sa nesťahuje). |
+| 0.59–0.60 | **Tmavý režim** (Settings > Appearance; tlačidlá slniečko / mesiac v hlavnom a prihlasovacom okne). Tlač a PDF ostávajú svetlé. |
+| 0.61 | Usporiadanie bočného panela (SAF / AWR v Inspections, Due list a Forecast v Reports), Installed / Not installed na stránke Hoist. |
 
 ## Plán ďalšej práce
-1. Životnosť komponentov (LLP / TBO / TSN / CSN).
-2. AD/SB ako druhy správ v SAF / AWR (rovnaká kategória ako SOF, ASAM, AMAM).
-3. PDF reporty (formátované zostavy), upozornenia pri štarte, hromadné zadanie letov.
-4. Kontrola aktualizácie exe, tmavý režim.
-5. Refaktoring kódu (rozdelenie veľkých tried, jednotná generická tabuľka).
+1. Refaktoring kódu (rozdelenie veľkých tried, synchronizácia ako inštancia, jednotná generická tabuľka).
 
-Návrh bez implementácie: prílohy k záznamom (sken protokolu, foto poruchy, PDF).
+Návrh bez implementácie: prílohy k záznamom (sken protokolu, foto poruchy, PDF). Odložené: životnosť komponentov (LLP / TBO / TSN / CSN), upozornenia pri štarte.
 
 ## Známe obmedzenia
 - Exe nie je podpísané (certifikát zatiaľ nie je).
