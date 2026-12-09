@@ -6,7 +6,7 @@ Letecká technika nie je v kóde, je v databáze: pridáva, archivuje a maže sa
 > Tento verejný repozitár obsahuje len popis projektu (README) a licenciu. Zdrojové kódy, testy a interná dokumentácia sú v súkromnom repozitári.
 
 ## Stav projektu (9. 12. 2026)
-- **Aktuálna verzia 0.61.0** (build a testy potvrdené).
+- **Aktuálna verzia 0.62** (build a testy potvrdené).
 - **Platforma:** jeden súbor `MaintenanceLogbook.exe`, .NET Framework 4.8 x64, WinForms, SQLite zo System32 (`winsqlite3.dll`), bez knižníc tretích strán a bez sieťovej komunikácie (okrem zdieľaného disku).
 - **Databáza je lokálna** (per účet Windows, WAL); kópia sa synchronizuje cez zdieľaný disk medzi 2–3 PC (prevzatie novšej kópie, zápis počas práce na pozadí, konflikt sa uloží bokom). Databáza priamo na sieťovom disku sa nepoužíva.
 - **Bezpečnosť:** audit log len na pridávanie, oprávnenia kontrolované aj v dátovej vrstve, kópie DB na share zakryté, ochrana databázy v pokoji organizačne (celodiskové šifrovanie, práva NTFS). Podpis exe je odložený (chýba certifikát).
@@ -25,7 +25,7 @@ Letecká technika nie je v kóde, je v databáze: pridáva, archivuje a maže sa
 | **Schedules** | PMD (platnosť 7 dní vrátane času) / PMI / PMS, HIT, história ENG / APU. |
 | **Records** | Kalibrácie, referencie, Journal, šablóna prehliadok, zoznam kódov (Code lists vrátane AWR types a Deferral categories). |
 | **Administration** | Letecká technika (typy, verzie, pridanie, archivácia), používatelia a roly, audit log, Data transfer (export / import databázy cez Excel, import pôvodnej `.mdb`), **Verify database** (kontrola integrity a schémy). |
-| **Ďalšie** | Settings v záložkách, záznam chýb (fault log), export do CSV a PDF, tlač, návod (Guide / F1), slovenské a anglické UI, automatické odhlásenie po nečinnosti, zálohy, indikátor stavu databázy a zdieľaného disku, okná s meniteľnou veľkosťou, **tmavý režim** (Settings alebo tlačidlá slniečko / mesiac), oznámenie novšej verzie aplikácie na inom PC. |
+| **Ďalšie** | Settings v záložkách, záznam chýb (fault log), export do CSV a PDF, tlač, návod (Guide / F1), slovenské a anglické UI, automatické odhlásenie po nečinnosti, zálohy, indikátor stavu databázy a zdieľaného disku, okná s meniteľnou veľkosťou, **tmavý režim** (Settings alebo tlačidlá slniečko / mesiac), oznámenie novšej verzie aplikácie na inom PC, **demo databáza** s fiktívnymi údajmi pre beta testerov. |
 
 Osoby (crew chief, technik, PID) sa vyberajú zo zoznamu používateľov (user name veľkými písmenami).
 
@@ -64,6 +64,7 @@ Osoby (crew chief, technik, PID) sa vyberajú zo zoznamu používateľov (user n
 | 0.58 | **Kontrola aktualizácie** – oznámenie, že iný PC používa novšiu verziu aplikácie (cez kópiu na zdieľanom disku; nič sa nesťahuje). |
 | 0.59–0.60 | **Tmavý režim** (Settings > Appearance; tlačidlá slniečko / mesiac v hlavnom a prihlasovacom okne). Tlač a PDF ostávajú svetlé. |
 | 0.61 | Usporiadanie bočného panela (SAF / AWR v Inspections, Due list a Forecast v Reports), Installed / Not installed na stránke Hoist. |
+| 0.62 | **Demo databáza pre beta testerov** – generátor fiktívnych údajov (10 lietadiel, lety, 50 záznamov údržby na lietadlo, výmeny komponentov, montáž / demontáž vybavenia, prehliadky, SAF / AWR, demo používatelia pre každú rolu), aby sa na testovanie nemusela posielať skutočná databáza. |
 
 ## Plán ďalšej práce
 1. Refaktoring kódu (rozdelenie veľkých tried, synchronizácia ako inštancia, jednotná generická tabuľka).
