@@ -77,5 +77,5 @@ Návrh bez implementácie: prílohy k záznamom (sken protokolu, foto poruchy, P
 ## Známe obmedzenia
 - Exe nie je podpísané (certifikát zatiaľ nie je).
 - DPI „system aware“ – pri presune okna medzi monitormi s rôznym DPI sa neprepočíta.
-- Zabudnuté heslo databázy sa nedá obnoviť – treba ho mať bezpečne zapísané.
+- Heslo databázy sa neukladá – bez neho (alebo bez technického kľúča z PC, ktoré databázu už otvára) sa databáza na novom PC neotvorí; treba ho mať bezpečne zapísané.
 - Súčasná práca viacerých klientov nie je chránená zámkom, len upozornením a automatickou synchronizáciou.
