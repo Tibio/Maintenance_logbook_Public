@@ -6,7 +6,7 @@ Letecká technika nie je v kóde, je v databáze: pridáva, archivuje a maže sa
 > Tento verejný repozitár obsahuje len popis projektu (README) a licenciu. Zdrojové kódy, testy a interná dokumentácia sú v súkromnom repozitári.
 
 ## Stav projektu (10. 12. 2026)
-- **Aktuálna verzia 0.67.4** (build a testy potvrdené).
+- **Aktuálna verzia 0.78.1** (build a testy potvrdené).
 - **Platforma:** jeden súbor `MaintenanceLogbook.exe`, .NET Framework 4.8 x64, WinForms, SQLite zo System32 (`winsqlite3.dll`), bez knižníc tretích strán a bez sieťovej komunikácie (okrem zdieľaného disku).
 - **Databáza je lokálna** (per účet Windows, WAL); kópia sa synchronizuje cez zdieľaný disk medzi 2–3 PC (prevzatie novšej kópie, zápis počas práce na pozadí, konflikt sa uloží bokom). Databáza priamo na sieťovom disku sa nepoužíva.
 - **Bezpečnosť:** databáza je **šifrovaná** (AES-256 s kontrolou integrity; súbor na disku aj kópie na share a zálohy, počas práce sa databáza drží v pamäti), prístup chráni **heslo databázy**, audit log len na pridávanie, oprávnenia kontrolované aj v dátovej vrstve. Podpis exe je odložený (chýba certifikát).
@@ -19,12 +19,13 @@ Letecká technika nie je v kóde, je v databáze: pridáva, archivuje a maže sa
 | **Operations – Flight log** | Denník letov: dátum, počet letov, nálet, priebežný súčet letov a náletu, štarty a hodiny APU, pristátia, štarty motorov, TGT / MARGIN ako čísla, technik. |
 | **Operations – Maintenance records** | Záznamy porúch a údržby, uzavretie poruchy (Close fault), **odklad poruchy podľa MEL** (Defer – kategória, termín dátumom a / alebo náletom), história záznamu, technik (PID). |
 | **Operations – Flight log: Add multiple** | Hromadné zadanie letov: tabuľka (riadok = let), vloženie riadkov skopírovaných z Excelu, import zo súboru .xlsx podľa vzoru; kontrola ako pri jednom lete, varovanie pri dátume v budúcnosti a duplicitnom lete, uloženie všetkého naraz. |
-| **Inspections** | Prehliadky podľa dátumu, hodín, špeciálne prehliadky, batérie a SAF / AWR; zostatok do termínu s farbami, tolerancie +/−, dvojité limity (hodiny aj kalendár), vykonanie tlačidlom Complete s históriou a upozornením na predčasné vykonanie. SAF / AWR: druhy správ AWR, SOF, ASAM, AMAM, AD, SB z číselníka. |
+| **Inspections** | **Planned inspections** – jedna tabuľka plánovaných prác (podľa hodín, podľa dní aj kombinované – Combi) s filtrom typu, zostatok do termínu v jednom stĺpci s farbami, tolerancie +/−, dvojité limity (hodiny aj kalendár), vykonanie tlačidlom Complete s históriou a upozornením na predčasné vykonanie; špeciálne prehliadky a batérie. **SOF / AMAM / ASAM** – správy vytvorené zo šablóny pre každé lietadlo zvlášť, filter Open / Closed / All, vykonané správy ostávajú v zozname ako história. |
 | **Components** | Výmeny komponentov a Hoist (cykly); nastavenie vybavenia HOIST / IAFTS / FRIESBAR (Installed / Not installed). |
 | **Reports** | Formátované **hlásenia** na tlač / PDF (stav lietadla, prehľad za obdobie, plnenie prehliadok, stav flotily); Due list; **Forecast** termínov celej flotily na 30 / 60 / 90 dní podľa priemerného náletu. |
-| **Schedules** | PMD (platnosť 7 dní vrátane času) / PMI / PMS, HIT, história ENG / APU. |
-| **Records** | Kalibrácie, referencie, Journal, šablóna prehliadok, zoznam kódov (Code lists vrátane AWR types a Deferral categories). |
-| **Administration** | Letecká technika (typy, verzie, pridanie, archivácia), používatelia a roly, audit log, Data transfer (export / import databázy cez Excel s kontrolou všetkých hárkov, import pôvodnej `.mdb` s kontrolou hodnôt; zoznam chýb sa dá uložiť do textového súboru), **Verify database** (kontrola integrity a schémy). |
+| **Schedules** | PMD (povinný čas, platnosť 7 dní vrátane času, dvaja technici) / PMI / PMS, HIT, história ENG / APU. |
+| **Templates** | Šablóna prehliadok (pre každú verziu leteckej techniky) a šablóna správ SOF / AMAM / ASAM (druh správy, číslo, evidenčné číslo, popis, dátum prijatia a termín; správa sa pridá všetkým lietadlám verzie naraz); tlačidlo „Aktualizovať na lietadlách“. Šablóna prác je zatiaľ prázdna. |
+| **Records** | Kalibrácie, referencie, Journal, zoznam kódov (Code lists vrátane AWR types a Deferral categories). |
+| **Administration** | Letecká technika (typy, verzie, pridanie, archivácia), používatelia a roly, audit log, Data transfer (export / import databázy cez Excel s kontrolou všetkých hárkov, export / import kópie súboru databázy, import pôvodnej `.mdb` s kontrolou hodnôt, export / import šablóny plánovaných prác a prázdny vzor na nahrávanie nových prác; zoznam chýb sa dá uložiť do textového súboru), **Verify database** (kontrola integrity a schémy). |
 | **Ďalšie** | Settings v záložkách, záznam chýb (fault log), export do CSV a PDF, tlač, návod (Guide / F1), slovenské a anglické UI, automatické odhlásenie po nečinnosti, zálohy, indikátor stavu databázy a zdieľaného disku, okná s meniteľnou veľkosťou, **tmavý režim** (Settings alebo tlačidlá slniečko / mesiac), oznámenie novšej verzie aplikácie na inom PC, **demo databáza** s fiktívnymi údajmi pre beta testerov, **šifrovanie databázy heslom** (zmena hesla, zobrazenie technického kľúča). |
 
 Osoby (crew chief, technik, PID) sa vyberajú zo zoznamu používateľov (user name veľkými písmenami).
@@ -69,8 +70,16 @@ Osoby (crew chief, technik, PID) sa vyberajú zo zoznamu používateľov (user n
 | 0.66 | **Zmena kľúča databázy** (aj s novou kópiou na zdieľanom disku pre ostatné PC); nové usporiadanie prihlasovacieho okna. |
 | 0.67 | **Heslo databázy** namiesto dlhého technického kľúča (min. 8 znakov, aspoň jedno písmeno, číslica a špeciálny znak; podmienky sa vyhodnocujú priamo v okne). Import z Excelu kontroluje všetky hárky naraz a uvádza nájdenú chybnú hodnotu; náhľad importu sa dá uložiť do textového súboru. Import pôvodnej `.mdb` kontroluje číselné hodnoty a priraďuje stĺpce podľa názvov (aj pri inom poradí stĺpcov v tabuľkách). |
 
+| 0.68 | Podnety testera: zmrazený stĺpec trupového čísla vo Fleet overview, výraznejšie označená platná hodnota Hoist events, stránka SAF / AWR premenovaná na SOF / AMAM / ASAM. |
+| 0.69 | **PMD:** zrušený stĺpec „PMD Next date“, čas je povinný, stĺpce Technician 1 / Technician 2, výber technika v okne Add, oznam s vypočítanou platnosťou (Valid until). |
+| 0.70–0.71 | **Planned inspections:** tabuľky prehliadok podľa dátumu a podľa hodín zlúčené do jednej tabuľky s filtrom (All / Hours / Days / Combi), usporiadanie podľa karty Rem.Pot (jeden riadok = jeden limit, zostatok v jednom stĺpci). |
+| 0.72 | Nový oddiel **Templates** (šablóna prehliadok presunutá z Records, šablóna SOF / AMAM / ASAM, šablóna prác). |
+| 0.73–0.75 | **SOF / AMAM / ASAM zo šablóny:** správa s termínom sa pridá všetkým lietadlám verzie naraz, na karte SOF / AMAM / ASAM sa vedie pre každé lietadlo zvlášť (Open / Closed / All, Complete, Reopen), vykonané ostávajú ako história; stĺpce Druh správy, Č. prehl., Ev. číslo, Popis, Prijaté, Splatné dňa, Vykonal. |
+| 0.76–0.77 | **Data transfer:** export a import šablóny plánovaných prác, prázdny vzor na nahrávanie nových prác. |
+| 0.78 | Funkcie Data transfer premenované (EXPORT_DB_XLSX, IMPORT_DB_XLSX, IMPORT_MDB_DB, EXPORT_PLAN_TEMPLATE, IMPORT_PLAN_TEMPLATE, …); nové **EXPORT_DB** a **IMPORT_DB** (kópia súboru databázy); tlačidlo Reopen na karte SOF / AMAM / ASAM. |
+
 ## Plán ďalšej práce
-Šifrovanie databázy heslom je dokončené a overené (0.63–0.67). Ďalšie funkcie podľa podnetov testerov.
+Šifrovanie databázy heslom je dokončené a overené (0.63–0.67); zjednotenie plánovaných prác a šablón dokončené (0.70–0.78). Ďalšie funkcie podľa podnetov testerov (napr. šablóna prác).
 
 Návrh bez implementácie: prílohy k záznamom (sken protokolu, foto poruchy, PDF). Odložené: životnosť komponentov (LLP / TBO / TSN / CSN), upozornenia pri štarte.
 
