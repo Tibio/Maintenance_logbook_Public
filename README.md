@@ -6,7 +6,7 @@ Letecká technika nie je v kóde, je v databáze: pridáva, archivuje a maže sa
 > Tento verejný repozitár obsahuje len popis projektu (README) a licenciu. Zdrojové kódy, testy a interná dokumentácia sú v súkromnom repozitári.
 
 ## Stav projektu (10. 12. 2026)
-- **Aktuálna verzia 0.78.1** (build a testy potvrdené).
+- **Aktuálna verzia 0.79.1** (build a testy potvrdené).
 - **Platforma:** jeden súbor `MaintenanceLogbook.exe`, .NET Framework 4.8 x64, WinForms, SQLite zo System32 (`winsqlite3.dll`), bez knižníc tretích strán a bez sieťovej komunikácie (okrem zdieľaného disku).
 - **Databáza je lokálna** (per účet Windows, WAL); kópia sa synchronizuje cez zdieľaný disk medzi 2–3 PC (prevzatie novšej kópie, zápis počas práce na pozadí, konflikt sa uloží bokom). Databáza priamo na sieťovom disku sa nepoužíva.
 - **Bezpečnosť:** databáza je **šifrovaná** (AES-256 s kontrolou integrity; súbor na disku aj kópie na share a zálohy, počas práce sa databáza drží v pamäti), prístup chráni **heslo databázy**, audit log len na pridávanie, oprávnenia kontrolované aj v dátovej vrstve. Podpis exe je odložený (chýba certifikát).
@@ -19,7 +19,7 @@ Letecká technika nie je v kóde, je v databáze: pridáva, archivuje a maže sa
 | **Operations – Flight log** | Denník letov: dátum, počet letov, nálet, priebežný súčet letov a náletu, štarty a hodiny APU, pristátia, štarty motorov, TGT / MARGIN ako čísla, technik. |
 | **Operations – Maintenance records** | Záznamy porúch a údržby, uzavretie poruchy (Close fault), **odklad poruchy podľa MEL** (Defer – kategória, termín dátumom a / alebo náletom), história záznamu, technik (PID). |
 | **Operations – Flight log: Add multiple** | Hromadné zadanie letov: tabuľka (riadok = let), vloženie riadkov skopírovaných z Excelu, import zo súboru .xlsx podľa vzoru; kontrola ako pri jednom lete, varovanie pri dátume v budúcnosti a duplicitnom lete, uloženie všetkého naraz. |
-| **Inspections** | **Planned inspections** – jedna tabuľka plánovaných prác (podľa hodín, podľa dní aj kombinované – Combi) s filtrom typu, zostatok do termínu v jednom stĺpci s farbami, tolerancie +/−, dvojité limity (hodiny aj kalendár), vykonanie tlačidlom Complete s históriou a upozornením na predčasné vykonanie; špeciálne prehliadky a batérie. **SOF / AMAM / ASAM** – správy vytvorené zo šablóny pre každé lietadlo zvlášť, filter Open / Closed / All, vykonané správy ostávajú v zozname ako história. |
+| **Inspections** | **Planned inspections** – jedna tabuľka plánovaných prác (podľa hodín, podľa dní aj kombinované – Combi) s filtrom typu, zostatok do termínu v jednom stĺpci s farbami, tolerancie +/−, dvojité limity (hodiny aj kalendár), vykonanie tlačidlom Complete s históriou a upozornením na predčasné vykonanie; špeciálne prehliadky a batérie. **SOF / AMAM / ASAM** – správy vytvorené zo šablóny pre každé lietadlo zvlášť, filter Open / Closed / All, vykonané správy ostávajú v zozname ako história. Otvorená správa po termíne alebo po vyčerpaní limitu hodín robí lietadlo neprevádzkyschopným. |
 | **Components** | Výmeny komponentov a Hoist (cykly); nastavenie vybavenia HOIST / IAFTS / FRIESBAR (Installed / Not installed). |
 | **Reports** | Formátované **hlásenia** na tlač / PDF (stav lietadla, prehľad za obdobie, plnenie prehliadok, stav flotily); Due list; **Forecast** termínov celej flotily na 30 / 60 / 90 dní podľa priemerného náletu. |
 | **Schedules** | PMD (povinný čas, platnosť 7 dní vrátane času, dvaja technici) / PMI / PMS, HIT, história ENG / APU. |
@@ -77,6 +77,7 @@ Osoby (crew chief, technik, PID) sa vyberajú zo zoznamu používateľov (user n
 | 0.73–0.75 | **SOF / AMAM / ASAM zo šablóny:** správa s termínom sa pridá všetkým lietadlám verzie naraz, na karte SOF / AMAM / ASAM sa vedie pre každé lietadlo zvlášť (Open / Closed / All, Complete, Reopen), vykonané ostávajú ako história; stĺpce Druh správy, Č. prehl., Ev. číslo, Popis, Prijaté, Splatné dňa, Vykonal. |
 | 0.76–0.77 | **Data transfer:** export a import šablóny plánovaných prác, prázdny vzor na nahrávanie nových prác. |
 | 0.78 | Funkcie Data transfer premenované (EXPORT_DB_XLSX, IMPORT_DB_XLSX, IMPORT_MDB_DB, EXPORT_PLAN_TEMPLATE, IMPORT_PLAN_TEMPLATE, …); nové **EXPORT_DB** a **IMPORT_DB** (kópia súboru databázy); tlačidlo Reopen na karte SOF / AMAM / ASAM. |
+| 0.79 | **Správy a prevádzkyschopnosť:** otvorená správa SOF / AMAM / ASAM / TCTO (aj AD, SB, AWR) po termíne alebo s vyčerpaným limitom hodín (lietové hodiny od dátumu prijatia; termín, limit alebo oboje – platí, čo nastane skôr) robí lietadlo neprevádzkyschopným, kým sa nevykoná. Nový druh správy TCTO; stĺpce Hours limit a Hours left. |
 
 ## Plán ďalšej práce
 Šifrovanie databázy heslom je dokončené a overené (0.63–0.67); zjednotenie plánovaných prác a šablón dokončené (0.70–0.78). Ďalšie funkcie podľa podnetov testerov (napr. šablóna prác).
