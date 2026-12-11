@@ -6,10 +6,10 @@ Letecká technika nie je v kóde, je v databáze: pridáva, archivuje a maže sa
 > Tento verejný repozitár obsahuje len popis projektu (README) a licenciu. Zdrojové kódy, testy a interná dokumentácia sú v súkromnom repozitári.
 
 ## Stav projektu (11. 12. 2026)
-- **Aktuálna verzia 0.89.1** (build a testy potvrdené).
+- **Aktuálna verzia 0.90.2** (build a testy potvrdené).
 - **Platforma:** jeden súbor `MaintenanceLogbook.exe`, .NET Framework 4.8 x64, WinForms, SQLite zo System32 (`winsqlite3.dll`), bez knižníc tretích strán a bez sieťovej komunikácie (okrem zdieľaného disku).
 - **Databáza je lokálna** (per účet Windows, WAL); kópia sa synchronizuje cez zdieľaný disk medzi 2–3 PC (prevzatie novšej kópie, zápis počas práce na pozadí, konflikt sa uloží bokom). Databáza priamo na sieťovom disku sa nepoužíva.
-- **Bezpečnosť:** databáza je **šifrovaná** (AES-256 s kontrolou integrity; súbor na disku aj kópie na share a zálohy, počas práce sa databáza drží v pamäti), prístup chráni **heslo databázy**, audit log len na pridávanie, oprávnenia kontrolované aj v dátovej vrstve. Podpis exe je odložený (chýba certifikát).
+- **Bezpečnosť:** databáza je **šifrovaná** (AES-256 s kontrolou integrity; súbor na disku aj kópie na share a zálohy, počas práce sa databáza drží v pamäti), prístup chráni **heslo databázy** a **heslo používateľa**, audit log len na pridávanie, oprávnenia kontrolované aj v dátovej vrstve. Podpis exe je odložený (chýba certifikát).
 - Pôvodná Python verzia bola ukončená a z repozitára odstránená (0.48.4).
 
 ## Funkcie aplikácie (stručne)
@@ -29,6 +29,12 @@ Letecká technika nie je v kóde, je v databáze: pridáva, archivuje a maže sa
 | **Ďalšie** | Settings v záložkách, záznam chýb (fault log), export do CSV a PDF, tlač, návod (Guide / F1), slovenské a anglické UI, automatické odhlásenie po nečinnosti, **toast hlásenia** vpravo dole, zálohy, indikátor stavu databázy a zdieľaného disku, okná s meniteľnou veľkosťou, **tmavý režim** (Settings alebo tlačidlá slniečko / mesiac), oznámenie novšej verzie aplikácie na inom PC, **demo databáza** s fiktívnymi údajmi pre beta testerov, **šifrovanie databázy heslom** (zmena hesla, zobrazenie technického kľúča). |
 
 Osoby (crew chief, technik, PID) sa vyberajú zo zoznamu používateľov (user name veľkými písmenami).
+
+## Prihlásenie
+- Prihlasuje sa menom (**user name**, vždy veľkými písmenami) a **heslom** (Password; veľké a malé písmená sa rozlišujú).
+- Heslo musí mať aspoň 6 znakov, aspoň jedno písmeno a jednu číslicu a nesmie byť rovnaké ako user name.
+- Nový používateľ, používateľ po **Reset password** (administrátor heslo nezadáva) a každý používateľ po aktualizácii na verziu 0.90 sa prvýkrát prihlási **heslom rovnakým ako user name** a hneď potom si musí nastaviť nové heslo.
+- Demo databáza (`logbook.db` v tomto repozitári, fiktívne údaje): účty `ADMIN`, `HEADENG`, `MTXENG`, `TECH`, prvé heslo = user name.
 
 ## Roly v aplikácii
 Roly a ich oprávnenia sú uložené v databáze a spravuje ich administrátor v Administration > Roles: pre každú obrazovku View / Add / Edit / Remove a osobitné akcie (napr. vrátenie vykonania, Data transfer). Používateľ má jednu rolu.
@@ -88,6 +94,7 @@ Roly a ich oprávnenia sú uložené v databáze a spravuje ich administrátor v
 | 0.86 | Administrátorská rola je len jedna – `admin`. |
 | 0.87 | Zmena oprávnení roly sa prejaví bez odhlásenia (bočný zoznam a obrazovky sa obnovia). |
 | 0.88–0.89 | **Toast hlásenia** vpravo dole: Information (zelené, 5 s), Warning (žlté, 8 s), Error (červené, do zatvorenia); po uložení súboru toast s tlačidlom Open file namiesto informačného okna. Otázky a chyby zastavujúce akciu ostávajú ako okná. |
+| 0.90 | **Heslo namiesto PIN-u:** aspoň 6 znakov, písmeno aj číslica, iné ako user name; reset hesla = prvé prihlásenie heslom rovnakým ako user name a povinná zmena; user name sa píše a ukladá veľkými písmenami. Po aktualizácii (aj po importe pôvodnej `.mdb`) majú všetci používatelia resetované heslo. |
 
 ## Plán ďalšej práce
 Šifrovanie databázy heslom je dokončené a overené (0.63–0.67); zjednotenie plánovaných prác a šablón dokončené (0.70–0.78). Ďalšie funkcie podľa podnetov testerov .
