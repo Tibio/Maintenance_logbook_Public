@@ -5,8 +5,8 @@ Letecká technika nie je v kóde, je v databáze: pridáva, archivuje a maže sa
 
 > Tento verejný repozitár obsahuje len popis projektu (README) a licenciu. Zdrojové kódy, testy a interná dokumentácia sú v súkromnom repozitári.
 
-## Stav projektu (10. 12. 2026)
-- **Aktuálna verzia 0.81.0** (build a testy potvrdené).
+## Stav projektu (11. 12. 2026)
+- **Aktuálna verzia 0.89.1** (build a testy potvrdené).
 - **Platforma:** jeden súbor `MaintenanceLogbook.exe`, .NET Framework 4.8 x64, WinForms, SQLite zo System32 (`winsqlite3.dll`), bez knižníc tretích strán a bez sieťovej komunikácie (okrem zdieľaného disku).
 - **Databáza je lokálna** (per účet Windows, WAL); kópia sa synchronizuje cez zdieľaný disk medzi 2–3 PC (prevzatie novšej kópie, zápis počas práce na pozadí, konflikt sa uloží bokom). Databáza priamo na sieťovom disku sa nepoužíva.
 - **Bezpečnosť:** databáza je **šifrovaná** (AES-256 s kontrolou integrity; súbor na disku aj kópie na share a zálohy, počas práce sa databáza drží v pamäti), prístup chráni **heslo databázy**, audit log len na pridávanie, oprávnenia kontrolované aj v dátovej vrstve. Podpis exe je odložený (chýba certifikát).
@@ -25,13 +25,16 @@ Letecká technika nie je v kóde, je v databáze: pridáva, archivuje a maže sa
 | **Schedules** | PMD (povinný čas, platnosť 7 dní vrátane času, dvaja technici) / PMI / PMS, HIT, história ENG / APU. |
 | **Templates** | Vzory prác (Work template): v novej poruche tlačidlo Save as template, pri ďalšej poruche výber vzoru v poli Template. Šablóna prehliadok (pre každú verziu leteckej techniky) a šablóna správ SOF / AMAM / ASAM (druh správy, číslo, evidenčné číslo, popis, dátum prijatia a termín; správa sa pridá všetkým lietadlám verzie naraz); tlačidlo „Aktualizovať na lietadlách“. |
 | **Records** | Kalibrácie, referencie, Journal, zoznam kódov (Code lists vrátane AWR types a Deferral categories). |
-| **Administration** | Letecká technika (typy, verzie, pridanie, archivácia), používatelia a roly, audit log, Data transfer (export / import databázy cez Excel s kontrolou všetkých hárkov, export / import kópie súboru databázy, import pôvodnej `.mdb` s kontrolou hodnôt, export / import šablóny plánovaných prác a prázdny vzor na nahrávanie nových prác; zoznam chýb sa dá uložiť do textového súboru), **Verify database** (kontrola integrity a schémy). |
-| **Ďalšie** | Settings v záložkách, záznam chýb (fault log), export do CSV a PDF, tlač, návod (Guide / F1), slovenské a anglické UI, automatické odhlásenie po nečinnosti, zálohy, indikátor stavu databázy a zdieľaného disku, okná s meniteľnou veľkosťou, **tmavý režim** (Settings alebo tlačidlá slniečko / mesiac), oznámenie novšej verzie aplikácie na inom PC, **demo databáza** s fiktívnymi údajmi pre beta testerov, **šifrovanie databázy heslom** (zmena hesla, zobrazenie technického kľúča). |
+| **Administration** | Letecká technika (typy, verzie, pridanie, archivácia), používatelia, **roly a oprávnenia** (Roles), audit log, Data transfer (export / import databázy cez Excel s kontrolou všetkých hárkov, export / import kópie súboru databázy, import pôvodnej `.mdb` s kontrolou hodnôt, export / import šablóny plánovaných prác a prázdny vzor na nahrávanie nových prác; zoznam chýb sa dá uložiť do textového súboru), **Verify database** (kontrola integrity a schémy). |
+| **Ďalšie** | Settings v záložkách, záznam chýb (fault log), export do CSV a PDF, tlač, návod (Guide / F1), slovenské a anglické UI, automatické odhlásenie po nečinnosti, **toast hlásenia** vpravo dole, zálohy, indikátor stavu databázy a zdieľaného disku, okná s meniteľnou veľkosťou, **tmavý režim** (Settings alebo tlačidlá slniečko / mesiac), oznámenie novšej verzie aplikácie na inom PC, **demo databáza** s fiktívnymi údajmi pre beta testerov, **šifrovanie databázy heslom** (zmena hesla, zobrazenie technického kľúča). |
 
 Osoby (crew chief, technik, PID) sa vyberajú zo zoznamu používateľov (user name veľkými písmenami).
 
 ## Roly v aplikácii
-`user` (údaje, lety, údržba, vykonanie prehliadky), `mtx_eng` (maintenance engineer; navyše vrátenie vykonania, interval a ručný termín prehliadky, Data transfer), `head_eng` a `admin` (rovnaké oprávnenia: letecká technika, používatelia, šablóna, audit).
+Roly a ich oprávnenia sú uložené v databáze a spravuje ich administrátor v Administration > Roles: pre každú obrazovku View / Add / Edit / Remove a osobitné akcie (napr. vrátenie vykonania, Data transfer). Používateľ má jednu rolu.
+- `admin` – systémová rola, jediná administrátorská; má vždy všetky oprávnenia. Rolu admin môže prideliť, odobrať alebo zmeniť len admin (tvrdo blokované) a vždy musí ostať aspoň jeden aktívny admin.
+- Predvolené upraviteľné roly: `user` (údaje, lety, údržba, vykonanie prehliadky), `mtx_eng` (maintenance engineer; navyše vrátenie vykonania, interval a ručný termín prehliadky, Data transfer), `head_eng` (navyše letecká technika, používatelia, šablóna). Administrátor môže pridať vlastné roly (aj kópiou existujúcej).
+- Zmena oprávnení sa prejaví bez odhlásenia (po prevzatí novšej kópie databázy).
 
 ## Prehľad zmien
 | Verzia | Zmena |
@@ -69,7 +72,6 @@ Osoby (crew chief, technik, PID) sa vyberajú zo zoznamu používateľov (user n
 | 0.63–0.65 | **Šifrovanie databázy:** súbor databázy, zálohy a kópie na zdieľanom disku sú zašifrované (AES-256 s kontrolou integrity); počas práce je databáza v pamäti a ukladá sa priebežne; kľúč chránený na úrovni PC, okno na zadanie kľúča pri prvom spustení. |
 | 0.66 | **Zmena kľúča databázy** (aj s novou kópiou na zdieľanom disku pre ostatné PC); nové usporiadanie prihlasovacieho okna. |
 | 0.67 | **Heslo databázy** namiesto dlhého technického kľúča (min. 8 znakov, aspoň jedno písmeno, číslica a špeciálny znak; podmienky sa vyhodnocujú priamo v okne). Import z Excelu kontroluje všetky hárky naraz a uvádza nájdenú chybnú hodnotu; náhľad importu sa dá uložiť do textového súboru. Import pôvodnej `.mdb` kontroluje číselné hodnoty a priraďuje stĺpce podľa názvov (aj pri inom poradí stĺpcov v tabuľkách). |
-
 | 0.68 | Podnety testera: zmrazený stĺpec trupového čísla vo Fleet overview, výraznejšie označená platná hodnota Hoist events, stránka SAF / AWR premenovaná na SOF / AMAM / ASAM. |
 | 0.69 | **PMD:** zrušený stĺpec „PMD Next date“, čas je povinný, stĺpce Technician 1 / Technician 2, výber technika v okne Add, oznam s vypočítanou platnosťou (Valid until). |
 | 0.70–0.71 | **Planned inspections:** tabuľky prehliadok podľa dátumu a podľa hodín zlúčené do jednej tabuľky s filtrom (All / Hours / Days / Combi), usporiadanie podľa karty Rem.Pot (jeden riadok = jeden limit, zostatok v jednom stĺpci). |
@@ -80,6 +82,12 @@ Osoby (crew chief, technik, PID) sa vyberajú zo zoznamu používateľov (user n
 | 0.79 | **Správy a prevádzkyschopnosť:** otvorená správa SOF / AMAM / ASAM / TCTO (aj AD, SB, AWR) po termíne alebo s vyčerpaným limitom hodín (lietové hodiny od dátumu prijatia; termín, limit alebo oboje – platí, čo nastane skôr) robí lietadlo neprevádzkyschopným, kým sa nevykoná. Nový druh správy TCTO; stĺpce Hours limit a Hours left. |
 | 0.80 | **Work template:** vzory záznamov údržby – tlačidlo Save as template v dialógoch novej poruchy, úpravy a uzavretia poruchy, výber vzoru (Template) pri novej poruche, správa vzorov v Templates > Work template; výbery kódov v dialógoch zobrazujú aj význam kódu. |
 | 0.81 | Staré správy SOF / AMAM / ASAM bez lietadla sa presunuli do šablóny ako neaktívne položky (používatelia si ich aktivujú); import šablóny plánovaných prác sa najprv celý skontroluje a zapíše sa naraz (všetko alebo nič); opravené názvy v hláseniach. |
+| 0.82 | Pravidlo „admin chráni admin“: rolu admin môže prideliť alebo zmeniť len admin (tvrdo blokované aj pri importe). |
+| 0.83–0.84 | **Roly a oprávnenia v databáze**, nová obrazovka **Administration > Roles** (pridanie, úprava, kópia a odstránenie roly, oprávnenia na obrazovky a osobitné akcie); skupina Administration presunutá na koniec bočného zoznamu. |
+| 0.85 | Tlačidlá Add / Edit / Remove a ďalšie zapisovacie akcie sa riadia oprávnením roly na danej obrazovke (bez oprávnenia sa tlačidlo nezobrazí). |
+| 0.86 | Administrátorská rola je len jedna – `admin`. |
+| 0.87 | Zmena oprávnení roly sa prejaví bez odhlásenia (bočný zoznam a obrazovky sa obnovia). |
+| 0.88–0.89 | **Toast hlásenia** vpravo dole: Information (zelené, 5 s), Warning (žlté, 8 s), Error (červené, do zatvorenia); po uložení súboru toast s tlačidlom Open file namiesto informačného okna. Otázky a chyby zastavujúce akciu ostávajú ako okná. |
 
 ## Plán ďalšej práce
 Šifrovanie databázy heslom je dokončené a overené (0.63–0.67); zjednotenie plánovaných prác a šablón dokončené (0.70–0.78). Ďalšie funkcie podľa podnetov testerov .
