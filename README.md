@@ -6,7 +6,7 @@ Letecká technika nie je v kóde, je v databáze: pridáva, archivuje a maže sa
 > Tento verejný repozitár obsahuje len popis projektu (README) a licenciu. Zdrojové kódy, testy a interná dokumentácia sú v súkromnom repozitári.
 
 ## Stav projektu (10. 12. 2026)
-- **Aktuálna verzia 0.79.1** (build a testy potvrdené).
+- **Aktuálna verzia 0.80.2** (build a testy potvrdené).
 - **Platforma:** jeden súbor `MaintenanceLogbook.exe`, .NET Framework 4.8 x64, WinForms, SQLite zo System32 (`winsqlite3.dll`), bez knižníc tretích strán a bez sieťovej komunikácie (okrem zdieľaného disku).
 - **Databáza je lokálna** (per účet Windows, WAL); kópia sa synchronizuje cez zdieľaný disk medzi 2–3 PC (prevzatie novšej kópie, zápis počas práce na pozadí, konflikt sa uloží bokom). Databáza priamo na sieťovom disku sa nepoužíva.
 - **Bezpečnosť:** databáza je **šifrovaná** (AES-256 s kontrolou integrity; súbor na disku aj kópie na share a zálohy, počas práce sa databáza drží v pamäti), prístup chráni **heslo databázy**, audit log len na pridávanie, oprávnenia kontrolované aj v dátovej vrstve. Podpis exe je odložený (chýba certifikát).
@@ -23,7 +23,7 @@ Letecká technika nie je v kóde, je v databáze: pridáva, archivuje a maže sa
 | **Components** | Výmeny komponentov a Hoist (cykly); nastavenie vybavenia HOIST / IAFTS / FRIESBAR (Installed / Not installed). |
 | **Reports** | Formátované **hlásenia** na tlač / PDF (stav lietadla, prehľad za obdobie, plnenie prehliadok, stav flotily); Due list; **Forecast** termínov celej flotily na 30 / 60 / 90 dní podľa priemerného náletu. |
 | **Schedules** | PMD (povinný čas, platnosť 7 dní vrátane času, dvaja technici) / PMI / PMS, HIT, história ENG / APU. |
-| **Templates** | Šablóna prehliadok (pre každú verziu leteckej techniky) a šablóna správ SOF / AMAM / ASAM (druh správy, číslo, evidenčné číslo, popis, dátum prijatia a termín; správa sa pridá všetkým lietadlám verzie naraz); tlačidlo „Aktualizovať na lietadlách“. Šablóna prác je zatiaľ prázdna. |
+| **Templates** | Vzory prác (Work template): v novej poruche tlačidlo Save as template, pri ďalšej poruche výber vzoru v poli Template. Šablóna prehliadok (pre každú verziu leteckej techniky) a šablóna správ SOF / AMAM / ASAM (druh správy, číslo, evidenčné číslo, popis, dátum prijatia a termín; správa sa pridá všetkým lietadlám verzie naraz); tlačidlo „Aktualizovať na lietadlách“. |
 | **Records** | Kalibrácie, referencie, Journal, zoznam kódov (Code lists vrátane AWR types a Deferral categories). |
 | **Administration** | Letecká technika (typy, verzie, pridanie, archivácia), používatelia a roly, audit log, Data transfer (export / import databázy cez Excel s kontrolou všetkých hárkov, export / import kópie súboru databázy, import pôvodnej `.mdb` s kontrolou hodnôt, export / import šablóny plánovaných prác a prázdny vzor na nahrávanie nových prác; zoznam chýb sa dá uložiť do textového súboru), **Verify database** (kontrola integrity a schémy). |
 | **Ďalšie** | Settings v záložkách, záznam chýb (fault log), export do CSV a PDF, tlač, návod (Guide / F1), slovenské a anglické UI, automatické odhlásenie po nečinnosti, zálohy, indikátor stavu databázy a zdieľaného disku, okná s meniteľnou veľkosťou, **tmavý režim** (Settings alebo tlačidlá slniečko / mesiac), oznámenie novšej verzie aplikácie na inom PC, **demo databáza** s fiktívnymi údajmi pre beta testerov, **šifrovanie databázy heslom** (zmena hesla, zobrazenie technického kľúča). |
@@ -78,9 +78,10 @@ Osoby (crew chief, technik, PID) sa vyberajú zo zoznamu používateľov (user n
 | 0.76–0.77 | **Data transfer:** export a import šablóny plánovaných prác, prázdny vzor na nahrávanie nových prác. |
 | 0.78 | Funkcie Data transfer premenované (EXPORT_DB_XLSX, IMPORT_DB_XLSX, IMPORT_MDB_DB, EXPORT_PLAN_TEMPLATE, IMPORT_PLAN_TEMPLATE, …); nové **EXPORT_DB** a **IMPORT_DB** (kópia súboru databázy); tlačidlo Reopen na karte SOF / AMAM / ASAM. |
 | 0.79 | **Správy a prevádzkyschopnosť:** otvorená správa SOF / AMAM / ASAM / TCTO (aj AD, SB, AWR) po termíne alebo s vyčerpaným limitom hodín (lietové hodiny od dátumu prijatia; termín, limit alebo oboje – platí, čo nastane skôr) robí lietadlo neprevádzkyschopným, kým sa nevykoná. Nový druh správy TCTO; stĺpce Hours limit a Hours left. |
+| 0.80 | **Work template:** vzory záznamov údržby – tlačidlo Save as template v dialógoch novej poruchy, úpravy a uzavretia poruchy, výber vzoru (Template) pri novej poruche, správa vzorov v Templates > Work template; výbery kódov v dialógoch zobrazujú aj význam kódu. |
 
 ## Plán ďalšej práce
-Šifrovanie databázy heslom je dokončené a overené (0.63–0.67); zjednotenie plánovaných prác a šablón dokončené (0.70–0.78). Ďalšie funkcie podľa podnetov testerov (napr. šablóna prác).
+Šifrovanie databázy heslom je dokončené a overené (0.63–0.67); zjednotenie plánovaných prác a šablón dokončené (0.70–0.78). Ďalšie funkcie podľa podnetov testerov .
 
 Návrh bez implementácie: prílohy k záznamom (sken protokolu, foto poruchy, PDF). Odložené: životnosť komponentov (LLP / TBO / TSN / CSN), upozornenia pri štarte.
 
