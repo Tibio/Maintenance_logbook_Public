@@ -6,7 +6,7 @@ Letecká technika nie je v kóde, je v databáze: pridáva, archivuje a maže sa
 > Tento verejný repozitár obsahuje len popis projektu (README) a licenciu. Zdrojové kódy, testy a interná dokumentácia sú v súkromnom repozitári.
 
 ## Stav projektu (10. 12. 2026)
-- **Aktuálna verzia 0.80.2** (build a testy potvrdené).
+- **Aktuálna verzia 0.81.0** (build a testy potvrdené).
 - **Platforma:** jeden súbor `MaintenanceLogbook.exe`, .NET Framework 4.8 x64, WinForms, SQLite zo System32 (`winsqlite3.dll`), bez knižníc tretích strán a bez sieťovej komunikácie (okrem zdieľaného disku).
 - **Databáza je lokálna** (per účet Windows, WAL); kópia sa synchronizuje cez zdieľaný disk medzi 2–3 PC (prevzatie novšej kópie, zápis počas práce na pozadí, konflikt sa uloží bokom). Databáza priamo na sieťovom disku sa nepoužíva.
 - **Bezpečnosť:** databáza je **šifrovaná** (AES-256 s kontrolou integrity; súbor na disku aj kópie na share a zálohy, počas práce sa databáza drží v pamäti), prístup chráni **heslo databázy**, audit log len na pridávanie, oprávnenia kontrolované aj v dátovej vrstve. Podpis exe je odložený (chýba certifikát).
@@ -79,6 +79,7 @@ Osoby (crew chief, technik, PID) sa vyberajú zo zoznamu používateľov (user n
 | 0.78 | Funkcie Data transfer premenované (EXPORT_DB_XLSX, IMPORT_DB_XLSX, IMPORT_MDB_DB, EXPORT_PLAN_TEMPLATE, IMPORT_PLAN_TEMPLATE, …); nové **EXPORT_DB** a **IMPORT_DB** (kópia súboru databázy); tlačidlo Reopen na karte SOF / AMAM / ASAM. |
 | 0.79 | **Správy a prevádzkyschopnosť:** otvorená správa SOF / AMAM / ASAM / TCTO (aj AD, SB, AWR) po termíne alebo s vyčerpaným limitom hodín (lietové hodiny od dátumu prijatia; termín, limit alebo oboje – platí, čo nastane skôr) robí lietadlo neprevádzkyschopným, kým sa nevykoná. Nový druh správy TCTO; stĺpce Hours limit a Hours left. |
 | 0.80 | **Work template:** vzory záznamov údržby – tlačidlo Save as template v dialógoch novej poruchy, úpravy a uzavretia poruchy, výber vzoru (Template) pri novej poruche, správa vzorov v Templates > Work template; výbery kódov v dialógoch zobrazujú aj význam kódu. |
+| 0.81 | Staré správy SOF / AMAM / ASAM bez lietadla sa presunuli do šablóny ako neaktívne položky (používatelia si ich aktivujú); import šablóny plánovaných prác sa najprv celý skontroluje a zapíše sa naraz (všetko alebo nič); opravené názvy v hláseniach. |
 
 ## Plán ďalšej práce
 Šifrovanie databázy heslom je dokončené a overené (0.63–0.67); zjednotenie plánovaných prác a šablón dokončené (0.70–0.78). Ďalšie funkcie podľa podnetov testerov .
