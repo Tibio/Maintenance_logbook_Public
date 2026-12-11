@@ -34,7 +34,22 @@ Osoby (crew chief, technik, PID) sa vyberajú zo zoznamu používateľov (user n
 - Prihlasuje sa menom (**user name**, vždy veľkými písmenami) a **heslom** (Password; veľké a malé písmená sa rozlišujú).
 - Heslo musí mať aspoň 6 znakov, aspoň jedno písmeno a jednu číslicu a nesmie byť rovnaké ako user name.
 - Nový používateľ, používateľ po **Reset password** (administrátor heslo nezadáva) a každý používateľ po aktualizácii na verziu 0.90 sa prvýkrát prihlási **heslom rovnakým ako user name** a hneď potom si musí nastaviť nové heslo.
-- Demo databáza (`logbook.db` v tomto repozitári, fiktívne údaje): účty `ADMIN`, `HEADENG`, `MTXENG`, `TECH`, prvé heslo = user name.
+- Demo databáza (fiktívne údaje, postup nižšie): účty `ADMIN`, `HEADENG`, `MTXENG`, `TECH`, prvé heslo = user name.
+
+## Demo databáza (beta testovanie)
+Demo databáza obsahuje len **fiktívne údaje** (10 lietadiel 9001–9010, lety za 18 mesiacov, 50 záznamov údržby na lietadlo, výmeny komponentov, prehliadky, SOF / AMAM / ASAM, demo používatelia pre každú rolu). Vytvoríte si ju sami z aplikácie:
+
+1. Otvorte príkazový riadok (`cmd`) v priečinku s `MaintenanceLogbook.exe`.
+2. Spustite príkaz (cesta je ľubovoľná, existujúci súbor sa nikdy neprepíše):
+   ```
+   MaintenanceLogbook.exe --make-demo-db demo\logbook.db
+   ```
+   Po vytvorení sa zobrazí okno s počtom lietadiel, letov a záznamov a so zoznamom demo účtov.
+3. Ak aplikáciu na PC ešte nemáte spustenú, skopírujte vytvorený `logbook.db` do `%APPDATA%\MaintenanceLogbook\database\` (priečinok vytvorte, ak neexistuje). Ak tam už databáza je, najprv ju presuňte inam – súbor sa nahrádza celý.
+4. Spustite `MaintenanceLogbook.exe`. Demo databáza nie je šifrovaná: aplikácia si pri prvom spustení vyžiada **heslo databázy** (aspoň 8 znakov, písmeno, číslica a špeciálny znak), zadajte ho dvakrát a uložte – databáza sa zašifruje.
+5. Prihláste sa demo účtom: user name `ADMIN`, `HEADENG`, `MTXENG` alebo `TECH`, heslo = rovnaký text ako user name. Potom si nastavíte vlastné heslo.
+
+Prihlásenie s heslom = user name platí od verzie 0.90; demo databáza vytvorená staršou verziou sa pri otvorení vo verzii 0.90 prevedie automaticky.
 
 ## Roly v aplikácii
 Roly a ich oprávnenia sú uložené v databáze a spravuje ich administrátor v Administration > Roles: pre každú obrazovku View / Add / Edit / Remove a osobitné akcie (napr. vrátenie vykonania, Data transfer). Používateľ má jednu rolu.
