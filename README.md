@@ -5,8 +5,8 @@ Letecká technika nie je v kóde, je v databáze: pridáva, archivuje a maže sa
 
 > Tento verejný repozitár obsahuje len popis projektu (README) a licenciu. Zdrojové kódy, testy a interná dokumentácia sú v súkromnom repozitári.
 
-## Stav projektu (11. 12. 2026)
-- **Aktuálna verzia 0.90.2** (build a testy potvrdené).
+## Stav projektu (12. 12. 2026)
+- **Aktuálna verzia 0.94.2** (build a testy potvrdené).
 - **Platforma:** jeden súbor `MaintenanceLogbook.exe`, .NET Framework 4.8 x64, WinForms, SQLite zo System32 (`winsqlite3.dll`), bez knižníc tretích strán a bez sieťovej komunikácie (okrem zdieľaného disku).
 - **Databáza je lokálna** (per účet Windows, WAL); kópia sa synchronizuje cez zdieľaný disk medzi 2–3 PC (prevzatie novšej kópie, zápis počas práce na pozadí, konflikt sa uloží bokom). Databáza priamo na sieťovom disku sa nepoužíva.
 - **Bezpečnosť:** databáza je **šifrovaná** (AES-256 s kontrolou integrity; súbor na disku aj kópie na share a zálohy, počas práce sa databáza drží v pamäti), prístup chráni **heslo databázy** a **heslo používateľa**, audit log len na pridávanie, oprávnenia kontrolované aj v dátovej vrstve. Podpis exe je odložený (chýba certifikát).
@@ -33,7 +33,9 @@ Osoby (crew chief, technik, PID) sa vyberajú zo zoznamu používateľov (user n
 ## Prihlásenie
 - Prihlasuje sa menom (**user name**, vždy veľkými písmenami) a **heslom** (Password; veľké a malé písmená sa rozlišujú).
 - Heslo musí mať aspoň 6 znakov, aspoň jedno písmeno a jednu číslicu a nesmie byť rovnaké ako user name.
-- Nový používateľ, používateľ po **Reset password** (administrátor heslo nezadáva) a každý používateľ po aktualizácii na verziu 0.90 sa prvýkrát prihlási **heslom rovnakým ako user name** a hneď potom si musí nastaviť nové heslo.
+- Nový používateľ a používateľ po **Reset password** dostane **dočasné náhodné heslo**, ktoré administrátor uvidí raz a odovzdá mu ho; pri prvom prihlásení si musí nastaviť nové heslo (od 0.91).
+- Používatelia po aktualizácii na verziu 0.90 (aj po importe pôvodnej `.mdb`) sa prvýkrát prihlásia **heslom rovnakým ako user name** a hneď potom si musia nastaviť nové heslo.
+- Pred zobrazením technického kľúča a zmenou hesla databázy aplikácia znova overí heslo administrátora.
 - Demo databáza (fiktívne údaje, postup nižšie): účty `ADMIN`, `HEADENG`, `MTXENG`, `TECH`, prvé heslo = user name.
 
 ## Demo databáza (beta testovanie)
@@ -110,9 +112,12 @@ Roly a ich oprávnenia sú uložené v databáze a spravuje ich administrátor v
 | 0.87 | Zmena oprávnení roly sa prejaví bez odhlásenia (bočný zoznam a obrazovky sa obnovia). |
 | 0.88–0.89 | **Toast hlásenia** vpravo dole: Information (zelené, 5 s), Warning (žlté, 8 s), Error (červené, do zatvorenia); po uložení súboru toast s tlačidlom Open file namiesto informačného okna. Otázky a chyby zastavujúce akciu ostávajú ako okná. |
 | 0.90 | **Heslo namiesto PIN-u:** aspoň 6 znakov, písmeno aj číslica, iné ako user name; reset hesla = prvé prihlásenie heslom rovnakým ako user name a povinná zmena; user name sa píše a ukladá veľkými písmenami. Po aktualizácii (aj po importe pôvodnej `.mdb`) majú všetci používatelia resetované heslo. |
+| 0.90.6–0.91 | Opravy z bezpečnostného auditu kódu: zo zdieľaného disku sa pri šifrovanej databáze prijme len šifrovaná kópia so správnym kľúčom; **dočasné náhodné heslo** pre nového používateľa a po Reset password (administrátor ho uvidí raz); opätovné overenie hesla pred zobrazením kľúča a zmenou hesla databázy. |
+| 0.92–0.93 | Oprávnenia na obrazovky (Add / Edit / Remove) kontrolované aj v dátovej vrstve, nielen skrytím tlačidiel; **ochrana proti vráteniu staršej kópie databázy** na zdieľaný disk (staršia kópia sa neprevezme a aktuálna sa zapíše znova); ak sa oprávnenia nedajú načítať, prístup má len admin; najmenšia veľkosť okien podľa veľkosti písma. |
+| 0.94 | Uzavretie staršieho auditu kódu: **audit log ukladá pôvodnú aj novú hodnotu** (pri odstránení obsah záznamu) a zobrazuje **miestny čas**; záznamy archivovaného lietadla sa nedajú meniť; Journal pri otvorení nič nezapisuje; opravené prihlásenie používateľov s diakritikou v mene po aktualizácii na 0.90; vnútorné rozdelenie importu `.mdb` na menšie časti. |
 
 ## Plán ďalšej práce
-Šifrovanie databázy heslom je dokončené a overené (0.63–0.67); zjednotenie plánovaných prác a šablón dokončené (0.70–0.78). Ďalšie funkcie podľa podnetov testerov .
+Šifrovanie databázy heslom je dokončené a overené (0.63–0.67); zjednotenie plánovaných prác a šablón dokončené (0.70–0.78); audity kódu sú spracované (0.90–0.94). Ďalej: vnútorné zjednodušenie kódu (bez zmeny správania) a funkcie podľa podnetov testerov.
 
 Návrh bez implementácie: prílohy k záznamom (sken protokolu, foto poruchy, PDF). Odložené: životnosť komponentov (LLP / TBO / TSN / CSN), upozornenia pri štarte.
 
