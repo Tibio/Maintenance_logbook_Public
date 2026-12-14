@@ -6,7 +6,7 @@ Letecká technika nie je v kóde, je v databáze: pridáva, archivuje a maže sa
 > Tento verejný repozitár obsahuje len popis projektu (README) a licenciu. Zdrojové kódy, testy a interná dokumentácia sú v súkromnom repozitári.
 
 ## Stav projektu (14. 12. 2026)
-- **Aktuálna verzia 0.111.2** (build a testy potvrdené).
+- **Aktuálna verzia 0.112.0** (build a testy potvrdené).
 - **Platforma:** jeden súbor `MaintenanceLogbook.exe`, .NET Framework 4.8 x64, WinForms, SQLite zo System32 (`winsqlite3.dll`), bez knižníc tretích strán a bez sieťovej komunikácie (okrem zdieľaného disku).
 - **Databáza je lokálna** (per účet Windows, WAL); kópia sa synchronizuje cez zdieľaný disk medzi 2–3 PC (prevzatie novšej kópie, zápis počas práce na pozadí, konflikt sa uloží bokom). Databáza priamo na sieťovom disku sa nepoužíva.
 - **Bezpečnosť:** databáza je **šifrovaná** (AES-256 s kontrolou integrity; súbor na disku aj kópie na share a zálohy, počas práce sa databáza drží v pamäti), prístup chráni **heslo databázy** a **heslo používateľa**, audit log len na pridávanie, oprávnenia kontrolované aj v dátovej vrstve. Podpis exe je odložený (chýba certifikát).
@@ -40,7 +40,7 @@ Osoby (crew chief, technik, PID) sa vyberajú zo zoznamu používateľov (user n
 - Demo databáza (fiktívne údaje, postup nižšie): účty `ADMIN`, `HEADENG`, `MTXENG`, `TECH`, prvé heslo = user name.
 
 ## Demo databáza (beta testovanie)
-Demo databáza obsahuje len **fiktívne údaje** (10 lietadiel 9001–9010, lety za 18 mesiacov, 50 záznamov údržby na lietadlo, výmeny komponentov, prehliadky, SOF / AMAM / ASAM, demo používatelia pre každú rolu). Vytvoríte si ju sami z aplikácie:
+Demo databáza obsahuje len **fiktívne údaje** (20 lietadiel 9001–9020, lety za 36 mesiacov, 100 záznamov údržby na lietadlo, výmeny komponentov, montáž a demontáž so Store a jeho históriou, prehliadky, SOF / AMAM / ASAM, katalóg NSN, vzory prác, kalibrácie, referencie, demo používatelia pre každú rolu; hodnoty sú v každej tabuľke). Vytvoríte si ju sami z aplikácie:
 
 1. Otvorte príkazový riadok (`cmd`) v priečinku s `MaintenanceLogbook.exe`.
 2. Spustite príkaz (cesta je ľubovoľná, existujúci súbor sa nikdy neprepíše):
@@ -130,6 +130,7 @@ Roly a ich oprávnenia sú uložené v databáze a spravuje ich administrátor v
 | 0.109 | **Montáž a demontáž cez Store:** tlačidlá Mount / Dismount pri výmenách komponentov, batériách a vybavení (HOIST, IAFTS, FRIESBAR; hoist si so skladom nesie počet udalostí); odňatý diel ide do Store > Component list s náletom k dátumu demontáže, termínmi výmeny a lietadlom, z ktorého pochádza; montáž zo skladu vezme prázdne polia z položky skladu. Tlačidlo Installed / Not installed je nahradené. |
 | 0.110 | Store > Component list: výber NSN (Select…) doplní názov a P/N, hlavička Item name, povinné S/N a názov, predvolený nálet 0. |
 | 0.111 | **História skladu** (Store > History s filtrom: pohyby do skladu a zo skladu vrátane lietadla), diel si pamätá poslednú montáž a demontáž, v Component changes a Batteries povinný názov a S/N (názov sa dopĺňa z NSN), tlačidlo **Create new** v okne Mount (nový diel priamo do skladu). |
+| 0.112 | **Väčšia demo databáza:** 20 lietadiel, lety za 36 mesiacov, 100 záznamov údržby na lietadlo a hodnoty v každej tabuľke (NSN, vzory prác, kalibrácie, referencie, Journal, batérie, HIT, PMS, PMI, Store a jeho história). |
 
 ## Testovanie
 Zoznam testov pre beta testerov od verzie 0.70.0 je v dokumente [BETA_TESTY.md](BETA_TESTY.md).
