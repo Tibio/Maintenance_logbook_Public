@@ -6,7 +6,7 @@ Letecká technika nie je v kóde, je v databáze: pridáva, archivuje a maže sa
 > Tento verejný repozitár obsahuje len popis projektu (README) a licenciu. Zdrojové kódy, testy a interná dokumentácia sú v súkromnom repozitári.
 
 ## Stav projektu (14. 12. 2026)
-- **Aktuálna verzia 0.111.2** (build a testy potvrdené do 0.111.1; oprava 0.111.2 čaká na potvrdenie).
+- **Aktuálna verzia 0.111.2** (build a testy potvrdené).
 - **Platforma:** jeden súbor `MaintenanceLogbook.exe`, .NET Framework 4.8 x64, WinForms, SQLite zo System32 (`winsqlite3.dll`), bez knižníc tretích strán a bez sieťovej komunikácie (okrem zdieľaného disku).
 - **Databáza je lokálna** (per účet Windows, WAL); kópia sa synchronizuje cez zdieľaný disk medzi 2–3 PC (prevzatie novšej kópie, zápis počas práce na pozadí, konflikt sa uloží bokom). Databáza priamo na sieťovom disku sa nepoužíva.
 - **Bezpečnosť:** databáza je **šifrovaná** (AES-256 s kontrolou integrity; súbor na disku aj kópie na share a zálohy, počas práce sa databáza drží v pamäti), prístup chráni **heslo databázy** a **heslo používateľa**, audit log len na pridávanie, oprávnenia kontrolované aj v dátovej vrstve. Podpis exe je odložený (chýba certifikát).
