@@ -1,11 +1,11 @@
 # Maintenance Logbook – zoznam testov pre beta testerov (od verzie 0.70.0)
 
-Dokument je kontrolný zoznam toho, čo sa od verzie 0.70.0 zmenilo a čo má tester vyskúšať. Platí pre verziu **0.112.0**.
+Dokument je kontrolný zoznam toho, čo sa od verzie 0.70.0 zmenilo a čo má tester vyskúšať. Platí pre verziu **0.123.0**.
 Názvy obrazoviek, tlačidiel a stĺpcov sú v anglickom znení (v slovenskom UI sú preložené).
 
 ## Ako testovať
 
-- Používajte **demo databázu** s fiktívnymi údajmi (postup je v [README](README.md), časť Demo databáza); od verzie 0.112 je väčšia (20 lietadiel 9001–9020, lety za 36 mesiacov, 100 záznamov údržby na lietadlo) a má hodnoty v každej tabuľke vrátane Store a jeho histórie. Skutočné údaje na testovanie nepoužívajte.
+- Používajte **demo databázu** s fiktívnymi údajmi (postup je v [README](README.md), časť Demo databáza); je väčšia (20 lietadiel 9001–9020, lety za 36 mesiacov, 100 záznamov údržby na lietadlo) a má hodnoty v každej tabuľke vrátane Store a jeho histórie. Skutočné údaje na testovanie nepoužívajte.
 - Demo účty: `ADMIN`, `HEADENG`, `MTXENG`, `TECH`. Prvé heslo je rovnaké ako user name, potom si nastavíte vlastné.
 - Test označte ✔ (v poriadku) alebo ✘ (chyba). Pri chybe napíšte: verziu, obrazovku, čo ste urobili, čo ste očakávali a čo sa stalo (pomôže screenshot).
 - Kde je uvedená rola, test urobte s účtom danej roly (kontrola, že tlačidlo alebo obrazovka sa správne zobrazí / skryje).
@@ -22,7 +22,7 @@ Názvy obrazoviek, tlačidiel a stĺpcov sú v anglickom znení (v slovenskom UI
 
 - [ ] Skupina **Templates** obsahuje: Inspection template, SOF / AMAM / ASAM template, Work template.
 - [ ] **Work template:** v novej poruche (Operations > Maintenance records) vyplňte polia a kliknite **Save as template**; pri ďalšej poruche vyberte vzor v poli **Template** – polia sa vyplnia.
-- [ ] Správa vzorov v Templates > Work template (Add, Edit, Remove).
+- [ ] Správa vzorov v Templates > Work template (Add, Edit, Delete).
 - [ ] Výbery kódov v dialógoch ukazujú aj význam kódu.
 
 ## 3. SOF / AMAM / ASAM, AD, SB, TCTO (0.73 – 0.75, 0.79, 0.81)
@@ -46,12 +46,12 @@ Názvy obrazoviek, tlačidiel a stĺpcov sú v anglickom znení (v slovenskom UI
 
 ## 5. Roly a oprávnenia (0.82 – 0.87, 0.92 – 0.93)
 
-- [ ] Administration > **Roles**: pridanie, úprava, kópia a odstránenie vlastnej roly; oprávnenia View / Add / Edit / Remove pre každú obrazovku a osobitné akcie.
+- [ ] Administration > **Roles**: pridanie, úprava, kópia a zmazanie vlastnej roly; oprávnenia View / Add / Edit / Delete pre každú obrazovku a osobitné akcie.
 - [ ] Rolu `admin` môže prideliť alebo zmeniť len admin; musí ostať aspoň jeden aktívny admin.
-- [ ] Rola bez oprávnenia Add / Edit / Remove na obrazovke nemá príslušné tlačidlo.
+- [ ] Rola bez oprávnenia Add / Edit / Delete na obrazovke nemá príslušné tlačidlo.
 - [ ] Zmena oprávnení v databáze sa prejaví bez odhlásenia (bočný zoznam a tlačidlá sa obnovia).
 - [ ] Skupina **Administration** je na konci bočného zoznamu.
-- [ ] Oprávnenia platia aj mimo tlačidiel: rola bez práva nemôže riadok pridať, upraviť ani odstrániť (ani cez inú obrazovku alebo dialóg).
+- [ ] Oprávnenia platia aj mimo tlačidiel: rola bez práva nemôže riadok pridať, upraviť ani zmazať (ani cez inú obrazovku alebo dialóg).
 
 ## 6. Toast hlásenia a okná (0.88 – 0.89, 0.101)
 
@@ -73,7 +73,7 @@ Názvy obrazoviek, tlačidiel a stĺpcov sú v anglickom znení (v slovenskom UI
 
 ## 8. Audit, journal, bezpečnosť (0.94, 0.99 – 0.100)
 
-- [ ] **Audit log** ukazuje pôvodnú aj novú hodnotu zmeny (pri odstránení obsah záznamu) a miestny čas.
+- [ ] **Audit log** ukazuje pôvodnú aj novú hodnotu zmeny (pri zmazaní obsah záznamu) a miestny čas.
 - [ ] Záznamy archivovaného lietadla sa nedajú meniť.
 - [ ] **Journal** je zoznam poznámok (čas a user ID, najnovšia hore); tlačidlo **New note** (najviac 4000 znakov); poznámky sa nedajú upraviť ani zmazať; vybraná poznámka sa ukáže celá pod zoznamom.
 - [ ] Limity textových polí: popis poruchy a práce 4000 znakov, Remark a Narrative 500, názvy 100, S/N 40, Tail number / Insp # / Reg. no. 20.
@@ -103,11 +103,11 @@ Názvy obrazoviek, tlačidiel a stĺpcov sú v anglickom znení (v slovenskom UI
 - [ ] Vyhľadávanie (NSN aj bez pomlčiek, VČM, názov, P/N, CAGE, výrobca).
 - [ ] **Select…** pri poli NSN (Batteries, Component changes): okno s poľom Filter a zoznamom (NSN, VČM, Nomenclature, P/N); dvojklik alebo Select vloží NSN a P/N; ak je NSN už vložené, ďalší Select ho dá do filtra; okno je dosť vysoké.
 
-## 12. Component changes (0.106 – 0.111)
+## 12. Component changes (0.106 – 0.123)
 
 - [ ] Poradie stĺpcov: **Item name**, S/N, NSN, P/N, Install date, Component hours, Replacement due [days], Replacement due [hours], Rem. potential, Next date, Rem. days.
-- [ ] **Add** (okno sa volá **Add part**): nový komponent má Install date = dnes a Component hours = 0; nálet pri montáži sa dá ručne zmeniť (pole Component hours at install date).
-- [ ] **Item name** a **S/N** sú povinné (názov tučný a podčiarknutý); bez S/N sa Save nepodarí.
+- [ ] Tlačidlo **Create new** (v lište vľavo hore; predtým Add): okno **Add part** má tlačidlo **Create new** (predtým Save); nový komponent má Install date = dnes a Component hours = 0; nálet pri montáži sa dá ručne zmeniť (pole Component hours at install date).
+- [ ] **Item name** a **S/N** sú povinné (názov tučný a podčiarknutý); bez S/N sa uloženie nepodarí.
 - [ ] Prázdny Item name sa pri uložení doplní z NSN (nomenclature z NSN list); tlačidlo **Select…** pri NSN doplní NSN, P/N aj názov dielu.
 - [ ] Po zadaní nového letu v Flight log sa **Component hours** zvýši (počíta sa od dátumu montáže vrátane toho dňa).
 - [ ] Rem. potential = Replacement due [hours] − Component hours.
@@ -115,40 +115,101 @@ Názvy obrazoviek, tlačidiel a stĺpcov sú v anglickom znení (v slovenskom UI
 - [ ] Komponent len s dňami: Next date = Install date + dni, Rem. days sa znižuje s dátumom, Rem. potential je prázdny.
 - [ ] Komponent s oboma termínmi: farba riadku a Due list idú podľa toho, čo nastane skôr.
 - [ ] Komponent bez termínu výmeny sa nepočíta.
-- [ ] Tlačidlo Set Aircraft Hours = total už neexistuje.
 - [ ] Staré komponenty sa po aktualizácii správne previedli (zostatok sa nezmenil).
-- [ ] **Dismount** (vyberte riadok): okno Removal date (predvolene dnes, nie v budúcnosti, nie pred Install date) a Remark; komponent zmizne z lietadla a objaví sa v Store > Component list s náletom k dátumu demontáže, termínmi výmeny a lietadlom v stĺpci Removed from; toast „Dismounted to the store“.
-- [ ] **Mount**: výber položky zo skladu (Store item), Install date (predvolene dnes); prázdne polia (nálet, termíny) sa vezmú z položky skladu; diel zo skladu zmizne a v lietadle vznikne riadok.
-- [ ] **Create new** (vľavo od Save v okne Mount): vytvorí nový diel v sklade (Item name, S/N povinné, NSN so Select…, P/N, nálet) a vráti sa do okna Mount s novým dielom vybratým.
+- [ ] Tlačidlo **Delete** zmaže vybraný riadok (po potvrdení) a zapíše ho do Audit logu; tlačidlá Create new / Edit / Delete majú rovnakú výšku a šírku.
+- [ ] **Remove from aircraft** (vyberte riadok; predtým Dismount): hore je tučným písmom (len na čítanie) názov, S/N a NSN dielu; ďalej **Removal date** (predvolene dnes, nie v budúcnosti, nie pred Install date), **Technician** (nepovinný, predvolene prihlásený používateľ), **Component hours at removal** (len na čítanie, počíta sa živo pri zmene dátumu alebo náletu lietadla), **Aircraft hours at removal** a Remark; hlavné tlačidlo okna nie je Save. Komponent zmizne z lietadla a objaví sa v Store > Component list s náletom k dátumu demontáže, termínmi výmeny a lietadlom v stĺpci Removed from.
+- [ ] V okne Remove from aircraft má každé pole **tooltip**; pod poľami je oznam a **vzorec** s dosadenými číslami (nálet komponentu pri montáži + (nálet lietadla pri demontáži − nálet lietadla pri montáži)); Technician sa uloží (Store > **History**, stĺpec Technician).
+- [ ] **Aircraft hours at install** (nový stĺpec a pole v oknách Install / Remove from aircraft): predvolene aktuálny nálet lietadla, dá sa upraviť; pri demontáži nesmie byť nálet lietadla menší než pri montáži.
+- [ ] Scenár: demontujte blok, zalietajte (nový let), nainštalujte iný blok – jeho nálet sa **nezvýši** o nálet toho istého dňa (oprava z 0.113).
+- [ ] **Install** (predtým Mount): okno má tlačidlo **Select item** (bez textového poľa) – otvorí výber dielu zo skladu; pod ním je tučne Item name, S/N, NSN a P/N vybranej položky, ak nie je nič vybrané alebo údaj chýba, zobrazí sa **N/A**; riadky majú rovnakú výšku; **Install date** (predvolene dnes); hlavné tlačidlo okna sa volá **Install** (nie Save); po výbere sa predvyplnia nálet a termíny výmeny z položky skladu; diel zo skladu zmizne a v lietadle vznikne riadok.
+- [ ] Okno výberu zo skladu: zoznam dielov s poľom Filter; dvojklik alebo Select vyberie diel a vráti sa do okna Install.
+- [ ] **Create new** (v okne Install): vytvorí nový diel v sklade (Item name, S/N povinné, NSN so Select…, P/N, nálet) a vráti sa do okna Install s novým dielom vybratým.
+- [ ] Po vytvorení dielu bez NSN sa zobrazí upozornenie **Missing NSN**; uloženie sa napriek tomu podarí.
+- [ ] Tlačidlo **History** pri Component changes a Batteries: okno s históriou vybraného dielu podľa S/N (pohyby do / zo skladu, aktuálna montáž, nálet dielu teraz); tlačidlá **Print** a **Save as**… fungujú. Úplne prvá ručná montáž, ktorá nešla cez sklad, má len záznam „Installed on aircraft“.
 
-## 13. Batteries (0.108 – 0.111)
+## 13. Batteries (0.108 – 0.123)
 
 - [ ] Batteries majú rovnaké stĺpce ako Component changes plus **Remark** na konci.
-- [ ] Add: Install date = dnes, Component hours = 0; Select… pri NSN dopĺňa aj názov; Item name a S/N sú povinné.
+- [ ] **Create new**: Install date = dnes, Component hours = 0; Select… pri NSN dopĺňa aj názov; Item name a S/N sú povinné.
 - [ ] Termíny (dni, hodiny, obe) sa počítajú rovnako ako pri komponentoch.
 - [ ] Tlačidlo Complete pri batériách nie je (batéria sa vymieňa novým riadkom alebo novým Install date).
 - [ ] Staré batérie sú prevedené: Component = Type + System, Install date = pôvodný Date, Replacement due [days] = pôvodný Interval, Remark = pôvodná poznámka.
-- [ ] **Mount** a **Dismount** fungujú rovnako ako pri komponentoch (batéria ide do skladu a zo skladu).
+- [ ] **Install** a **Remove from aircraft** fungujú rovnako ako pri komponentoch (batéria ide do skladu a zo skladu); tlačidlo **Delete** zmaže riadok po potvrdení.
 
-## 14. Store (0.108 – 0.111)
+## 14. Store (0.108 – 0.123)
 
 - [ ] Skupina **Store** pod Components (nepotrebuje vybrané lietadlo).
-- [ ] **Component list**: stĺpce Item name, S/N, NSN, P/N, Component hours, Equipment, Events, Replacement due [days] / [hours], In store since, Removed from, Last mounted, Last dismounted, Remark; Add (In store since = dnes), Edit, Remove; zoznam je spoločný pre všetky lietadlá.
-- [ ] **Add / Edit:** Item name a S/N sú povinné; **Select…** pri NSN doplní Item name a P/N; prázdny Item name sa doplní z NSN; Component hours je pri Add predvolene 0.
-- [ ] **History** (tlačidlo v lište): okno s každým pohybom do skladu (Into store – demontáž z lietadla, ručné Add) a zo skladu (From store – montáž na lietadlo, ručné Remove) s dátumom, dielom, S/N, NSN, P/N, náletom, **lietadlom**, poznámkou a používateľom; najnovšie hore; pole **Filter** zúži zoznam.
-- [ ] Po Dismount a Mount sa v History objavia zodpovedajúce riadky s trupovým číslom lietadla; ručné Add / Remove v sklade sa zapíšu bez lietadla.
-- [ ] Diel po demontáži z lietadla má vyplnené **Last mounted** (Install date) a **Last dismounted** (Removal date).
+- [ ] **Component list**: stĺpce Item name, S/N, NSN, P/N, Component hours, Equipment, Events, Replacement due [days] / [hours], In store since, Removed from, Last installed, Last removed, Remark; zoznam je spoločný pre všetky lietadlá.
+- [ ] Tlačidlá v lište: **Create new** (predtým Add; In store since = dnes), **Edit**, **Delete (scrap)** (predtým Remove; po potvrdení sa diel zo skladu vyradí; zápis sa objaví v History).
+- [ ] **Create new / Edit:** Item name a S/N sú povinné; **Select…** pri NSN doplní Item name a P/N; prázdny Item name sa doplní z NSN; Component hours je pri Create new predvolene 0; okno sa volá **New store item**.
+- [ ] **History** (tlačidlo v lište): okno s každým pohybom do skladu (Into store – demontáž z lietadla, ručné vytvorenie) a zo skladu (From store – montáž na lietadlo, vyradenie) s dátumom, dielom, S/N, NSN, P/N, náletom, **lietadlom**, poznámkou a používateľom; najnovšie hore; pole **Filter** zúži zoznam.
+- [ ] Po Remove from aircraft a Install sa v History objavia zodpovedajúce riadky s trupovým číslom lietadla; ručné vytvorenie a vyradenie v sklade sa zapíšu bez lietadla.
+- [ ] Diel po demontáži z lietadla má vyplnené **Last installed** (Install date) a **Last removed** (Removal date).
 - [ ] **Tool list**: karta zatiaľ len s poznámkou (tabuľka sa doplní neskôr).
 - [ ] Roly: v Administration > Roles sú obe karty; rola bez oprávnenia ich nevidí.
 
-## 15. Hoist, IAFTS a FRIESBAR (0.109)
+## 15. Hoist, IAFTS a FRIESBAR (0.109 – 0.123)
 
-- [ ] Tlačidlo Installed / Not installed už neexistuje; na stránke **Components > Hoist** (aj pri lietadle bez hoistu) sú **Mount** a **Dismount**.
-- [ ] **Dismount:** výber Equipment (len z namontovaných), Removal date, S/N, Remark; vybavenie sa uloží do Store > Component list (stĺpec Equipment, pri hoiste aj Events), príznak lietadla sa vypne; prázdne S/N hoistu sa vezme zo stĺpca Hoist S/N v tabuľke.
-- [ ] **Mount:** výber Store item (alebo Equipment pre nové vybavenie), Install date, Hoist events (prázdne = zo skladu; hoist vždy potrebuje udalosti); príznak lietadla sa zapne a udalosti sa zapíšu.
-- [ ] **Create new** v okne Mount equipment založí nové vybavenie v sklade (Equipment, S/N povinné, pri hoiste Events) a vráti sa do okna Mount s ním vybratým.
+- [ ] Tlačidlo Installed / Not installed už neexistuje; na stránke **Components > Hoist** (aj pri lietadle bez hoistu) sú **Install equipment** a **Remove equipment**.
+- [ ] **Remove equipment:** výber Equipment (len z namontovaných), Removal date, S/N, Remark; vybavenie sa uloží do Store > Component list (stĺpec Equipment, pri hoiste aj Events), príznak lietadla sa vypne; prázdne S/N hoistu sa vezme zo stĺpca Hoist S/N v tabuľke.
+- [ ] **Install equipment:** tlačidlo **Select item** (alebo výber Equipment pre nové vybavenie), Install date, Hoist events (prázdne = zo skladu; hoist vždy potrebuje udalosti); príznak lietadla sa zapne a udalosti sa zapíšu; tlačidlo OK sa volá **Install**.
+- [ ] **Create new** v okne Install equipment založí nové vybavenie v sklade (Equipment, S/N povinné, pri hoiste Events) a vráti sa do okna Install equipment s ním vybratým.
 - [ ] Demontáž hoistu na jednom lietadle a montáž toho istého kusa na druhé: udalosti sa prenesú so skladom.
 - [ ] IAFTS a FRIESBAR sa montujú a demontujú rovnako.
+- [ ] Horná tabuľka **Equipment on this aircraft** (vybavenie na tomto lietadle) má štyri stĺpce; pri namontovanom hoiste je v štvrtom stĺpci aktuálny počet udalostí (**Events: N**); ak nie sú zapísané, zobrazí sa „not recorded“.
+- [ ] Po zadaní nových udalostí hoistu (alebo po výmene kusa) sa údaj Events v hornej tabuľke aktualizuje.
+- [ ] Pod prehľadom vybavenia je mriežka **plánovaných prác na hoiste** s rovnakými stĺpcami ako Planned inspections; filter Type: All / Hours / Days / Combi / **Cycles**; Planned inspections a Special inspections práce hoistu nezobrazujú.
+- [ ] Tlačidlo **Edit S/N** doplní S/N namontovaného vybavenia (HOIST, IAFTS, FRIESBAR); S/N vybavenia sa pri Remove equipment / Install equipment prenáša so skladom.
+- [ ] **Práce idú s vybavením:** po **Remove equipment** hoistu práce (vrátane cyklov a histórie vykonaní) zmiznú z lietadla a uložia sa k položke skladu; v okne Install equipment je pri položke „N works“; po **Install equipment** na ktorékoľvek lietadlo sa práce vrátia. Práce v hodinách si zachovajú zostávajúci potenciál (Rem. potential rovnaký ako pred demontážou); práce podľa dátumu a cyklov sa nemenia.
+- [ ] To isté platí pre **IAFTS** a **FRIESBAR** (práce s týmto slovom v Insp # alebo Narrative idú s vybavením).
+- [ ] Nové vybavenie bez uložených prác dostane z aktívnych položiek šablóny tie, ktoré lietadlo ešte nemá.
+- [ ] Tlačidlá v lištách sú v skupinách oddelených zvislou čiarou (Create new / Edit / Delete | Complete / History | Install / Remove | …).
+
+## 16. Karty, okná a tlačidlá (0.114 – 0.122)
+
+- [ ] **Overview** má stĺpec **Open messages** (počet otvorených správ SOF / AMAM / ASAM; žltá, červená pri omeškaní); otvorené správy sú aj v **Due list** (podľa dátumu alebo limitu hodín, platí skorší).
+- [ ] **Aircraft info** je v strede obrazovky; **Prevádzkyschopnosť** je karta na celú šírku s dôvodmi v dvoch stĺpcoch a nič sa neorezáva; tabuľka **Najbližšia práca** vypĺňa šírku; pri vybavení (Hoist / IAFTS / FRIESBAR) je „Installed · S/N …“ (alebo „S/N not recorded“), pri nenamontovanom „Not installed“ so S/N a počtom prác v sklade.
+- [ ] **Planned inspections** a stránka Hoist: stĺpce Tolerance - a Tolerance + sú zlúčené do jedného **Tolerance -/+** v tvare „-2/+5“ (chýbajúca hodnota = 0, „-0/+0“).
+- [ ] **Special inspections**: tlačidlo **Delete** vedľa Edit (vidí ho len rola so správou šablóny); riadok zo šablóny sa nedá zmazať – hláška odkáže na Templates.
+- [ ] Všetky dialógy sa otvárajú **v strede obrazovky**, dajú sa zväčšiť a maximalizovať; polia a poznámky sa pri zväčšení rozťahujú. Výnimka: prihlasovacie okno má pevnú veľkosť.
+- [ ] Všetky tlačidlá majú rovnakú výšku a štandardnú šírku; text sa nikdy neorezáva. Farby: Add / Create new / Save zelené, Edit modré, Delete červené.
+- [ ] Všetky tlačidlá, ktoré mažú riadok alebo údaje, sa volajú **Delete** (slovensky Zmazať). Výnimky: **Remove from aircraft** (Demontovať) a v sklade **Delete (scrap)**.
+- [ ] Terminológia: montáž sa v UI volá **Install** (slovensky Montovať), demontáž **Remove from aircraft** (Demontovať); nikde sa nezobrazuje starý názov Mount / Dismount.
+
+## 17. Poruchy a lety (0.120)
+
+- [ ] **Maintenance records**: tlačidlo **New fault** (predtým Add) otvorí okno novej poruchy; **Technician** (PID) je predvolene prihlásený používateľ.
+- [ ] V okne novej poruchy je vedľa **Save as template** tlačidlo **Close fault**: poruchu rovno uzavrie a uloží ako uzavretú (Date action = dnes, ak nie je vyplnený; Technician 1 = prihlásený, ak nie je vyplnený); chýbajúce povinné polia (dátum zápisu, status, systém, popis poruchy, popis vykonanej práce, Technician 1) sa nahlásia a nič sa neuloží.
+- [ ] **Flight log**: tlačidlo **Add flight** (predtým Add) a hneď vedľa **Add multiple flights**; v okne hromadného zadania funguje Paste z Excelu, import `.xlsx` a vzor.
+- [ ] Polia v dialógoch letu a poruchy (Nový / Upraviť let, Nová porucha, Upraviť záznam, Uzavrieť poruchu) majú **tooltip**.
+
+## 18. Duplicitné S/N a NSN (0.122)
+
+Pravidlo: **S/N je jedinečné v rámci jedného NSN** (iné NSN môže mať rovnaké S/N). Vybavenie (hoist, IAFTS, FRIESBAR…) je jedinečné podľa S/N medzi vybavením.
+
+- [ ] Vytvorte komponent (Component changes, Batteries, Store) s S/N, ktoré už existuje pri tom istom NSN – zobrazí sa **S/N already exists** a uloženie sa nepodarí.
+- [ ] Rovnaké S/N pri **inom** NSN sa dá uložiť.
+- [ ] S/N bez NSN sa dá uložiť, ale zobrazí sa upozornenie **Missing NSN** (varovanie, záznam sa uloží).
+- [ ] NSN s pomlčkami aj bez nich (a bez ohľadu na veľkosť písmen) sa považuje za to isté NSN.
+- [ ] Zmena S/N alebo samotného NSN v Edit sa kontroluje rovnako; presun dielu medzi lietadlom a skladom (Install / Remove from aircraft) duplicitu nehlási (je to ten istý kus).
+- [ ] Hoist / IAFTS / FRIESBAR (aj vybavenie v sklade): S/N musí byť jedinečné medzi vybavením bez ohľadu na NSN.
+- [ ] Administration > Data transfer > **VERIFY_DB**: pribudla ôsma kontrola **Duplicate serial numbers (S/N)**; staré duplicity v databáze sa vypíšu (neopravujú sa automaticky); bez duplicít je výsledok OK.
+
+## 19. NSN list a Roles – rozloženie a tlačidlá (0.122)
+
+- [ ] **NSN list**: ľavá tabuľka (NSN) zaberá približne **2/3** šírky, pravá (P/N varianty) približne **1/3**; pomer ostáva po otvorení stránky, zmene veľkosti okna aj po prepnutí kariet; po ručnom posunutí deliča sa pomer drží podľa novej polohy.
+- [ ] Nad tabuľkami sú popisy: **NSN list** a **P/N variants of the selected NSN**.
+- [ ] Tlačidlá majú jasné názvy: **Add NSN**, **Edit NSN**, **Delete NSN**, **Add P/N**, **Edit P/N**, **Delete P/N**.
+- [ ] **Delete NSN** zmaže NSN aj s P/N po potvrdení; **Delete P/N** zmaže len vybraný variant.
+- [ ] **Roles**: horná a dolná tabuľka sú v pomere približne 2/3 a 1/3 (rovnako sa chovajú po zmene veľkosti okna).
+
+## 20. Audit log a nastavenia bezpečnosti (0.122)
+
+- [ ] **Audit log**: nad tabuľkou je počet riadkov a **veľkosť databázy v MB** (Database size: X.X MB).
+- [ ] **Settings > Security**: tlačidlo **Show key** (po zadaní hesla administrátora zobrazí technický kľúč).
+- [ ] **Settings > Security > Delete** (zmaže súbor `db.key`) a **New db password** (nové heslo databázy; aplikácia sa zatvorí, prešifruje databázu a spustí znova). **Tieto dve funkcie skúšajte len na kópii demo databázy** – po zmazaní kľúča je potrebné heslo databázy; po zmene hesla si ho zapíšte.
+- [ ] Po **Delete** je tlačidlo zablokované (súbor už neexistuje); akcia sa zapíše do Audit logu (`security.key_deleted`).
+- [ ] Po **New db password** sa databáza otvorí s novým heslom; so starým heslom sa neotvorí.
 
 ## Nahlásenie chýb
 
