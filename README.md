@@ -6,7 +6,7 @@ Letecká technika nie je v kóde, je v databáze: pridáva, archivuje a maže sa
 > Tento verejný repozitár obsahuje len popis projektu (README) a licenciu. Zdrojové kódy, testy a interná dokumentácia sú v súkromnom repozitári.
 
 ## Stav projektu (16. 12. 2026)
-- **Aktuálna verzia 0.133.2** (build a testy potvrdené).
+- **Aktuálna verzia 0.137.1** (build a testy potvrdené).
 - **Platforma:** jeden súbor `MaintenanceLogbook.exe`, .NET Framework 4.8 x64, WinForms, SQLite zo System32 (`winsqlite3.dll`), bez knižníc tretích strán a bez sieťovej komunikácie (okrem zdieľaného disku).
 - **Databáza je lokálna** (per účet Windows, WAL); kópia sa synchronizuje cez zdieľaný disk medzi 2–3 PC (prevzatie novšej kópie, zápis počas práce na pozadí, konflikt sa uloží bokom). Databáza priamo na sieťovom disku sa nepoužíva.
 - **Bezpečnosť:** databáza je **šifrovaná** (AES-256 s kontrolou integrity; súbor na disku aj kópie na share a zálohy, počas práce sa databáza drží v pamäti), prístup chráni **heslo databázy** a **heslo používateľa**, audit log len na pridávanie, oprávnenia kontrolované aj v dátovej vrstve. Podpis exe je odložený (chýba certifikát).
@@ -83,7 +83,7 @@ Roly a ich oprávnenia sú uložené v databáze a spravuje ich administrátor v
 | 0.47–0.48 | **AMAM / ASAM** a stĺpec Type v SAF / AWR; druhy správ ako upraviteľný číselník (AWR types). Test úplnosti slovenského prekladu, upratanie repozitára. |
 | 0.49 | **Verify database** – kontrola súboru, integrity, cudzích kľúčov, schémy, triggrov a admin účtu s uložením správy. |
 | 0.50 | **Forecast** – termíny celej flotily na 30 / 60 / 90 dní podľa priemerného náletu (nastaviteľné obdobie), export CSV / PDF. |
-| 0.51 | **Predčasné vykonanie (tolerance −):** upozornenie a potvrdenie pri vykonaní skôr než termín − tolerancia; v tolerancii sa ďalší termín počíta od pôvodného termínu. |
+| 0.51 | **Predčasné vykonanie (tolerance −):** upozornenie a potvrdenie pri vykonaní skôr než termín − tolerancia; od 0.134 sa ďalší termín počíta vždy od skutočného vykonania (aj v tolerancii). |
 | 0.52 | **Stav prevádzkyschopnosti lietadla** (RED X, CIRCLED RED X, položky po termíne, neplatné PMD); PMD platí 7 dní vrátane času. |
 | 0.53 | **MEL / odklady porúch:** kategórie s limitom v dňoch (A, B 3, C 10, D 120 – upraviteľné), termín dátumom a / alebo náletom; platný odklad = LIMITED, prekročený = UNSERVICEABLE. |
 | 0.54 | Odklad v samostatnom okne (tlačidlo Defer); všetky okná s meniteľnou veľkosťou a maximalizáciou (okrem prihlásenia). |
@@ -147,6 +147,11 @@ Roly a ich oprávnenia sú uložené v databáze a spravuje ich administrátor v
 | 0.131 | **Dvojklik na prácu PMS / PMI a na riadok PMD = Perform**; farby riadkov bez prekrytia výberom; nové poradie a zmrazené stĺpce v Planned / Special inspections, SOF / AMAM / ASAM a Batteries; **kalibrácie presunuté do Store > Tool list** (Send to calibration / Return to tool list); Journal so všetkými poznámkami; stĺpec System v Counters; karta Engine (zatiaľ prázdna). |
 | 0.132 | **Dvojklik na riadok = vykonanie, nie úprava:** Close fault (Maintenance records), Complete (Planned / Special inspections, Hoist, otvorená správa SOF / AMAM / ASAM); Batteries, Component changes a Flight log ostávajú s Edit. |
 | 0.133 | Tlačidlá, ktoré vykonávajú, sa nevolajú Save (Complete, Perform PMS / PMI, Defer, Remove from aircraft); **Hoist:** Install bez S/N, predvolené Hoist events a nové pole Hoist cycles (predvolene z položky skladu, inak 0), cykly v prehľade vybavenia vedľa udalostí, Add cycles bez S/N, tooltips. **Add dialógy majú tlačidlo Add** (Edit dialógy ostávajú Save). |
+| 0.133.3 | Podnety testera: **Add multiple** – obyčajný text zo schránky sa nevloží do dátumu (Paste berie len bunky z Excelu); okno **Informácie o lietadle** sa posúva, takže neorezáva spodok karty Aircraft; v šablónach prehliadok a SOF / AMAM / ASAM vysvetlenie, že tlačidlá správy šablón vidia len roly s oprávnením. |
+| 0.134 | **Ďalší termín prehliadky sa vždy počíta od skutočného vykonania** (aj pri vykonaní v tolerancii mínus; pravidlo z 0.51 zrušené). |
+| 0.135 | **Batteries:** tlačidlo **Replace** (výmena bez demontáže a montáže – nastaví dátum výmeny a vynuluje počítanie hodín), História výmen; pri vykonaní hodinovej práce sa dá nálet vykonania zadať ručne (oprava chyby pri odpise). |
+| 0.136 | Stĺpce prác **Aircraft hours done / Aircraft hours actual** (Hoist: Done / Actual v FH / cykloch); pri **Edit** poslednej výmeny sa dá opraviť aj nálet / cykly vykonania; na stránke Hoist upozornenie, že montáž FRIES / IAFTS je v Install. |
+| 0.137 | Close fault ostáva bez náletu a pristátí (Disc hours a Landings sa zapisujú pri vzniku poruchy); interná migrácia schémy V50 (nepoužitý stĺpec). |
 
 ## Testovanie
 Zoznam testov pre beta testerov od verzie 0.70.0 je v dokumente [BETA_TESTY.md](BETA_TESTY.md).

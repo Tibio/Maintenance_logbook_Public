@@ -1,6 +1,6 @@
 # Maintenance Logbook – zoznam testov pre beta testerov (od verzie 0.70.0)
 
-Dokument je kontrolný zoznam toho, čo sa od verzie 0.70.0 zmenilo a čo má tester vyskúšať. Platí pre verziu **0.133.2**. Časti 1 – 20 sú z predchádzajúcich verzií (opravené podľa 0.133), nové funkcie 0.124 – 0.133 sú v častiach 21 – 27.
+Dokument je kontrolný zoznam toho, čo sa od verzie 0.70.0 zmenilo a čo má tester vyskúšať. Platí pre verziu **0.137.1**. Časti 1 – 20 sú z predchádzajúcich verzií (opravené podľa 0.133), nové funkcie 0.124 – 0.133 sú v častiach 21 – 27, zmeny 0.133.3 – 0.137 v častiach 28 – 31.
 Názvy obrazoviek, tlačidiel a stĺpcov sú v anglickom znení (v slovenskom UI sú preložené).
 
 ## Ako testovať
@@ -242,7 +242,7 @@ Pravidlo: **S/N je jedinečné v rámci jedného NSN** (iné NSN môže mať rov
 - [ ] **Planned inspections**, **Special inspections**, práce na stránke **Hoist:** dvojklik = **Complete**.
 - [ ] **SOF / AMAM / ASAM:** dvojklik na otvorenú správu = Complete; uzavretá správa sa dvojklikom nemení.
 - [ ] **PMD / PMS / PMI:** dvojklik = Perform (časť 22).
-- [ ] **Batteries, Component changes, Flight log** a ostatné tabuľky: dvojklik = **Edit** (bez zmeny).
+- [ ] **Batteries:** dvojklik = **Replace** (od 0.135). **Component changes, Flight log** a ostatné tabuľky: dvojklik = **Edit** (bez zmeny).
 
 ## 25. Store > Tool list, Journal, Engine a poradie stĺpcov (0.131)
 
@@ -267,6 +267,32 @@ Pravidlo: **S/N je jedinečné v rámci jedného NSN** (iné NSN môže mať rov
 - [ ] Horná tabuľka **Equipment on this aircraft** ukazuje vedľa udalostí aj cykly, napr. `Events: 3500   Cycles: 10.00`.
 - [ ] Tlačidlo **Add cycles**: okno nemá pole Hoist S/N (berie sa S/N namontovaného hoistu); polia majú **tooltip** (aj v Edit).
 - [ ] Scenár: odmontujte hoist, namontujte ho na iné lietadlo – udalosti aj cykly sa prenesú so skladom.
+
+## 28. Ďalší termín od vykonania a oprava náletu pri vykonaní (0.134 – 0.136)
+
+- [ ] **Planned inspections:** vykonajte prácu s intervalom 40 FH o hodinu skôr (v tolerancii mínus) – ďalší termín je **vykonanie + 40 FH**, nie pôvodný termín + 40. Rovnako pri dátumových prácach (dátum vykonania + interval).
+- [ ] V dialógu Complete je text „The next due is calculated from the date of completion.“
+- [ ] Pri hodinových prácach je v dialógu Complete pole **Set aircraft hours (optional)**: ak ho vyplníte, nálet vykonania je vaša hodnota (nie nálet z Flight logu); prázdne pole = nálet k dátumu vykonania. Pri práce na Hoist ide o cykly (**Set hoist cycles**).
+- [ ] Tlačidlo **Edit** poslednej výmeny: pole Set aircraft hours / hoist cycles je predvyplnené uloženou hodnotou a dá sa opraviť; zmena sa zapíše do histórie.
+- [ ] Stĺpce v tabuľke prác sa volajú **Aircraft hours done** (nálet pri poslednom vykonaní) a **Aircraft hours actual** (aktuálny nálet lietadla); na stránke Hoist **Done (FH / cycles)** a **Actual (FH / cycles)**.
+
+## 29. Batteries – Replace a História výmen (0.135)
+
+- [ ] Karta **Batteries** (Inspections) má tlačidlo **Replace**: vyberte batériu, dátum výmeny a potvrďte – **Date of replacement** sa nastaví, nálet batérie sa vynuluje a riadok už nie je červený (po výmene sa prepočíta termín).
+- [ ] Dvojklik na riadok batérie otvorí **Replace**; úprava batérie je tlačidlom Edit.
+- [ ] **History** pri batérii ukazuje históriu výmen (dátum, S/N, názov, poznámka) a nepýta S/N; **Undo** pri batériách nie je.
+- [ ] Batéria s dvojitým limitom (dni aj hodiny): po Replace platí nový termín od dátumu výmeny aj nový nálet 0.
+
+## 30. Add multiple flights – Paste a okno Informácie o lietadle (0.133.3)
+
+- [ ] **Flight log > Add multiple**, tlačidlo **Paste**: skopírujte obyčajný text (nie bunky z Excelu) – zobrazí sa hlásenie „The clipboard does not contain table rows. Copy cells from Excel first.“ a dátum zostane nezmenený. Skopírované bunky z Excelu sa vložia ako riadky; riadok bez dátumu dostane predvolený dátum okna.
+- [ ] **Aircraft info:** kartu Aircraft vidíte celú (aj spodné riadky Engine S/N); pri malom okne sa obsah posúva a tlačidlá nič neprekrývajú.
+- [ ] **Templates > Inspection template** a **SOF / AMAM / ASAM template**: roly bez oprávnenia na správu šablón (napr. `user`) tlačidlá Add / Edit / Import nevidia a pod tabuľkou je vysvetľujúci text; `mtx_eng`, `head_eng` a `admin` ich vidia.
+
+## 31. Hoist a vybavenie (0.136)
+
+- [ ] **Hoist:** pod prehľadom vybavenia je upozornenie, že sivé riadky sú práce na nenamontovanom vybavení a FRIES / IAFTS sa montuje v **Components > Hoist (Install)**.
+- [ ] **Close fault:** Disc hours a Landings sa zapisujú pri vzniku poruchy (predvyplnené aktuálnymi súčtami lietadla); pri uzavretí poruchy sa nálet ani pristátia nezadávajú.
 
 ## Nahlásenie chýb
 
