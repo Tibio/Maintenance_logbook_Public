@@ -1,6 +1,6 @@
 # Maintenance Logbook – zoznam testov pre beta testerov (od verzie 0.70.0)
 
-Dokument je kontrolný zoznam toho, čo sa od verzie 0.70.0 zmenilo a čo má tester vyskúšať. Platí pre verziu **0.137.1**. Časti 1 – 20 sú z predchádzajúcich verzií (opravené podľa 0.133), nové funkcie 0.124 – 0.133 sú v častiach 21 – 27, zmeny 0.133.3 – 0.137 v častiach 28 – 31.
+Dokument je kontrolný zoznam toho, čo sa od verzie 0.70.0 zmenilo a čo má tester vyskúšať. Platí pre verziu **0.139.1**. Časti 1 – 20 sú z predchádzajúcich verzií (opravené podľa 0.133), nové funkcie 0.124 – 0.133 sú v častiach 21 – 27, zmeny 0.133.3 – 0.137 v častiach 28 – 31, nové funkcie 0.138 – 0.139 v častiach 32 – 33.
 Názvy obrazoviek, tlačidiel a stĺpcov sú v anglickom znení (v slovenskom UI sú preložené).
 
 ## Ako testovať
@@ -293,6 +293,22 @@ Pravidlo: **S/N je jedinečné v rámci jedného NSN** (iné NSN môže mať rov
 
 - [ ] **Hoist:** pod prehľadom vybavenia je upozornenie, že sivé riadky sú práce na nenamontovanom vybavení a FRIES / IAFTS sa montuje v **Components > Hoist (Install)**.
 - [ ] **Close fault:** Disc hours a Landings sa zapisujú pri vzniku poruchy (predvyplnené aktuálnymi súčtami lietadla); pri uzavretí poruchy sa nálet ani pristátia nezadávajú.
+
+## 32. Component info, História skladu a lietadla, Store overview, Engine (0.138)
+
+- [ ] **Store > Component list:** dvojklik na riadok alebo tlačidlo **Component info** otvorí okno s údajmi dielu (Item name, S/N, NSN, P/N, kde je, hodiny, termíny výmeny, Remark) a pod nimi históriou pohybov dielu (vstup do skladu, montáže, demontáže); históriu možno vytlačiť alebo uložiť ako PDF. Úprava riadka je tlačidlom Edit.
+- [ ] **Components > Component changes:** dvojklik na riadok alebo tlačidlo **Component info** otvorí to isté okno pre namontovaný diel (s aktuálnym náletom komponentu).
+- [ ] Tlačidlo **History** v Store sa volá **Store history**, vo Výmenách komponentov **Aircraft history** (montáže a demontáže dielov vybraného lietadla, najnovšie navrchu).
+- [ ] Tlačidlo **Store overview** ukáže počty a sumy skladu (kusy, rôzne položky, kusy bez NSN, súčet hodín, najstarší kus, pohyby za posledných 30 dní) a karty By item / By aircraft; zobrazenú kartu možno vytlačiť alebo uložiť ako PDF.
+- [ ] Skupina **Schedules** už neexistuje; **HIT** a **ENG / APU history** sú v **Components > Engine** (karty). Role s oprávnením na ne ich vidia aj tam.
+
+## 33. Stav komponentu RED X a filter v Store history (0.139)
+
+- [ ] **Remove from aircraft** (komponent alebo batéria): nepovinné pole **Status code** s voľbou prázdne / RED X. Po uložení je diel v sklade s týmto stavom, riadok je červený a **Status since** = dátum demontáže.
+- [ ] **Install** (montáž zo skladu): po výbere položky sa **Status code** predvyplní jej stavom; zmenou stavu (prázdne ↔ RED X) sa Status since nastaví na dátum montáže; ak stav nezmeníte, dátum ostane pôvodný.
+- [ ] **Store > Component list > Edit:** stĺpec Status code ponúka len prázdne a X; zmena stavu nastaví Status since na dnešný dátum; iná úprava (napr. S/N) dátum nemení. Stĺpec Status since sa neupravuje.
+- [ ] **Component info** ukazuje Status code a Status since (červene pri RED X) v sklade aj na lietadle.
+- [ ] **Store history:** do poľa Filter zadajte NSN (aj bez pomlčiek) a / alebo názov – tabuľka sa zúži a vedľa počtu riadkov je **In store now**: počet položiek, ktoré sú teraz v sklade a filtru zodpovedajú (v zátvorke počet neprevádzkyschopných). Pri **Aircraft history** sa počet „v sklade“ nezobrazuje.
 
 ## Nahlásenie chýb
 
