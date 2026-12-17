@@ -6,7 +6,7 @@ Letecká technika nie je v kóde, je v databáze: pridáva, archivuje a maže sa
 > Tento verejný repozitár obsahuje len popis projektu (README) a licenciu. Zdrojové kódy, testy a interná dokumentácia sú v súkromnom repozitári.
 
 ## Stav projektu (17. 12. 2026)
-- **Aktuálna verzia 0.139.1** (build a testy potvrdené).
+- **Aktuálna verzia 0.158.4** (build a testy potvrdené).
 - **Platforma:** jeden súbor `MaintenanceLogbook.exe`, .NET Framework 4.8 x64, WinForms, SQLite zo System32 (`winsqlite3.dll`), bez knižníc tretích strán a bez sieťovej komunikácie (okrem zdieľaného disku).
 - **Databáza je lokálna** (per účet Windows, WAL); kópia sa synchronizuje cez zdieľaný disk medzi 2–3 PC (prevzatie novšej kópie, zápis počas práce na pozadí, konflikt sa uloží bokom). Databáza priamo na sieťovom disku sa nepoužíva.
 - **Bezpečnosť:** databáza je **šifrovaná** (AES-256 s kontrolou integrity; súbor na disku aj kópie na share a zálohy, počas práce sa databáza drží v pamäti), prístup chráni **heslo databázy** a **heslo používateľa**, audit log len na pridávanie, oprávnenia kontrolované aj v dátovej vrstve. Podpis exe je odložený (chýba certifikát).
@@ -152,12 +152,30 @@ Roly a ich oprávnenia sú uložené v databáze a spravuje ich administrátor v
 | 0.137 | Close fault ostáva bez náletu a pristátí (Disc hours a Landings sa zapisujú pri vzniku poruchy); interná migrácia schémy V50 (nepoužitý stĺpec). |
 | 0.138 | **Component info** (údaje dielu a história jeho pohybov; v Store aj vo Výmenách komponentov), **Store history** a **Aircraft history** (premenované tlačidlá History), **Store overview** (počty a sumy skladu); skupina Schedules zrušená, HIT a ENG / APU history sú v Components > Engine. |
 | 0.139 | **Stav komponentu RED X** s dátumom zmeny (Remove from aircraft, Install, Store > Component list, Component info); filter v Store history s počtom položiek, ktoré sú teraz v sklade. |
+| 0.139.2–0.139.8 | Drobné opravy ovládania: počet riadkov sa prepočíta po filtri, vybraný farebný riadok si ponechá farbu stavu, polia len na čítanie sú viditeľne šedé, **Edit / Delete / Complete / History sú vypnuté, kým nie je vybraný riadok**, lepší kontrast stavových farieb, záložiek a filtrov v tmavom režime. |
+| 0.140 | **Klávesové skratky v tabuľkách** (Enter = Edit, Insert = Add, Delete = Delete, F5 = obnoviť, Ctrl+F = filter, Esc = vymazať filter) a **kontextové menu riadka** (pravé tlačidlo); skratky stlačia tlačidlo lišty, takže platia rovnaké oprávnenia ako pri kliknutí. |
+| 0.141 | **Ctrl+Enter = Save** v dialógoch (aj z viacriadkového poľa). |
+| 0.142 | Vlastné okno správ a potvrdení vo vzhľade aplikácie (svetlý aj tmavý režim). |
+| 0.143 | Pri chybe v dialógu sa **zameria a zvýrazní chybné pole**; toast s textom chyby ostáva. |
+| 0.144 | **Filter** tabuliek: popis „Search…“, tlačidlo × na vymazanie a počet „12 / 340 rows“. |
+| 0.145 | Triedenie klikom na hlavičku zachová vybraný riadok a **uloží sa** pre ďalšie otvorenie. |
+| 0.146–0.147 | Prázdna tabuľka ukáže „No rows“ (alebo „No rows match the filter“); v dialógoch sa neopakuje nadpis rovnaký ako titulok okna. |
+| 0.148 | **Fleet overview:** tlačidlá **Columns...** (výber viditeľných stĺpcov) a **Reset layout**; export ostáva úplný. |
+| 0.149 | **Popisky (tooltipy)** tlačidiel líšt s klávesovou skratkou. |
+| 0.150 | **Odznak s počtom splatných položiek** pri karte Due list a trupové číslo vybraného lietadla v titulku okna. |
+| 0.151 | **Legenda farieb riadkov** pod tabuľkami s termínmi (červená, žltá, fialová, šedá podľa pravidiel a prahov aplikácie). |
+| 0.152 | Hlavné okno si po zrušení maximalizácie pamätá poslednú normálnu veľkosť a polohu. |
+| 0.153 | **Odznaky pri kartách** Planned inspections, Special inspections, Batteries, SOF / AMAM / ASAM, Maintenance records a PMD / PMS / PMI (počet položiek po termíne). |
+| 0.154 | Odznaky aj pri kartách Components a Hoist; **nový prepínač svetlý / tmavý režim** (jeden spojený prepínač s ikonami slnka a mesiaca), menší v prihlasovacom okne. |
+| 0.155 | **Code lists > Status symbols:** nové stĺpce **Description**, **Row colour** a **Affects serviceability** (Yes / No). Prevádzkyschopnosť sa riadi týmto nastavením (predvolene len RED X robí lietadlo neprevádzkyschopným; symbol „+“ už nespôsobuje LIMITED) a riadky záznamov údržby sa farbia podľa nastavenia (predtým boli všetky otvorené červené). Vypnuté tlačidlá sú výraznejšie zosivené; Edit / Delete sú bez vybraného riadka vypnuté aj v Code lists, typoch a verziách lietadiel a v šablónach. Odznak pri Maintenance records počíta len otvorené poruchy RED X (karta Engine odznak zatiaľ nemá). |
+| 0.156–0.157 | **Undo:** malé tlačidlo so šípkou späť v hlavičke (vľavo od prepínača svetlý / tmavý režim) vráti **poslednú zmenu** (1 krok, len vlastná zmena, len počas otvorenia aplikácie a len na stránke, kde zmena vznikla). Nevracia sa používatelia, roly, heslá a hromadný import. |
+| 0.158 | Popisky tlačidiel References, Update on aircraft, Import from aircraft data, Copy from version, Activate a Import / Export v NSN list. |
 
 ## Testovanie
 Zoznam testov pre beta testerov od verzie 0.70.0 je v dokumente [BETA_TESTY.md](BETA_TESTY.md).
 
 ## Plán ďalšej práce
-Šifrovanie databázy heslom je dokončené a overené (0.63–0.67); zjednotenie plánovaných prác a šablón dokončené (0.70–0.78); audity kódu sú spracované (0.90–0.94). Ďalej: vnútorné zjednodušenie kódu (bez zmeny správania) a funkcie podľa podnetov testerov.
+Šifrovanie databázy heslom je dokončené a overené (0.63–0.67); zjednotenie plánovaných prác a šablón dokončené (0.70–0.78); audity kódu sú spracované (0.90–0.94). Ďalej: vnútorné zjednodušenie kódu (bez zmeny správania) a funkcie podľa podnetov testerov; odznak pri karte Engine (pravidlo sa určí neskôr).
 
 Návrh bez implementácie: prílohy k záznamom (sken protokolu, foto poruchy, PDF). Odložené: životnosť komponentov (LLP / TBO / TSN / CSN), upozornenia pri štarte.
 

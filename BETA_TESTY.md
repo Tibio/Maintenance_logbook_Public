@@ -1,6 +1,6 @@
 # Maintenance Logbook – zoznam testov pre beta testerov (od verzie 0.70.0)
 
-Dokument je kontrolný zoznam toho, čo sa od verzie 0.70.0 zmenilo a čo má tester vyskúšať. Platí pre verziu **0.139.1**. Časti 1 – 20 sú z predchádzajúcich verzií (opravené podľa 0.133), nové funkcie 0.124 – 0.133 sú v častiach 21 – 27, zmeny 0.133.3 – 0.137 v častiach 28 – 31, nové funkcie 0.138 – 0.139 v častiach 32 – 33.
+Dokument je kontrolný zoznam toho, čo sa od verzie 0.70.0 zmenilo a čo má tester vyskúšať. Platí pre verziu **0.158.4**. Časti 1 – 20 sú z predchádzajúcich verzií (opravené podľa 0.133), nové funkcie 0.124 – 0.133 sú v častiach 21 – 27, zmeny 0.133.3 – 0.137 v častiach 28 – 31, nové funkcie 0.138 – 0.139 v častiach 32 – 33, ovládanie tabuliek a okien 0.139.2 – 0.152 v častiach 34 – 36, odznaky, prepínač vzhľadu a Status symbols 0.153 – 0.155 v častiach 37 – 38, Undo a popisky 0.156 – 0.158 v častiach 39 – 40.
 Názvy obrazoviek, tlačidiel a stĺpcov sú v anglickom znení (v slovenskom UI sú preložené).
 
 ## Ako testovať
@@ -309,6 +309,60 @@ Pravidlo: **S/N je jedinečné v rámci jedného NSN** (iné NSN môže mať rov
 - [ ] **Store > Component list > Edit:** stĺpec Status code ponúka len prázdne a X; zmena stavu nastaví Status since na dnešný dátum; iná úprava (napr. S/N) dátum nemení. Stĺpec Status since sa neupravuje.
 - [ ] **Component info** ukazuje Status code a Status since (červene pri RED X) v sklade aj na lietadle.
 - [ ] **Store history:** do poľa Filter zadajte NSN (aj bez pomlčiek) a / alebo názov – tabuľka sa zúži a vedľa počtu riadkov je **In store now**: počet položiek, ktoré sú teraz v sklade a filtru zodpovedajú (v zátvorke počet neprevádzkyschopných). Pri **Aircraft history** sa počet „v sklade“ nezobrazuje.
+
+## 34. Tabuľky: tlačidlá bez výberu, skratky, filter, triedenie (0.139.2 – 0.146)
+
+- [ ] Po otvorení karty (napr. Planned inspections, Maintenance records, Code lists) sú **Edit / Delete / Complete / History** vypnuté a **jasne zosivené**; po výbere riadka sa zapnú. Rola bez práva tlačidlo nevidí.
+- [ ] Skontrolujte aj **Code lists** (Edit / Delete), **Aircraft types / versions** a **Templates** (Edit, Deactivate, Activate): bez vybraného riadka sú vypnuté.
+- [ ] Skratky v tabuľke: **Enter** = Edit, **Insert** = Add, **Delete** = Delete (s potvrdením), **F5** = obnoviť, **Ctrl+F** = skok do filtra, **Esc** = vymaže filter. Skratka nefunguje, ak je tlačidlo skryté alebo vypnuté.
+- [ ] **Pravé tlačidlo** na riadku vyberie riadok a ukáže menu s akciami lišty (nedostupné sú sivé).
+- [ ] Filter: popis **Search…**, tlačidlo **×** vymaže text, vedľa poľa je počet **12 / 340 rows** (aktualizuje sa pri písaní).
+- [ ] Klik na hlavičku stĺpca zmení triedenie, **vybraný riadok ostane vybraný**; po zatvorení a otvorení karty (aj po reštarte) sa triedenie pamätá.
+- [ ] Prázdna tabuľka ukáže **No rows**; ak riadky skryl filter, **No rows match the filter**.
+- [ ] Vybraný červený / žltý riadok si ponechá farbu stavu (je len tmavší); polia len na čítanie v dialógoch sú viditeľne šedé.
+
+## 35. Dialógy a hlásenia (0.141 – 0.143, 0.147)
+
+- [ ] **Ctrl+Enter** v dialógu (aj z viacriadkového poľa) uloží ako tlačidlo Save / Add.
+- [ ] Potvrdenia a hlásenia sú v okne vo vzhľade aplikácie (svetlý aj tmavý režim).
+- [ ] Pri chybe v dialógu (napr. prázdne povinné pole) sa **zameria a zvýrazní chybné pole**; toast s textom chyby ostáva.
+- [ ] V dialógoch sa neopakuje nadpis rovnaký ako titulok okna.
+
+## 36. Fleet overview, tooltipy, farby a okno (0.148 – 0.152)
+
+- [ ] **Fleet overview > Columns...**: odškrtnite stĺpce – po OK zmiznú a po reštarte ostanú skryté; Tail number sa skryť nedá. **Reset layout** vráti šírky, poradie, skryté stĺpce aj triedenie. Export do Excelu / PDF obsahuje všetky stĺpce.
+- [ ] Popisky tlačidiel (podržte myš): Add, Edit, Delete, Refresh majú skratku; Export CSV / Save as PDF, Close fault, Defer, History, Complete, Reopen, Set role, Reset password, Deactivate / Activate, Archive / Unarchive majú vysvetlenie.
+- [ ] **Due list** má pri karte červený odznak s počtom splatných položiek; v titulku okna je trupové číslo vybraného lietadla (po prepnutí lietadla sa mení).
+- [ ] Pod tabuľkami s termínmi (Planned / Special inspections, Hoist, komponenty, Due list, Forecast) je **legenda farieb** a zodpovedá farbám riadkov.
+- [ ] Okno zväčšite / zmenšite, maximalizujte a zrušte maximalizáciu: **vráti sa na poslednú normálnu veľkosť a polohu**.
+
+## 37. Odznaky pri kartách a prepínač vzhľadu (0.153 – 0.154)
+
+- [ ] Odznak (červené číslo) sa ukáže pri kartách **Planned inspections, Special inspections, Batteries, Components, Hoist, SOF / AMAM / ASAM** (počet položiek po termíne alebo v tolerancii plus) a pri **PMD / PMS / PMI** (práce po termíne + neplatné PMD). Po vykonaní práce sa číslo zmenší, karta bez položiek odznak nemá; popisok ukáže počet.
+- [ ] Pri **Maintenance records** sa počítajú **len otvorené poruchy RED X** (otvorená porucha so symbolom „+“ sa nepočíta). Karta **Engine** odznak zatiaľ nemá.
+- [ ] **Prepínač svetlý / tmavý režim** (v hlavičke vedľa tlačidla Mode a na prihlasovacom okne) je jeden spojený prvok s ikonami slnka a mesiaca; aktívna polovica je zvýraznená; kliknutie na druhú polovicu prepne vzhľad. Na prihlasovacom okne je menší. Skontrolujte pri 100 %, 125 % a 150 % škálovania.
+
+## 38. Status symbols – popis, farba riadku, vplyv na prevádzkyschopnosť (0.155)
+
+- [ ] **Records > Code lists > Status symbols** má stĺpce **Description**, **Row colour** a **Affects serviceability**; Add / Edit ich ponúkne (farba: None, Red, Yellow, Gold, Light green, Purple; vplyv: No / Yes).
+- [ ] Predvolene má **Yes len RED X** (červená); symbol „+“ má žltú farbu a vplyv No.
+- [ ] **Operations > Maintenance records:** otvorené poruchy sa farbia podľa nastavenia symbolu (nie všetky červené); uzavreté poruchy bez farby; odložená porucha (Defer) je žltá, po prekročení odkladu červená.
+- [ ] Zmeňte pre symbol „+“ vplyv na Yes – lietadlo s otvorenou poruchou „+“ je **UNSERVICEABLE** (Aircraft info / Fleet overview uvádza dôvod); po návrate na No sa stav vráti. Otvorená porucha „+“ už nespôsobuje LIMITED.
+- [ ] Na existujúcej databáze po aktualizácii zostanú ostatné údaje nezmenené a nové stĺpce majú predvolené hodnoty.
+
+## 39. Undo (0.156 – 0.157)
+
+- [ ] V hlavičke je **malé tlačidlo so šípkou späť**, vľavo od prepínača svetlý / tmavý režim; na všetkých stránkach je na rovnakom mieste. Bez zmeny je vypnuté (tlmené).
+- [ ] Uložte novú zmenu (napr. **Add** letu, **Edit** záznamu údržby, **Delete** riadka) – tlačidlo sa zapne **len na tejto stránke a pri tomto lietadle**; na inej stránke je vypnuté. Popisok ukáže, čo sa vráti.
+- [ ] Klik vráti **poslednú zmenu** (pridaný riadok zmizne, upravené hodnoty sa vrátia, zmazaný riadok sa obnoví – aj lietadlo s jeho letmi) a v stavovom riadku je hlásenie. Druhý krok späť **nie je** (len 1 krok).
+- [ ] Po zatvorení a opätovnom otvorení aplikácie ani po prihlásení iného používateľa sa nedá vrátiť zmena z predchádzajúceho behu.
+- [ ] Nevracia sa: používatelia, roly a heslá, nastavenia, hromadný import a obnova zo zálohy. Ak sa údaje medzitým zmenili tak, že zmenu nejde vrátiť, zobrazí sa upozornenie a nič sa nezmení.
+
+## 40. Popisky šablón a NSN list (0.158)
+
+- [ ] **References** (Planned inspections, Due list): popisok vysvetľuje, že otvorí tabuľku referencií len na čítanie.
+- [ ] **Templates > Inspection template:** popisky tlačidiel **Update on aircraft**, **Import from aircraft data**, **Copy from version** a **Activate** zodpovedajú tomu, čo tlačidlo robí; pri **SOF / AMAM / ASAM template** má Update on aircraft popisok o aktualizácii otvorených správ.
+- [ ] **Records > NSN list:** popisky tlačidiel **Import** a **Export** (Excel, hárok nsn_list).
 
 ## Nahlásenie chýb
 
