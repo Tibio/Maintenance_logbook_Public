@@ -1,6 +1,6 @@
 # Maintenance Logbook – zoznam testov pre beta testerov (od verzie 0.70.0)
 
-Dokument je kontrolný zoznam toho, čo sa od verzie 0.70.0 zmenilo a čo má tester vyskúšať. Platí pre verziu **0.158.4**. Časti 1 – 20 sú z predchádzajúcich verzií (opravené podľa 0.133), nové funkcie 0.124 – 0.133 sú v častiach 21 – 27, zmeny 0.133.3 – 0.137 v častiach 28 – 31, nové funkcie 0.138 – 0.139 v častiach 32 – 33, ovládanie tabuliek a okien 0.139.2 – 0.152 v častiach 34 – 36, odznaky, prepínač vzhľadu a Status symbols 0.153 – 0.155 v častiach 37 – 38, Undo a popisky 0.156 – 0.158 v častiach 39 – 40.
+Dokument je kontrolný zoznam toho, čo sa od verzie 0.70.0 zmenilo a čo má tester vyskúšať. Platí pre verziu **0.161.1**. Časti 1 – 20 sú z predchádzajúcich verzií (opravené podľa 0.133), nové funkcie 0.124 – 0.133 sú v častiach 21 – 27, zmeny 0.133.3 – 0.137 v častiach 28 – 31, nové funkcie 0.138 – 0.139 v častiach 32 – 33, ovládanie tabuliek a okien 0.139.2 – 0.152 v častiach 34 – 36, odznaky, prepínač vzhľadu a Status symbols 0.153 – 0.155 v častiach 37 – 38, Undo a popisky 0.156 – 0.158 v častiach 39 – 40, farebné limity a rozloženie exportu 0.158.6 – 0.161 v časti 41.
 Názvy obrazoviek, tlačidiel a stĺpcov sú v anglickom znení (v slovenskom UI sú preložené).
 
 ## Ako testovať
@@ -363,6 +363,17 @@ Pravidlo: **S/N je jedinečné v rámci jedného NSN** (iné NSN môže mať rov
 - [ ] **References** (Planned inspections, Due list): popisok vysvetľuje, že otvorí tabuľku referencií len na čítanie.
 - [ ] **Templates > Inspection template:** popisky tlačidiel **Update on aircraft**, **Import from aircraft data**, **Copy from version** a **Activate** zodpovedajú tomu, čo tlačidlo robí; pri **SOF / AMAM / ASAM template** má Update on aircraft popisok o aktualizácii otvorených správ.
 - [ ] **Records > NSN list:** popisky tlačidiel **Import** a **Export** (Excel, hárok nsn_list).
+
+## 41. Farebné limity, odtiene a export vpravo (0.158.6 – 0.161)
+
+- [ ] **Batérie:** v Batteries vykonajte **Replace** (Complete) a nastavte nový termín výmeny v dňoch (napr. 90 dní) – riadok je **žltý**, nie červený. Pri 0 dňoch alebo po termíne je červený. Legenda pod tabuľkou sa zobrazí hneď po vykonaní.
+- [ ] **Hodinový limit batérie / komponentu:** zostatok do 100 FH je žltý, červený až pri 0 FH alebo po termíne.
+- [ ] **Export a tlač vpravo:** na stránkach s exportom (Flight log, Planned inspections, Due list, Reports, …) sú Export CSV, Print preview, Print a Save as PDF **vpravo v prvom riadku lišty**, vždy v tomto poradí, Save as PDF úplne vpravo. V úzkom okne idú do vlastného riadka vpravo, text tlačidiel sa neskracuje.
+- [ ] **Code lists > Colour limits** (ako head engineer alebo admin): tabuľka pravidiel so stĺpcami Used on, Red below, Yellow up to. **Edit** zmení vybrané pravidlo (zadajte napr. Red below 10) – po uložení sa farby riadkov a legenda na príslušných stránkach zmenia. Neplatná hodnota (záporná, druhý limit pod prvým) sa odmietne.
+- [ ] **Default** vráti vybrané pravidlo na predvolené hodnoty, **Default all** všetky. Ako bežný používateľ (user, mtx_eng) tlačidlá Edit / Default nie sú dostupné a limity sa nedajú meniť.
+- [ ] **Code lists > Row colours:** zmeňte odtieň farby (napr. červenú) pre svetlý a tmavý režim; odtieň, na ktorom by text nebol čitateľný, sa odmietne. Po opätovnom zobrazení stránky sú riadky v novom odtieni; tlač a PDF ostávajú vždy vo svetlých odtieňoch.
+- [ ] **SOF / AMAM / ASAM:** pod tabuľkou je legenda (červená, zlatá, svetlozelená); po zmene limitu AWR v Colour limits sa legenda aj farby riadkov zmenia.
+- [ ] **Settings > General** a **Settings > Backup:** tlačidlo **Default** vráti hodnoty karty na predvolené (nie cesty a nie Security); zmena sa uloží až tlačidlom Save, po Cancel nič.
 
 ## Nahlásenie chýb
 

@@ -5,8 +5,8 @@ Letecká technika nie je v kóde, je v databáze: pridáva, archivuje a maže sa
 
 > Tento verejný repozitár obsahuje len popis projektu (README) a licenciu. Zdrojové kódy, testy a interná dokumentácia sú v súkromnom repozitári.
 
-## Stav projektu (17. 12. 2026)
-- **Aktuálna verzia 0.158.4** (build a testy potvrdené).
+## Stav projektu (18. 12. 2026)
+- **Aktuálna verzia 0.161.1** (build a testy potvrdené).
 - **Platforma:** jeden súbor `MaintenanceLogbook.exe`, .NET Framework 4.8 x64, WinForms, SQLite zo System32 (`winsqlite3.dll`), bez knižníc tretích strán a bez sieťovej komunikácie (okrem zdieľaného disku).
 - **Databáza je lokálna** (per účet Windows, WAL); kópia sa synchronizuje cez zdieľaný disk medzi 2–3 PC (prevzatie novšej kópie, zápis počas práce na pozadí, konflikt sa uloží bokom). Databáza priamo na sieťovom disku sa nepoužíva.
 - **Bezpečnosť:** databáza je **šifrovaná** (AES-256 s kontrolou integrity; súbor na disku aj kópie na share a zálohy, počas práce sa databáza drží v pamäti), prístup chráni **heslo databázy** a **heslo používateľa**, audit log len na pridávanie, oprávnenia kontrolované aj v dátovej vrstve. Podpis exe je odložený (chýba certifikát).
@@ -170,6 +170,10 @@ Roly a ich oprávnenia sú uložené v databáze a spravuje ich administrátor v
 | 0.155 | **Code lists > Status symbols:** nové stĺpce **Description**, **Row colour** a **Affects serviceability** (Yes / No). Prevádzkyschopnosť sa riadi týmto nastavením (predvolene len RED X robí lietadlo neprevádzkyschopným; symbol „+“ už nespôsobuje LIMITED) a riadky záznamov údržby sa farbia podľa nastavenia (predtým boli všetky otvorené červené). Vypnuté tlačidlá sú výraznejšie zosivené; Edit / Delete sú bez vybraného riadka vypnuté aj v Code lists, typoch a verziách lietadiel a v šablónach. Odznak pri Maintenance records počíta len otvorené poruchy RED X (karta Engine odznak zatiaľ nemá). |
 | 0.156–0.157 | **Undo:** malé tlačidlo so šípkou späť v hlavičke (vľavo od prepínača svetlý / tmavý režim) vráti **poslednú zmenu** (1 krok, len vlastná zmena, len počas otvorenia aplikácie a len na stránke, kde zmena vznikla). Nevracia sa používatelia, roly, heslá a hromadný import. |
 | 0.158 | Popisky tlačidiel References, Update on aircraft, Import from aircraft data, Copy from version, Activate a Import / Export v NSN list. |
+| 0.158.6–0.158.7 | Opravy: **batéria a komponent s kalendárnym limitom** (dni) sa už nefarbí podľa hodinových prahov (batéria s 90 dňami do výmeny svietila červená); **legenda farieb** pod tabuľkou sa po spustení alebo Complete zobrazí hneď, nie až po prepnutí karty. |
+| 0.159 | **Export a tlač vpravo v tom istom riadku lišty** na všetkých stránkach (Export CSV, Print preview, Print, Save as PDF; Save as PDF je vždy úplne vpravo), od ľavých tlačidiel oddelené zvislou čiarou; ak sa nezmestia, idú do vlastného riadka vpravo. |
+| 0.160 | **Code lists > Colour limits:** farebné limity (červená / žltá) všetkých stránok v jednej tabuľke (Planned inspections, Batteries a Components v hodinách aj dňoch, Due list, Fleet overview, Calibrations, SOF / AMAM / ASAM) s tlačidlami Edit, Default a Default all. **Code lists > Row colours:** odtiene farieb riadkov pre svetlý aj tmavý režim (text musí ostať čitateľný). Meniť ich môže len head engineer a administrátor, platia pre všetkých používateľov a idú do auditu. **Settings:** tlačidlo **Default** na kartách General a Backup vráti hodnoty danej karty na predvolené (nie cesty ani Security; uloží sa až cez Save). |
+| 0.161 | **Hodinový limit batérií a komponentov:** červená len pri zostatku 0 FH alebo po termíne, žltá do 100 FH (predtým červená pod 100 FH, žltá do 200 FH); dá sa zmeniť v Code lists > Colour limits. **Legenda farieb na SOF / AMAM / ASAM** (červená, zlatá, svetlozelená podľa limitov). Popis pri kalibráciách berie limit z Colour limits. |
 
 ## Testovanie
 Zoznam testov pre beta testerov od verzie 0.70.0 je v dokumente [BETA_TESTY.md](BETA_TESTY.md).
