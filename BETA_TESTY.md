@@ -1,6 +1,6 @@
 # Maintenance Logbook – zoznam testov pre beta testerov (od verzie 0.70.0)
 
-Dokument je kontrolný zoznam toho, čo sa od verzie 0.70.0 zmenilo a čo má tester vyskúšať. Platí pre verziu **0.161.1**. Časti 1 – 20 sú z predchádzajúcich verzií (opravené podľa 0.133), nové funkcie 0.124 – 0.133 sú v častiach 21 – 27, zmeny 0.133.3 – 0.137 v častiach 28 – 31, nové funkcie 0.138 – 0.139 v častiach 32 – 33, ovládanie tabuliek a okien 0.139.2 – 0.152 v častiach 34 – 36, odznaky, prepínač vzhľadu a Status symbols 0.153 – 0.155 v častiach 37 – 38, Undo a popisky 0.156 – 0.158 v častiach 39 – 40, farebné limity a rozloženie exportu 0.158.6 – 0.161 v časti 41.
+Dokument je kontrolný zoznam toho, čo sa od verzie 0.70.0 zmenilo a čo má tester vyskúšať. Platí pre verziu **0.165.0**. Časti 1 – 20 sú z predchádzajúcich verzií (opravené podľa 0.133), nové funkcie 0.124 – 0.133 sú v častiach 21 – 27, zmeny 0.133.3 – 0.137 v častiach 28 – 31, nové funkcie 0.138 – 0.139 v častiach 32 – 33, ovládanie tabuliek a okien 0.139.2 – 0.152 v častiach 34 – 36, odznaky, prepínač vzhľadu a Status symbols 0.153 – 0.155 v častiach 37 – 38, Undo a popisky 0.156 – 0.158 v častiach 39 – 40, farebné limity a rozloženie exportu 0.158.6 – 0.161 v časti 41, kalendár údržby a plánovanie 0.162 – 0.165 v časti 42.
 Názvy obrazoviek, tlačidiel a stĺpcov sú v anglickom znení (v slovenskom UI sú preložené).
 
 ## Ako testovať
@@ -374,6 +374,22 @@ Pravidlo: **S/N je jedinečné v rámci jedného NSN** (iné NSN môže mať rov
 - [ ] **Code lists > Row colours:** zmeňte odtieň farby (napr. červenú) pre svetlý a tmavý režim; odtieň, na ktorom by text nebol čitateľný, sa odmietne. Po opätovnom zobrazení stránky sú riadky v novom odtieni; tlač a PDF ostávajú vždy vo svetlých odtieňoch.
 - [ ] **SOF / AMAM / ASAM:** pod tabuľkou je legenda (červená, zlatá, svetlozelená); po zmene limitu AWR v Colour limits sa legenda aj farby riadkov zmenia.
 - [ ] **Settings > General** a **Settings > Backup:** tlačidlo **Default** vráti hodnoty karty na predvolené (nie cesty a nie Security); zmena sa uloží až tlačidlom Save, po Cancel nič.
+
+## 42. Kalendár údržby a plánovanie (0.162 – 0.165)
+
+- [ ] **Operations > Maintenance calendar** je na konci skupiny Operations a nepotrebuje vybrané lietadlo. Pri otvorení sú všetky lietadlá **zbalené**; kliknutím na +/- sa lietadlo rozbalí (pod ním riadok na každú položku), po Refresh ostane rozbalené.
+- [ ] Filter **Day / Week** zmení mierku (dni, ISO týždne W51), horizont **30 / 60 / 90 / 180** dní. Dnešok je zvislá čiara, víkendy sú podfarbené. Položky po termíne sú červené v stĺpci dnešného dňa.
+- [ ] Termín je **kosoštvorec** vo farbe ako vo Forecaste; pri hodinovej položke (odhad z priemerného náletu) je šrafovaný s čiarkovaným obrysom. Tooltip nad značkou ukáže Aircraft, Type, Item, Next, Remaining FH, FH/day, Forecast date, Days, Basis.
+- [ ] Filter **All aircraft / Selected aircraft:** Selected ukáže len lietadlo vybrané v bočnom paneli (rozbalené); po zmene lietadla v paneli sa kalendár zmení. Bez vybraného lietadla sa zobrazí Select an aircraft.
+- [ ] Dvojklik na **názov položky** vľavo otvorí kartu, kde položka je (Planned inspections, Special inspections, Batteries, Component changes) pre jej lietadlo.
+- [ ] **Plánovanie (MTXENG):** vyberte riadok položky a kliknite **Plan** (alebo dvojklik v časovej osi) – zadajte Planned date, Duration [days], Note, Save. Na riadku je pruh plánu; **termín (kosoštvorec) sa nezmení**.
+- [ ] **Ťahanie myšou:** pruh plánu sa dá posunúť po dňoch; ťahaním na prázdnom riadku sa vytvorí nový plán; Esc ťahanie zruší. Plán, ktorý končí po termíne (+ Tolerance +), je **červený** a pred uložením sa pýta potvrdenie; plán skôr ako termín − Tolerance − je **žltý**.
+- [ ] **Delete** zruší plán vybranej položky (po potvrdení). Po **Complete** prehliadky plán zmizne.
+- [ ] **Plan together with:** v okne Plan je pole Window [days] a zoznam ďalších prác toho istého lietadla s termínom v okolí plánu; začiarknuté práce dostanú po Save rovnaký dátum a trvanie (všetky naraz). Zoznam sa mení pri zmene dátumu, trvania a okna.
+- [ ] V riadku lietadla je šrafovaný **pás „lietadlo v údržbe“** (zlúčené plány); tooltip ukáže obdobie, počet dní a prác, pri lietadle vľavo je súčet plánovaných dní (napr. – 12 d).
+- [ ] Stĺpec **Planned date** je v Planned inspections, Special inspections, Batteries, Component changes a pri prácach na Hoist (pri viacdňovom pláne s počtom dní, napr. 15.01.2027 (3 d)); po zmene plánu v kalendári sa obnoví.
+- [ ] Účet **TECH** (user) plány vidí, ale tlačidlá Plan a Delete nie sú dostupné a ťahanie nefunguje.
+- [ ] **Print preview / Save as PDF** vytlačí zobrazený kalendár (na šírku, svetlé farby, pruhy plánov aj pás údržby).
 
 ## Nahlásenie chýb
 
