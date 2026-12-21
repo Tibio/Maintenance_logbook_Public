@@ -1,6 +1,6 @@
 # Maintenance Logbook – zoznam testov pre beta testerov (od verzie 0.70.0)
 
-Dokument je kontrolný zoznam toho, čo sa od verzie 0.70.0 zmenilo a čo má tester vyskúšať. Platí pre verziu **0.165.0**. Časti 1 – 20 sú z predchádzajúcich verzií (opravené podľa 0.133), nové funkcie 0.124 – 0.133 sú v častiach 21 – 27, zmeny 0.133.3 – 0.137 v častiach 28 – 31, nové funkcie 0.138 – 0.139 v častiach 32 – 33, ovládanie tabuliek a okien 0.139.2 – 0.152 v častiach 34 – 36, odznaky, prepínač vzhľadu a Status symbols 0.153 – 0.155 v častiach 37 – 38, Undo a popisky 0.156 – 0.158 v častiach 39 – 40, farebné limity a rozloženie exportu 0.158.6 – 0.161 v časti 41, kalendár údržby a plánovanie 0.162 – 0.165 v časti 42.
+Dokument je kontrolný zoznam toho, čo sa od verzie 0.70.0 zmenilo a čo má tester vyskúšať. Platí pre verziu **0.167**. Časti 1 – 20 sú z predchádzajúcich verzií (opravené podľa 0.133), nové funkcie 0.124 – 0.133 sú v častiach 21 – 27, zmeny 0.133.3 – 0.137 v častiach 28 – 31, nové funkcie 0.138 – 0.139 v častiach 32 – 33, ovládanie tabuliek a okien 0.139.2 – 0.152 v častiach 34 – 36, odznaky, prepínač vzhľadu a Status symbols 0.153 – 0.155 v častiach 37 – 38, Undo a popisky 0.156 – 0.158 v častiach 39 – 40, farebné limity a rozloženie exportu 0.158.6 – 0.161 v časti 41, kalendár údržby a plánovanie 0.162 – 0.165 v časti 42, Replace komponentov a batérií 0.166 – 0.167 v časti 43.
 Názvy obrazoviek, tlačidiel a stĺpcov sú v anglickom znení (v slovenskom UI sú preložené).
 
 ## Ako testovať
@@ -242,7 +242,7 @@ Pravidlo: **S/N je jedinečné v rámci jedného NSN** (iné NSN môže mať rov
 - [ ] **Planned inspections**, **Special inspections**, práce na stránke **Hoist:** dvojklik = **Complete**.
 - [ ] **SOF / AMAM / ASAM:** dvojklik na otvorenú správu = Complete; uzavretá správa sa dvojklikom nemení.
 - [ ] **PMD / PMS / PMI:** dvojklik = Perform (časť 22).
-- [ ] **Batteries:** dvojklik = **Replace** (od 0.135). **Component changes, Flight log** a ostatné tabuľky: dvojklik = **Edit** (bez zmeny).
+- [ ] **Batteries** a **Component changes:** dvojklik = **Component info** (od 0.167 aj pri batériách; predtým pri batériách Replace). **Flight log** a ostatné tabuľky: dvojklik = **Edit** (bez zmeny).
 
 ## 25. Store > Tool list, Journal, Engine a poradie stĺpcov (0.131)
 
@@ -276,7 +276,9 @@ Pravidlo: **S/N je jedinečné v rámci jedného NSN** (iné NSN môže mať rov
 - [ ] Tlačidlo **Edit** poslednej výmeny: pole Set aircraft hours / hoist cycles je predvyplnené uloženou hodnotou a dá sa opraviť; zmena sa zapíše do histórie.
 - [ ] Stĺpce v tabuľke prác sa volajú **Aircraft hours done** (nálet pri poslednom vykonaní) a **Aircraft hours actual** (aktuálny nálet lietadla); na stránke Hoist **Done (FH / cycles)** a **Actual (FH / cycles)**.
 
-## 29. Batteries – Replace a História výmen (0.135)
+## 29. Batteries – Replace a História výmen (0.135; od 0.167 nahradené, pozri časť 43)
+
+> Výmena batérie na mieste (nálet späť na nulu) sa od 0.167 už nepoužíva: **Replace** pri batérii teraz vymení batériu za nový kus a stará ide do skladu (časť 43). Body nižšie už neplatia.
 
 - [ ] Karta **Batteries** (Inspections) má tlačidlo **Replace**: vyberte batériu, dátum výmeny a potvrďte – **Date of replacement** sa nastaví, nálet batérie sa vynuluje a riadok už nie je červený (po výmene sa prepočíta termín).
 - [ ] Dvojklik na riadok batérie otvorí **Replace**; úprava batérie je tlačidlom Edit.
@@ -366,7 +368,7 @@ Pravidlo: **S/N je jedinečné v rámci jedného NSN** (iné NSN môže mať rov
 
 ## 41. Farebné limity, odtiene a export vpravo (0.158.6 – 0.161)
 
-- [ ] **Batérie:** v Batteries vykonajte **Replace** (Complete) a nastavte nový termín výmeny v dňoch (napr. 90 dní) – riadok je **žltý**, nie červený. Pri 0 dňoch alebo po termíne je červený. Legenda pod tabuľkou sa zobrazí hneď po vykonaní.
+- [ ] **Batérie:** v Batteries vykonajte **Replace** (od 0.167 výmena za nový kus, časť 43) s termínom výmeny v dňoch (napr. 90 dní) – nová batéria je **žltá**, nie červená. Pri 0 dňoch alebo po termíne je červený. Legenda pod tabuľkou sa zobrazí hneď po vykonaní.
 - [ ] **Hodinový limit batérie / komponentu:** zostatok do 100 FH je žltý, červený až pri 0 FH alebo po termíne.
 - [ ] **Export a tlač vpravo:** na stránkach s exportom (Flight log, Planned inspections, Due list, Reports, …) sú Export CSV, Print preview, Print a Save as PDF **vpravo v prvom riadku lišty**, vždy v tomto poradí, Save as PDF úplne vpravo. V úzkom okne idú do vlastného riadka vpravo, text tlačidiel sa neskracuje.
 - [ ] **Code lists > Colour limits** (ako head engineer alebo admin): tabuľka pravidiel so stĺpcami Used on, Red below, Yellow up to. **Edit** zmení vybrané pravidlo (zadajte napr. Red below 10) – po uložení sa farby riadkov a legenda na príslušných stránkach zmenia. Neplatná hodnota (záporná, druhý limit pod prvým) sa odmietne.
@@ -390,6 +392,20 @@ Pravidlo: **S/N je jedinečné v rámci jedného NSN** (iné NSN môže mať rov
 - [ ] Stĺpec **Planned date** je v Planned inspections, Special inspections, Batteries, Component changes a pri prácach na Hoist (pri viacdňovom pláne s počtom dní, napr. 15.01.2027 (3 d)); po zmene plánu v kalendári sa obnoví.
 - [ ] Účet **TECH** (user) plány vidí, ale tlačidlá Plan a Delete nie sú dostupné a ťahanie nefunguje.
 - [ ] **Print preview / Save as PDF** vytlačí zobrazený kalendár (na šírku, svetlé farby, pruhy plánov aj pás údržby).
+
+## 43. Replace komponentov a batérií, Batteries v Components (0.166 – 0.167)
+
+- [ ] **Components > Batteries:** karta je v skupine **Components** hneď pod Component changes (nie v Inspections). Tlačidlá majú rovnaké rozloženie ako pri Component changes: Create new, Edit, Delete | Install, **Replace**, Remove from aircraft | Component info, Aircraft history. Dvojklik na riadok otvorí Component info.
+- [ ] **Replace – komponent** (Component changes, vyberte riadok): okno ukazuje hore Item name, NSN, P/N a S/N vymieňaného dielu. Povinné polia (tučné a podčiarknuté): **S/N**, **Manufacture date** (predvolene dnes) a **Install date** (predvolene dnes). **Component hours at install date** je predvolene 0; **Replacement due [days]** a **[hours]** sú predvyplnené zo starého dielu a dajú sa zmeniť.
+- [ ] Po **Replace**: v tabuľke je nový riadok (rovnaký názov, NSN, P/N, nové S/N, dátum výroby a montáže, nálet) a starý komponent je v **Store > Component list** (Removed from = lietadlo, Last removed = dátum montáže nového). Zápis je v Aircraft history a v Store history.
+- [ ] **Kontroly:** prázdne S/N, prázdny dátum výroby alebo montáže, dátum výroby po dátume montáže, dátum v budúcnosti, dátum montáže pred montážou starého dielu a S/N, ktoré už existuje pri tom istom NSN, sa odmietnu s hláškou; nič sa nezapíše (starý diel ostane na lietadle).
+- [ ] **Replace – batéria** (Batteries): rovnaké okno a polia ako pri komponente; stará batéria ide do skladu, nová sa namontuje na jej miesto. Pôvodné „Replace“ batérie na mieste (vynulovanie náletu) už nie je.
+- [ ] **Stav RED X:** vymenený diel je v sklade so stavom **RED X** (Status code X, Status since = dátum montáže nového) a v zozname je červený. V okne Replace je o tom poznámka.
+- [ ] **Settings > General** (admin): začiarkavacie pole **Replaced parts get the status RED X in the store** (predvolene zapnuté); po vypnutí a uložení má vymenený diel v sklade stav prázdny. Ako bežný používateľ je pole vypnuté (nedá sa zmeniť). **Default** ho vráti na zapnuté.
+- [ ] **Manufacture date:** nový stĺpec v Component changes, Batteries a Store > Component list; dá sa zadať aj v Create new / Edit. Dátum výroby ostáva dielu pri odobratí do skladu aj pri ďalšej montáži (Install).
+- [ ] **Install – výber dielu:** v okne Select store item je nový stĺpec **Status code**; diely so stavom RED X sú červené.
+- [ ] **Undo:** tlačidlo v hlavičke je výraznejšie – ikona šípky a text **Undo** na žltooranžovej výplni (svetlý aj tmavý režim), výška a šírka ako ostatné tlačidlá. Bez zmeny na stránke je vypnuté (tlmené); po zmene sa zapne a vráti poslednú zmenu. Hlavička sa pri zúženom okne nezalamuje.
+- [ ] **Oprávnenia:** účet bez práva upravovať údaje (napr. rola bez Add / Remove na karte) Replace nevykoná.
 
 ## Nahlásenie chýb
 
