@@ -5,8 +5,8 @@ Letecká technika nie je v kóde, je v databáze: pridáva, archivuje a maže sa
 
 > Tento verejný repozitár obsahuje len popis projektu (README) a licenciu. Zdrojové kódy, testy a interná dokumentácia sú v súkromnom repozitári.
 
-## Stav projektu (21. 12. 2026)
-- **Aktuálna verzia 0.167** (build a testy potvrdené).
+## Stav projektu (22. 12. 2026)
+- **Aktuálna verzia 0.168** (build a testy potvrdené).
 - **Platforma:** jeden súbor `MaintenanceLogbook.exe`, .NET Framework 4.8 x64, WinForms, SQLite zo System32 (`winsqlite3.dll`), bez knižníc tretích strán a bez sieťovej komunikácie (okrem zdieľaného disku).
 - **Databáza je lokálna** (per účet Windows, WAL); kópia sa synchronizuje cez zdieľaný disk medzi 2–3 PC (prevzatie novšej kópie, zápis počas práce na pozadí, konflikt sa uloží bokom). Databáza priamo na sieťovom disku sa nepoužíva.
 - **Bezpečnosť:** databáza je **šifrovaná** (AES-256 s kontrolou integrity; súbor na disku aj kópie na share a zálohy, počas práce sa databáza drží v pamäti), prístup chráni **heslo databázy** a **heslo používateľa**, audit log len na pridávanie, oprávnenia kontrolované aj v dátovej vrstve. Podpis exe je odložený (chýba certifikát).
@@ -181,6 +181,7 @@ Roly a ich oprávnenia sú uložené v databáze a spravuje ich administrátor v
 | 0.165 | Kalendár údržby presunutý do skupiny **Operations**, lietadlá pri otvorení zbalené, filter **All aircraft / Selected aircraft**; stĺpec **Planned date** v Planned inspections, Special inspections, Batteries, Component changes a pri prácach na hoiste. |
 | 0.166 | **Replace** pri komponentoch (Components > Component changes): výmena za nový kus v jednom kroku – povinné S/N, dátum výroby a dátum montáže, nálet predvolene 0, NSN, P/N a termíny výmeny zo starého komponentu; starý komponent ide do skladu. Nový stĺpec **Manufacture date** (aj v sklade). |
 | 0.167 | **Batteries** presunuté do skupiny **Components** s rovnakým rozložením tlačidiel ako Component changes a s tlačidlom **Replace** (stará batéria ide do skladu; pôvodná výmena na mieste zrušená). Vymenený diel dostane v sklade **stav RED X** – dá sa vypnúť v Settings. Výber dielu pri Install ukazuje aj stav. Výraznejšie tlačidlo **Undo**. |
+| 0.168 | Tlačidlo **Refresh** v hlavičke (vľavo od Undo): okamžité načítanie novšej kópie databázy zo zdieľaného disku bez čakania na automatické obnovenie; ak sa nedá (otvorené okno, neuložené zmeny, zmeny ešte nezapísané na zdieľaný disk, nedostupný disk), zobrazí sa dôvod. Oprava tlačidla **Undo** na starších Windows 10. |
 
 ## Testovanie
 Zoznam testov pre beta testerov od verzie 0.70.0 je v dokumente [BETA_TESTY.md](BETA_TESTY.md).
