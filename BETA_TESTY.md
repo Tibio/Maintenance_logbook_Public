@@ -1,6 +1,6 @@
 # Maintenance Logbook – zoznam testov pre beta testerov (od verzie 0.70.0)
 
-Dokument je kontrolný zoznam toho, čo sa od verzie 0.70.0 zmenilo a čo má tester vyskúšať. Platí pre verziu **0.168**. Časti 1 – 20 sú z predchádzajúcich verzií (opravené podľa 0.133), nové funkcie 0.124 – 0.133 sú v častiach 21 – 27, zmeny 0.133.3 – 0.137 v častiach 28 – 31, nové funkcie 0.138 – 0.139 v častiach 32 – 33, ovládanie tabuliek a okien 0.139.2 – 0.152 v častiach 34 – 36, odznaky, prepínač vzhľadu a Status symbols 0.153 – 0.155 v častiach 37 – 38, Undo a popisky 0.156 – 0.158 v častiach 39 – 40, farebné limity a rozloženie exportu 0.158.6 – 0.161 v časti 41, kalendár údržby a plánovanie 0.162 – 0.165 v časti 42, Replace komponentov a batérií 0.166 – 0.167 v časti 43, tlačidlo Refresh 0.168 v časti 44.
+Dokument je kontrolný zoznam toho, čo sa od verzie 0.70.0 zmenilo a čo má tester vyskúšať. Platí pre verziu **0.174**. Časti 1 – 20 sú z predchádzajúcich verzií (opravené podľa 0.133), nové funkcie 0.124 – 0.133 sú v častiach 21 – 27, zmeny 0.133.3 – 0.137 v častiach 28 – 31, nové funkcie 0.138 – 0.139 v častiach 32 – 33, ovládanie tabuliek a okien 0.139.2 – 0.152 v častiach 34 – 36, odznaky, prepínač vzhľadu a Status symbols 0.153 – 0.155 v častiach 37 – 38, Undo a popisky 0.156 – 0.158 v častiach 39 – 40, farebné limity a rozloženie exportu 0.158.6 – 0.161 v časti 41, kalendár údržby a plánovanie 0.162 – 0.165 v časti 42, Replace komponentov a batérií 0.166 – 0.167 v časti 43, tlačidlo Refresh 0.168 v časti 44, opravy 0.168.5 – 0.168.20 v častiach 45 – 47, import z Excelu, kalibrácie, hash-reťazec audit logu, okno s termínmi po prihlásení, kalendár, Reports a export do Excelu 0.169 – 0.173 v častiach 47 – 51 a tlač tabuliek 0.174 v časti 52.
 Názvy obrazoviek, tlačidiel a stĺpcov sú v anglickom znení (v slovenskom UI sú preložené).
 
 ## Ako testovať
@@ -247,7 +247,7 @@ Pravidlo: **S/N je jedinečné v rámci jedného NSN** (iné NSN môže mať rov
 ## 25. Store > Tool list, Journal, Engine a poradie stĺpcov (0.131)
 
 - [ ] Karta **Calibrations** v Records už neexistuje; kalibrácie sú v **Store > Tool list** na karte **Calibration**, nástroje na karte **Tools** (rovnaké stĺpce, ten istý zoznam).
-- [ ] **Add** je len na karte Tools; tlačidlo **Send to calibration** presunie vybraný riadok z Tools do Calibration, **Return to tool list** ho vráti; presun sa zapíše do Audit logu; CSV export ukáže zobrazenú kartu.
+- [ ] **Add** je len na karte Tools; tlačidlo **Send to calibration** presunie vybraný riadok z Tools do Calibration, **Return to tool list** ho vráti; presun sa zapíše do Audit logu; **Save as Excel** uloží zobrazené riadky zobrazenej karty.
 - [ ] Rola, ktorá mala oprávnenie na Calibrations, ho má teraz na Tool list.
 - [ ] **Journal:** všetky poznámky pod sebou v jednom posúvateľnom poli (najnovšia hore; čas, user, celý text), bez zoznamu a detailu.
 - [ ] **Components > Engine:** nová karta, zatiaľ iba „Under construction“.
@@ -332,8 +332,8 @@ Pravidlo: **S/N je jedinečné v rámci jedného NSN** (iné NSN môže mať rov
 
 ## 36. Fleet overview, tooltipy, farby a okno (0.148 – 0.152)
 
-- [ ] **Fleet overview > Columns...**: odškrtnite stĺpce – po OK zmiznú a po reštarte ostanú skryté; Tail number sa skryť nedá. **Reset layout** vráti šírky, poradie, skryté stĺpce aj triedenie. Export do Excelu / PDF obsahuje všetky stĺpce.
-- [ ] Popisky tlačidiel (podržte myš): Add, Edit, Delete, Refresh majú skratku; Export CSV / Save as PDF, Close fault, Defer, History, Complete, Reopen, Set role, Reset password, Deactivate / Activate, Archive / Unarchive majú vysvetlenie.
+- [ ] **Fleet overview > Columns...**: odškrtnite stĺpce – po OK zmiznú a po reštarte ostanú skryté; Tail number sa skryť nedá. **Reset layout** vráti šírky, poradie, skryté stĺpce aj triedenie. **Save as Excel** obsahuje všetky stĺpce, **Save as PDF** a tlač len zobrazené (od 0.174, časť 52).
+- [ ] Popisky tlačidiel (podržte myš): Add, Edit, Delete, Refresh majú skratku; Save as Excel / Save as PDF, Close fault, Defer, History, Complete, Reopen, Set role, Reset password, Deactivate / Activate, Archive / Unarchive majú vysvetlenie.
 - [ ] **Due list** má pri karte červený odznak s počtom splatných položiek; v titulku okna je trupové číslo vybraného lietadla (po prepnutí lietadla sa mení).
 - [ ] Pod tabuľkami s termínmi (Planned / Special inspections, Hoist, komponenty, Due list, Forecast) je **legenda farieb** a zodpovedá farbám riadkov.
 - [ ] Okno zväčšite / zmenšite, maximalizujte a zrušte maximalizáciu: **vráti sa na poslednú normálnu veľkosť a polohu**.
@@ -370,7 +370,7 @@ Pravidlo: **S/N je jedinečné v rámci jedného NSN** (iné NSN môže mať rov
 
 - [ ] **Batérie:** v Batteries vykonajte **Replace** (od 0.167 výmena za nový kus, časť 43) s termínom výmeny v dňoch (napr. 90 dní) – nová batéria je **žltá**, nie červená. Pri 0 dňoch alebo po termíne je červený. Legenda pod tabuľkou sa zobrazí hneď po vykonaní.
 - [ ] **Hodinový limit batérie / komponentu:** zostatok do 100 FH je žltý, červený až pri 0 FH alebo po termíne.
-- [ ] **Export a tlač vpravo:** na stránkach s exportom (Flight log, Planned inspections, Due list, Reports, …) sú Export CSV, Print preview, Print a Save as PDF **vpravo v prvom riadku lišty**, vždy v tomto poradí, Save as PDF úplne vpravo. V úzkom okne idú do vlastného riadka vpravo, text tlačidiel sa neskracuje.
+- [ ] **Export a tlač vpravo:** na stránkach s exportom (Flight log, Planned inspections, Due list, Reports, …) sú Save as Excel, Print preview, Print a Save as PDF **vpravo v prvom riadku lišty**, vždy v tomto poradí, Save as PDF úplne vpravo. V úzkom okne idú do vlastného riadka vpravo, text tlačidiel sa neskracuje.
 - [ ] **Code lists > Colour limits** (ako head engineer alebo admin): tabuľka pravidiel so stĺpcami Used on, Red below, Yellow up to. **Edit** zmení vybrané pravidlo (zadajte napr. Red below 10) – po uložení sa farby riadkov a legenda na príslušných stránkach zmenia. Neplatná hodnota (záporná, druhý limit pod prvým) sa odmietne.
 - [ ] **Default** vráti vybrané pravidlo na predvolené hodnoty, **Default all** všetky. Ako bežný používateľ (user, mtx_eng) tlačidlá Edit / Default nie sú dostupné a limity sa nedajú meniť.
 - [ ] **Code lists > Row colours:** zmeňte odtieň farby (napr. červenú) pre svetlý a tmavý režim; odtieň, na ktorom by text nebol čitateľný, sa odmietne. Po opätovnom zobrazení stránky sú riadky v novom odtieni; tlač a PDF ostávajú vždy vo svetlých odtieňoch.
@@ -379,7 +379,7 @@ Pravidlo: **S/N je jedinečné v rámci jedného NSN** (iné NSN môže mať rov
 
 ## 42. Kalendár údržby a plánovanie (0.162 – 0.165)
 
-- [ ] **Operations > Maintenance calendar** je na konci skupiny Operations a nepotrebuje vybrané lietadlo. Pri otvorení sú všetky lietadlá **zbalené**; kliknutím na +/- sa lietadlo rozbalí (pod ním riadok na každú položku), po Refresh ostane rozbalené.
+- [ ] **Operations > Maintenance calendar** je na konci skupiny Operations. Predvolený filter je od 0.173 **Selected aircraft** (lietadlo z bočného panela, rozbalené; časť 51). Pre kroky s celou flotilou zvoľte **All aircraft**: lietadlá sú **zbalené** (okrem už rozbalených); kliknutím na +/- sa lietadlo rozbalí (pod ním riadok na každú položku), po Refresh ostane rozbalené.
 - [ ] Filter **Day / Week** zmení mierku (dni, ISO týždne W51), horizont **30 / 60 / 90 / 180** dní. Dnešok je zvislá čiara, víkendy sú podfarbené. Položky po termíne sú červené v stĺpci dnešného dňa.
 - [ ] Termín je **kosoštvorec** vo farbe ako vo Forecaste; pri hodinovej položke (odhad z priemerného náletu) je šrafovaný s čiarkovaným obrysom. Tooltip nad značkou ukáže Aircraft, Type, Item, Next, Remaining FH, FH/day, Forecast date, Days, Basis.
 - [ ] Filter **All aircraft / Selected aircraft:** Selected ukáže len lietadlo vybrané v bočnom paneli (rozbalené); po zmene lietadla v paneli sa kalendár zmení. Bez vybraného lietadla sa zobrazí Select an aircraft.
@@ -418,6 +418,63 @@ Test vyžaduje dva PC (alebo dva účty Windows) so zapnutou synchronizáciou ce
 - [ ] **Zmeny ešte nezapísané na zdieľaný disk:** na PC A urobte zmenu a hneď (pred zápisom na zdieľaný disk) kliknite **Refresh**, kým je na PC B novšia kópia – ak sa kópia nedá načítať, okno vysvetlí, že by sa vaše zmeny prepísali, že sa zapíšu automaticky do niekoľkých sekúnd a že treba skúsiť znova. Vaše zmeny sa **nestratia**.
 - [ ] **Nedostupný zdieľaný disk:** odpojte sieť alebo disk a kliknite **Refresh** – okno oznámi, že zdieľaný priečinok nie je dostupný (a čo skontrolovať). Po pripojení **Refresh** funguje.
 - [ ] **Undo na Windows 10:** po prihlásení a migrácii databázy zo zdieľaného disku sa aplikácia spustí bez chyby a tlačidlo **Undo** funguje (oprava 0.167.3).
+
+## 45. Opravy – nálet pri výmene a montáži, dvojité limity (0.168.5 – 0.168.7)
+
+- [ ] **Components > Component changes > Replace:** okno má pole **Aircraft hours at install** (predvolene aktuálny nálet). Vymeňte komponent s dnešným dátumom v deň, keď má lietadlo let, a zadajte nálet pred týmto letom: nálet starého dielu (v Store) a nového dielu sa delí na tejto hodnote, let sa nezapočíta obom.
+- [ ] **Components > Hoist > Remove from aircraft / Install:** okná majú polia **Aircraft hours at removal / at install**. Pri staršom dátume a nezmenenom poli sa zostatok hodinových prác vybavenia počíta od náletu lietadla k tomuto dátumu.
+- [ ] **Hoist – história po presune:** vykonajte prácu hoistu (**Complete**) s vyplneným **Inspection Record Number**, hoist demontujte a znova namontujte. Vykonanie ostane v **History**; v exporte databázy (Administration > Data transfer > **EXPORT_DB_XLSX**) sa pri ňom nestratilo ani Inspection Record Number.
+- [ ] **Dvojitý limit (Combi):** hodinový a kalendárny limit sa posudzujú zvlášť a platí prísnejší; **Tolerance +** sa vzťahuje len na hodinový limit. Práca po kalendárnom termíne je červená (aj v Due list a v stave lietadla), aj keď hodiny ešte zostávajú.
+
+## 46. Opravy – Flight log, záznamy, Undo vykonania, oprávnenia (0.168.7 – 0.168.15)
+
+- [ ] **Flight log > Add flight:** záporný počet letov alebo hodín sa odmietne (hlásenie „a non-negative number is expected“); TGT a MARGIN môžu byť záporné.
+- [ ] **Flight log:** let s dátumom v budúcnosti sa uloží s upozornením „The date of the flight is in the future - check the entry.“
+- [ ] **Maintenance records:** záporné číslo (napr. Disc hours, Landings) sa odmietne; pri uzavretej poruche sa nedá vymazať **Technician 1**.
+- [ ] **Undo last completion (MTXENG):** v Planned inspections pri dátumovej práci cez **Edit** začiarknite **Next due (manual)**, zadajte dátum a uložte; potom **Complete** a v **History** zvoľte **Undo last completion**. Vráti sa dátum vykonania aj ručný Next due; okno pred potvrdením vypíše, čo sa nevracia (plán v kalendári a spolu vykonané práce).
+- [ ] **Oprávnenia:** vytvorte vlastnú rolu (kópia roly) a odoberte jej Add / Edit / Delete na Planned inspections a Special inspections (práva na Hoist ponechajte). S ňou sa demontáž ani montáž vybavenia IAFTS / FRIESBAR, ktoré má práce na týchto kartách, nevykoná (hlásenie, nič sa nezmení). Rovnako hromadné uloženie šablóny vyžaduje oprávnenia podľa toho, čo mení. Predvolené roly pracujú ako doteraz.
+- [ ] **Settings > Security > Create demo db:** za cieľ nie je možné vybrať databázu, s ktorou aplikácia práve pracuje.
+
+## 47. Hlásenia a import z Excelu (0.168.18 – 0.169)
+
+- [ ] **Reports > Aircraft status:** sekcia **Open SOF / AMAM / ASAM messages** obsahuje len otvorené správy vybraného lietadla (aj prekročené) so stĺpcami **Days left**, **Hours limit** a **Hours left**.
+- [ ] **Reports > Period overview:** v Administration > Aircraft dajte jednému lietadlu s letmi v období **Archive**; pri **All aircraft** ostane v hlásení označené **(archived)**, rovnako v **Inspection completions**. Potom ho vráťte cez **Unarchive**.
+- [ ] **Print preview / Save as PDF** hlásenia s veľmi dlhým textom (napr. Fault remarks): riadok, ktorý sa nezmestí na stranu, pokračuje na ďalšej.
+- [ ] **Import z Excelu – starší export:** spustite **EXPORT_DB_XLSX**, potom zmeňte údaj (napr. pridajte let) a spustite **IMPORT_DB_XLSX** s tým súborom. Náhľad ukáže čas exportu a upozornenie „WARNING: the database was changed after this export. The import overwrites these newer changes.“ s počtom zmien a poslednou z nich; potvrdzovacia otázka to zopakuje. Ak nechcete zmeny prepísať, import nepotvrďte.
+
+## 48. Kalibrácie náradia (0.170)
+
+- [ ] **Store > Tool list > Add / Edit:** zadajte dátum nasledujúcej kalibrácie rovnaký alebo starší ako dátum poslednej – okno upozorní „Check the dates: the next calibration is not after the last calibration.“; uložiť sa dá aj tak.
+- [ ] **Return to tool list:** pri nástroji, ktorému nasledujúca kalibrácia chýba, je po termíne alebo v červenom limite, sa zobrazí upozornenie, aby ste zadali nové dátumy kalibrácie.
+
+## 49. Hash-reťazec audit logu (0.171)
+
+**Verzia 0.171 mení schému databázy – na všetkých PC so spoločným zdieľaným diskom musí byť rovnaká verzia.**
+
+- [ ] Po aktualizácii existujúcej databázy sa aplikácia spustí a údaje aj Audit log ostanú zachované.
+- [ ] Urobte niekoľko zmien a spustite Administration > Data transfer > **VERIFY_DB**: kontrola **Audit log hash chain** je v poriadku a uvádza počet riadkov (staršie riadky spred aktualizácie sú uvedené zvlášť).
+- [ ] Dlhé riadky v okne **Verify database** sa zalamujú (bez vodorovného posuvníka).
+
+## 50. Okno s termínmi po prihlásení (0.172)
+
+- [ ] Po prihlásení sa zobrazí okno **Due items of all aircraft** so stĺpcami Aircraft, Type, Item, Next, Rem. potential, Unit (splatné položky všetkých nearchivovaných lietadiel podľa pravidiel Due list; kalibrácie náradia v ňom nie sú).
+- [ ] **Open Due list** alebo dvojklik na riadok vyberie lietadlo daného riadka a otvorí **Due list**; **Close** okno len zavrie.
+- [ ] Odškrtnite **Show due items after login** – pri ďalšom prihlásení sa okno nezobrazí; zapnúť ho možno v **Settings > General**.
+- [ ] Prepnutie svetlého / tmavého režimu okno znova nezobrazí. Rola bez karty Due list ho nevidí.
+
+## 51. Kalendár, Reports a Save as Excel (0.173)
+
+- [ ] **Operations > Maintenance calendar:** po prihlásení je predvolený filter **Selected aircraft** (bez vybraného lietadla „Select an aircraft.“).
+- [ ] **Settings > General > Maintenance calendar: default view** nastavte na **All aircraft**, odhláste sa a prihláste – kalendár sa otvorí s celou flotilou.
+- [ ] **Reports:** hlásenie sa vyberá v tabuľke (názov a vysvetlenie, vybrané je označené bodkou); dvojklik otvorí **Print preview**.
+- [ ] **Reports > Save as Excel:** prvý hárok obsahuje nadpis, hlavičku a súhrn, každá tabuľka hlásenia má vlastný hárok.
+- [ ] Na stránkach s tabuľkou je **Save as Excel** namiesto Export CSV: súbor .xlsx obsahuje riadky podľa aktuálneho filtra a triedenia, čísla a dátumy sú v Exceli čísla a dátumy.
+
+## 52. Tlač a PDF tabuliek (0.174)
+
+- [ ] **Store > Tool list > Save as PDF:** všetky stĺpce sa zmestia na stranu a text je čitateľný; slová sa nelámu po písmenách, hlavičky môžu byť otočené zvislo.
+- [ ] Tabuľka s dlhým textom (napr. **Maintenance records**) – **Print preview / Save as PDF:** text v bunkách aj hlavičke sa zalamuje, nič sa neorezáva.
+- [ ] **Fleet overview > Columns...:** skryte niekoľko stĺpcov – v **Save as PDF** a tlači chýbajú, v **Save as Excel** sú. Potom použite **Reset layout**.
 
 ## Nahlásenie chýb
 
