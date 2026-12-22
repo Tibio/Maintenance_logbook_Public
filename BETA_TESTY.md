@@ -1,6 +1,6 @@
 # Maintenance Logbook – zoznam testov pre beta testerov (od verzie 0.70.0)
 
-Dokument je kontrolný zoznam toho, čo sa od verzie 0.70.0 zmenilo a čo má tester vyskúšať. Platí pre verziu **0.167**. Časti 1 – 20 sú z predchádzajúcich verzií (opravené podľa 0.133), nové funkcie 0.124 – 0.133 sú v častiach 21 – 27, zmeny 0.133.3 – 0.137 v častiach 28 – 31, nové funkcie 0.138 – 0.139 v častiach 32 – 33, ovládanie tabuliek a okien 0.139.2 – 0.152 v častiach 34 – 36, odznaky, prepínač vzhľadu a Status symbols 0.153 – 0.155 v častiach 37 – 38, Undo a popisky 0.156 – 0.158 v častiach 39 – 40, farebné limity a rozloženie exportu 0.158.6 – 0.161 v časti 41, kalendár údržby a plánovanie 0.162 – 0.165 v časti 42, Replace komponentov a batérií 0.166 – 0.167 v časti 43.
+Dokument je kontrolný zoznam toho, čo sa od verzie 0.70.0 zmenilo a čo má tester vyskúšať. Platí pre verziu **0.168**. Časti 1 – 20 sú z predchádzajúcich verzií (opravené podľa 0.133), nové funkcie 0.124 – 0.133 sú v častiach 21 – 27, zmeny 0.133.3 – 0.137 v častiach 28 – 31, nové funkcie 0.138 – 0.139 v častiach 32 – 33, ovládanie tabuliek a okien 0.139.2 – 0.152 v častiach 34 – 36, odznaky, prepínač vzhľadu a Status symbols 0.153 – 0.155 v častiach 37 – 38, Undo a popisky 0.156 – 0.158 v častiach 39 – 40, farebné limity a rozloženie exportu 0.158.6 – 0.161 v časti 41, kalendár údržby a plánovanie 0.162 – 0.165 v časti 42, Replace komponentov a batérií 0.166 – 0.167 v časti 43, tlačidlo Refresh 0.168 v časti 44.
 Názvy obrazoviek, tlačidiel a stĺpcov sú v anglickom znení (v slovenskom UI sú preložené).
 
 ## Ako testovať
@@ -406,6 +406,18 @@ Pravidlo: **S/N je jedinečné v rámci jedného NSN** (iné NSN môže mať rov
 - [ ] **Install – výber dielu:** v okne Select store item je nový stĺpec **Status code**; diely so stavom RED X sú červené.
 - [ ] **Undo:** tlačidlo v hlavičke je výraznejšie – ikona šípky a text **Undo** na žltooranžovej výplni (svetlý aj tmavý režim), výška a šírka ako ostatné tlačidlá. Bez zmeny na stránke je vypnuté (tlmené); po zmene sa zapne a vráti poslednú zmenu. Hlavička sa pri zúženom okne nezalamuje.
 - [ ] **Oprávnenia:** účet bez práva upravovať údaje (napr. rola bez Add / Remove na karte) Replace nevykoná.
+
+## 44. Refresh – ručné načítanie novšej kópie zo zdieľaného disku (0.168)
+
+Test vyžaduje dva PC (alebo dva účty Windows) so zapnutou synchronizáciou cez zdieľaný disk; nazvime ich **PC A** a **PC B**.
+
+- [ ] V hlavičke je vľavo od tlačidla **Undo** tlačidlo **Refresh** (rovnaká výška a šírka ako ostatné tlačidlá; v svetlom aj tmavom režime). V režime **TEST** tlačidlo nie je viditeľné.
+- [ ] **Bez novších údajov:** na PC A kliknite **Refresh** – v stavovom riadku sa zobrazí, že databáza je aktuálna a na zdieľanom disku sa nenašli novšie údaje.
+- [ ] **Novšia kópia:** na PC B zmeňte údaj (napr. pridajte let) a počkajte pár sekúnd na zápis na zdieľaný disk. Na PC A kliknite **Refresh** – údaj sa načíta hneď (bez čakania 10 s nečinnosti); zostane vybrané lietadlo aj stránka a v stavovom riadku je správa o aktualizácii databázy.
+- [ ] **Neuložené zmeny:** na PC A otvorte stránku s rozpracovanou zmenou, ktorá nie je uložená, a (po zmene na PC B) kliknite **Refresh** – zobrazí sa okno, že novšiu kópiu nemožno načítať, s dôvodom (neuložené zmeny na stránke). Po uložení alebo zahodení zmien a opakovaní **Refresh** sa kópia načíta.
+- [ ] **Zmeny ešte nezapísané na zdieľaný disk:** na PC A urobte zmenu a hneď (pred zápisom na zdieľaný disk) kliknite **Refresh**, kým je na PC B novšia kópia – ak sa kópia nedá načítať, okno vysvetlí, že by sa vaše zmeny prepísali, že sa zapíšu automaticky do niekoľkých sekúnd a že treba skúsiť znova. Vaše zmeny sa **nestratia**.
+- [ ] **Nedostupný zdieľaný disk:** odpojte sieť alebo disk a kliknite **Refresh** – okno oznámi, že zdieľaný priečinok nie je dostupný (a čo skontrolovať). Po pripojení **Refresh** funguje.
+- [ ] **Undo na Windows 10:** po prihlásení a migrácii databázy zo zdieľaného disku sa aplikácia spustí bez chyby a tlačidlo **Undo** funguje (oprava 0.167.3).
 
 ## Nahlásenie chýb
 
