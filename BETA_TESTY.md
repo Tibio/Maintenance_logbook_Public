@@ -1,12 +1,13 @@
 # Maintenance Logbook – zoznam testov pre beta testerov (od verzie 0.70.0)
 
-Dokument je kontrolný zoznam toho, čo sa od verzie 0.70.0 zmenilo a čo má tester vyskúšať. Platí pre verziu **0.174**. Časti 1 – 20 sú z predchádzajúcich verzií (opravené podľa 0.133), nové funkcie 0.124 – 0.133 sú v častiach 21 – 27, zmeny 0.133.3 – 0.137 v častiach 28 – 31, nové funkcie 0.138 – 0.139 v častiach 32 – 33, ovládanie tabuliek a okien 0.139.2 – 0.152 v častiach 34 – 36, odznaky, prepínač vzhľadu a Status symbols 0.153 – 0.155 v častiach 37 – 38, Undo a popisky 0.156 – 0.158 v častiach 39 – 40, farebné limity a rozloženie exportu 0.158.6 – 0.161 v časti 41, kalendár údržby a plánovanie 0.162 – 0.165 v časti 42, Replace komponentov a batérií 0.166 – 0.167 v časti 43, tlačidlo Refresh 0.168 v časti 44, opravy 0.168.5 – 0.168.20 v častiach 45 – 47, import z Excelu, kalibrácie, hash-reťazec audit logu, okno s termínmi po prihlásení, kalendár, Reports a export do Excelu 0.169 – 0.173 v častiach 47 – 51 a tlač tabuliek 0.174 v časti 52.
+Dokument je kontrolný zoznam toho, čo sa od verzie 0.70.0 zmenilo a čo má tester vyskúšať. Platí pre verziu **0.184**. Časti 1 – 20 sú z predchádzajúcich verzií (opravené podľa 0.133), nové funkcie 0.124 – 0.133 sú v častiach 21 – 27, zmeny 0.133.3 – 0.137 v častiach 28 – 31, nové funkcie 0.138 – 0.139 v častiach 32 – 33, ovládanie tabuliek a okien 0.139.2 – 0.152 v častiach 34 – 36, odznaky, prepínač vzhľadu a Status symbols 0.153 – 0.155 v častiach 37 – 38, Undo a popisky 0.156 – 0.158 v častiach 39 – 40, farebné limity a rozloženie exportu 0.158.6 – 0.161 v časti 41, kalendár údržby a plánovanie 0.162 – 0.165 v časti 42, Replace komponentov a batérií 0.166 – 0.167 v časti 43, tlačidlo Refresh 0.168 v časti 44, opravy 0.168.5 – 0.168.20 v častiach 45 – 47, import z Excelu, kalibrácie, hash-reťazec audit logu, okno s termínmi po prihlásení, kalendár, Reports a export do Excelu 0.169 – 0.173 v častiach 47 – 51, tlač tabuliek 0.174 v časti 52 a zmeny 0.175 – 0.184 (otvorenie práce, hľadanie, vybrané lietadlá, organizácie, sklady, demo databáza) v častiach 53 – 59.
 Názvy obrazoviek, tlačidiel a stĺpcov sú v anglickom znení (v slovenskom UI sú preložené).
 
 ## Ako testovať
 
-- Používajte **demo databázu** s fiktívnymi údajmi (postup je v [README](README.md), časť Demo databáza); je väčšia (20 lietadiel 9001–9020, lety za 36 mesiacov, 100 záznamov údržby na lietadlo) a má hodnoty v každej tabuľke vrátane Store a jeho histórie. Skutočné údaje na testovanie nepoužívajte.
-- Demo účty: `ADMIN`, `HEADENG`, `MTXENG`, `TECH`. Prvé heslo je rovnaké ako user name, potom si nastavíte vlastné.
+- Používajte **demo databázu** s fiktívnymi údajmi (postup je v [README](README.md), časť Demo databáza); je väčšia (20 lietadiel 9001–9020, lety za 36 mesiacov, 100 záznamov údržby na lietadlo) a v tabuľkách s údajmi má najmenej 20 riadkov vrátane Store a jeho histórie. Vytvorte si ju nanovo, staršie demo súbory sa nezmenia a termíny platia ku dňu vytvorenia. Skutočné údaje na testovanie nepoužívajte.
+- Demo účty: `ADMIN` (všetko), `HEADENG` (krídlo WING-A), `MTXENG` (letka SQN-1), `TECH` (letka SQN-2), `HEADENG2` (krídlo WING-B), `MTXENG2` (letka SQN-3), `TECH2` (letka SQN-4). Prvé heslo je rovnaké ako user name, potom si nastavíte vlastné.
+- Od verzie 0.180 vidí každý účet len lietadlá svojej organizácie a podriadených. Testy šablón robte ako `HEADENG` alebo `ADMIN` (letka šablóny nemení), export a import celej databázy ako `ADMIN`.
 - Test označte ✔ (v poriadku) alebo ✘ (chyba). Pri chybe napíšte: verziu, obrazovku, čo ste urobili, čo ste očakávali a čo sa stalo (pomôže screenshot).
 - Kde je uvedená rola, test urobte s účtom danej roly (kontrola, že tlačidlo alebo obrazovka sa správne zobrazí / skryje).
 
@@ -20,15 +21,15 @@ Názvy obrazoviek, tlačidiel a stĺpcov sú v anglickom znení (v slovenskom UI
 
 ## 2. Templates (0.72, 0.80)
 
-- [ ] Skupina **Templates** obsahuje: Inspection template, SOF / AMAM / ASAM template, Work template.
+- [ ] Skupina **Templates** obsahuje: Inspection template, Service bulletin template, Work template.
 - [ ] **Work template:** v novej poruche (Operations > Maintenance records) vyplňte polia a kliknite **Save as template**; pri ďalšej poruche vyberte vzor v poli **Template** – polia sa vyplnia.
 - [ ] Správa vzorov v Templates > Work template (Add, Edit, Delete).
 - [ ] Výbery kódov v dialógoch ukazujú aj význam kódu.
 
-## 3. SOF / AMAM / ASAM, AD, SB, TCTO (0.73 – 0.75, 0.79, 0.81)
+## 3. Service bulletins – SOF, ASAM, AMAM, AD, SB, TCTO (0.73 – 0.75, 0.79, 0.81)
 
-- [ ] V SOF / AMAM / ASAM template pridajte správu s termínom – objaví sa **všetkým lietadlám** danej verzie.
-- [ ] Karta **SOF / AMAM / ASAM** (skupina Inspections) ukazuje správy len vybraného lietadla; filter **Open / Closed / All**.
+- [ ] V Service bulletin template pridajte správu s termínom – objaví sa **všetkým lietadlám** danej verzie (ak je v poli Applies to celá verzia; pozri časť 55).
+- [ ] Karta **Service bulletins** (skupina Inspections) ukazuje správy len vybraného lietadla; filter **Open / Closed / All**.
 - [ ] Stĺpce: Message type, Insp. no., Reg. no., Description, Received, Due date, Done, Done by.
 - [ ] **Complete** správu uzavrie (ostane v zozname ako história); **Reopen** ju otvorí späť.
 - [ ] Druh správy **TCTO** je v zozname druhov.
@@ -167,7 +168,7 @@ Názvy obrazoviek, tlačidiel a stĺpcov sú v anglickom znení (v slovenskom UI
 
 ## 16. Karty, okná a tlačidlá (0.114 – 0.122)
 
-- [ ] **Overview** má stĺpec **Open messages** (počet otvorených správ SOF / AMAM / ASAM; žltá, červená pri omeškaní); otvorené správy sú aj v **Due list** (podľa dátumu alebo limitu hodín, platí skorší).
+- [ ] **Overview** má stĺpec **Open messages** (počet otvorených bulletinov; žltá, červená pri omeškaní); otvorené správy sú aj v **Due list** (podľa dátumu alebo limitu hodín, platí skorší).
 - [ ] **Aircraft info** je v strede obrazovky; **Prevádzkyschopnosť** je karta na celú šírku s dôvodmi v dvoch stĺpcoch a nič sa neorezáva; tabuľka **Najbližšia práca** vypĺňa šírku; pri vybavení (Hoist / IAFTS / FRIESBAR) je „Installed · S/N …“ (alebo „S/N not recorded“), pri nenamontovanom „Not installed“ so S/N a počtom prác v sklade.
 - [ ] **Planned inspections** a stránka Hoist: stĺpce Tolerance - a Tolerance + sú zlúčené do jedného **Tolerance -/+** v tvare „-2/+5“ (chýbajúca hodnota = 0, „-0/+0“).
 - [ ] **Special inspections**: tlačidlo **Delete** vedľa Edit (vidí ho len rola so správou šablóny); riadok zo šablóny sa nedá zmazať – hláška odkáže na Templates.
@@ -231,7 +232,7 @@ Pravidlo: **S/N je jedinečné v rámci jedného NSN** (iné NSN môže mať rov
 
 - [ ] **Records > Code lists > Counters**: stĺpce Name, Note, Formula [days], **System**; systémové počítadlá (hours, day, month, year, special) sa nedajú upraviť ani zmazať; `year360` má upraviteľný vzorec (predvolene 360); vlastné počítadlo sa dá pridať, upraviť a zmazať, kým ho nepoužíva položka šablóny.
 - [ ] **Code lists > Inspection kinds**: PMD, PMS, PMI + vlastné, stĺpec **Covers** (PMI pokrýva PMS a PMD); používaný druh sa nedá zmazať, premenovanie sa prenesie do šablóny.
-- [ ] **Templates > Inspection template**: pole **Counter** (nahrádza pôvodný Type) – interval sa zadáva v jednotke počítadla (hours = FH, day / month / year / year360 = čas); u hodinových prác je **Calendar limit counter** a **Inspection kind**; stĺpec Sort je skrytý, prvý stĺpec (názov) je zmrazený; v lište je textový **Filter** (aj v SOF / AMAM / ASAM template).
+- [ ] **Templates > Inspection template**: pole **Counter** (nahrádza pôvodný Type) – interval sa zadáva v jednotke počítadla (hours = FH, day / month / year / year360 = čas); u hodinových prác je **Calendar limit counter** a **Inspection kind**; stĺpec Sort je skrytý, prvý stĺpec (názov) je zmrazený; v lište je textový **Filter** (aj v Service bulletin template).
 - [ ] Mesiace a roky sa počítajú kalendárne (31. v mesiaci → koniec kratšieho mesiaca).
 - [ ] **Planned inspections:** filter Kind; stĺpec Counter ukazuje Days / Months / Years; poradie stĺpcov Insp #, Narrative, Type (zmrazené Insp # a Narrative).
 - [ ] Export a import šablóny plánovaných prác má stĺpce Calendar limit counter a Inspection kind; starý súbor (Days / Hours / Special) sa načíta.
@@ -240,7 +241,7 @@ Pravidlo: **S/N je jedinečné v rámci jedného NSN** (iné NSN môže mať rov
 
 - [ ] **Maintenance records:** dvojklik na otvorenú poruchu otvorí **Close fault**; dvojklik na uzavretý záznam otvorí Edit.
 - [ ] **Planned inspections**, **Special inspections**, práce na stránke **Hoist:** dvojklik = **Complete**.
-- [ ] **SOF / AMAM / ASAM:** dvojklik na otvorenú správu = Complete; uzavretá správa sa dvojklikom nemení.
+- [ ] **Service bulletins:** dvojklik na otvorenú správu = Complete; uzavretá správa sa dvojklikom nemení.
 - [ ] **PMD / PMS / PMI:** dvojklik = Perform (časť 22).
 - [ ] **Batteries** a **Component changes:** dvojklik = **Component info** (od 0.167 aj pri batériách; predtým pri batériách Replace). **Flight log** a ostatné tabuľky: dvojklik = **Edit** (bez zmeny).
 
@@ -251,11 +252,11 @@ Pravidlo: **S/N je jedinečné v rámci jedného NSN** (iné NSN môže mať rov
 - [ ] Rola, ktorá mala oprávnenie na Calibrations, ho má teraz na Tool list.
 - [ ] **Journal:** všetky poznámky pod sebou v jednom posúvateľnom poli (najnovšia hore; čas, user, celý text), bez zoznamu a detailu.
 - [ ] **Components > Engine:** nová karta, zatiaľ iba „Under construction“.
-- [ ] Poradie a zmrazenie stĺpcov: **Planned inspections** a **Hoist** (Insp #, Narrative, Type; Kind a Counter sa nezobrazujú), **Special inspections** (Insp # a Narrative zmrazené), **SOF / AMAM / ASAM** (Insp. no. a Description zmrazené, potom Type), **Batteries** (Item name zmrazený). Pri vodorovnom posune ostanú zmrazené stĺpce na mieste.
+- [ ] Poradie a zmrazenie stĺpcov: **Planned inspections** a **Hoist** (Insp #, Narrative, Type; Kind a Counter sa nezobrazujú), **Special inspections** (Insp # a Narrative zmrazené), **Service bulletins** (Insp. no. a Description zmrazené, potom Type), **Batteries** (Item name zmrazený). Pri vodorovnom posune ostanú zmrazené stĺpce na mieste.
 
 ## 26. Názvy tlačidiel akcií a Add (0.133)
 
-- [ ] Tlačidlá, ktoré niečo vykonávajú, sa nevolajú Save: **Complete** (prehliadky aj správy SOF / AMAM / ASAM), **Perform PMS / Perform PMI**, **Defer** (odklad poruchy), **Close fault**, **Remove from aircraft** (aj pri vybavení), **Install**.
+- [ ] Tlačidlá, ktoré niečo vykonávajú, sa nevolajú Save: **Complete** (prehliadky aj Service bulletins), **Perform PMS / Perform PMI**, **Defer** (odklad poruchy), **Close fault**, **Remove from aircraft** (aj pri vybavení), **Install**.
 - [ ] Dialógy pridania majú tlačidlo **Add**, nie Save: nová porucha (**New fault**), Add flight, Add multiple flights, Add aircraft, Add aircraft type / version, Add code, Add user, Add role (aj kópia roly), Add template item, Add NSN, Add P/N, New note, New store item, Add row v tabuľkách. Výnimky: **Create new** (komponenty, batérie, sklad) a **Save as template**.
 - [ ] Dialógy úpravy (**Edit**) majú tlačidlo **Save** a ukladajú len zmenené polia.
 - [ ] **Close fault:** povinné pole Description work carried out / Corrective action má názov tučný a podčiarknutý.
@@ -289,7 +290,7 @@ Pravidlo: **S/N je jedinečné v rámci jedného NSN** (iné NSN môže mať rov
 
 - [ ] **Flight log > Add multiple**, tlačidlo **Paste**: skopírujte obyčajný text (nie bunky z Excelu) – zobrazí sa hlásenie „The clipboard does not contain table rows. Copy cells from Excel first.“ a dátum zostane nezmenený. Skopírované bunky z Excelu sa vložia ako riadky; riadok bez dátumu dostane predvolený dátum okna.
 - [ ] **Aircraft info:** kartu Aircraft vidíte celú (aj spodné riadky Engine S/N); pri malom okne sa obsah posúva a tlačidlá nič neprekrývajú.
-- [ ] **Templates > Inspection template** a **SOF / AMAM / ASAM template**: roly bez oprávnenia na správu šablón (napr. `user`) tlačidlá Add / Edit / Import nevidia a pod tabuľkou je vysvetľujúci text; `mtx_eng`, `head_eng` a `admin` ich vidia.
+- [ ] **Templates > Inspection template** a **Service bulletin template**: roly bez oprávnenia na správu šablón (napr. `user`) tlačidlá Add / Edit / Import nevidia a pod tabuľkou je vysvetľujúci text; `mtx_eng`, `head_eng` a `admin` ich vidia, ak má ich organizácia voľbu Can change templates (od 0.180).
 
 ## 31. Hoist a vybavenie (0.136)
 
@@ -340,7 +341,7 @@ Pravidlo: **S/N je jedinečné v rámci jedného NSN** (iné NSN môže mať rov
 
 ## 37. Odznaky pri kartách a prepínač vzhľadu (0.153 – 0.154)
 
-- [ ] Odznak (červené číslo) sa ukáže pri kartách **Planned inspections, Special inspections, Batteries, Components, Hoist, SOF / AMAM / ASAM** (počet položiek po termíne alebo v tolerancii plus) a pri **PMD / PMS / PMI** (práce po termíne + neplatné PMD). Po vykonaní práce sa číslo zmenší, karta bez položiek odznak nemá; popisok ukáže počet.
+- [ ] Odznak (červené číslo) sa ukáže pri kartách **Planned inspections, Special inspections, Batteries, Components, Hoist, Service bulletins** (počet položiek po termíne alebo v tolerancii plus) a pri **PMD / PMS / PMI** (práce po termíne + neplatné PMD). Po vykonaní práce sa číslo zmenší, karta bez položiek odznak nemá; popisok ukáže počet.
 - [ ] Pri **Maintenance records** sa počítajú **len otvorené poruchy RED X** (otvorená porucha so symbolom „+“ sa nepočíta). Karta **Engine** odznak zatiaľ nemá.
 - [ ] **Prepínač svetlý / tmavý režim** (v hlavičke vedľa tlačidla Mode a na prihlasovacom okne) je jeden spojený prvok s ikonami slnka a mesiaca; aktívna polovica je zvýraznená; kliknutie na druhú polovicu prepne vzhľad. Na prihlasovacom okne je menší. Skontrolujte pri 100 %, 125 % a 150 % škálovania.
 
@@ -363,7 +364,7 @@ Pravidlo: **S/N je jedinečné v rámci jedného NSN** (iné NSN môže mať rov
 ## 40. Popisky šablón a NSN list (0.158)
 
 - [ ] **References** (Planned inspections, Due list): popisok vysvetľuje, že otvorí tabuľku referencií len na čítanie.
-- [ ] **Templates > Inspection template:** popisky tlačidiel **Update on aircraft**, **Import from aircraft data**, **Copy from version** a **Activate** zodpovedajú tomu, čo tlačidlo robí; pri **SOF / AMAM / ASAM template** má Update on aircraft popisok o aktualizácii otvorených správ.
+- [ ] **Templates > Inspection template:** popisky tlačidiel **Update on aircraft**, **Import from aircraft data**, **Copy from version** a **Activate** zodpovedajú tomu, čo tlačidlo robí; pri **Service bulletin template** má Update on aircraft popisok o aktualizácii otvorených správ.
 - [ ] **Records > NSN list:** popisky tlačidiel **Import** a **Export** (Excel, hárok nsn_list).
 
 ## 41. Farebné limity, odtiene a export vpravo (0.158.6 – 0.161)
@@ -374,7 +375,7 @@ Pravidlo: **S/N je jedinečné v rámci jedného NSN** (iné NSN môže mať rov
 - [ ] **Code lists > Colour limits** (ako head engineer alebo admin): tabuľka pravidiel so stĺpcami Used on, Red below, Yellow up to. **Edit** zmení vybrané pravidlo (zadajte napr. Red below 10) – po uložení sa farby riadkov a legenda na príslušných stránkach zmenia. Neplatná hodnota (záporná, druhý limit pod prvým) sa odmietne.
 - [ ] **Default** vráti vybrané pravidlo na predvolené hodnoty, **Default all** všetky. Ako bežný používateľ (user, mtx_eng) tlačidlá Edit / Default nie sú dostupné a limity sa nedajú meniť.
 - [ ] **Code lists > Row colours:** zmeňte odtieň farby (napr. červenú) pre svetlý a tmavý režim; odtieň, na ktorom by text nebol čitateľný, sa odmietne. Po opätovnom zobrazení stránky sú riadky v novom odtieni; tlač a PDF ostávajú vždy vo svetlých odtieňoch.
-- [ ] **SOF / AMAM / ASAM:** pod tabuľkou je legenda (červená, zlatá, svetlozelená); po zmene limitu AWR v Colour limits sa legenda aj farby riadkov zmenia.
+- [ ] **Service bulletins:** pod tabuľkou je legenda (červená, zlatá, svetlozelená); po zmene limitu AWR v Colour limits sa legenda aj farby riadkov zmenia.
 - [ ] **Settings > General** a **Settings > Backup:** tlačidlo **Default** vráti hodnoty karty na predvolené (nie cesty a nie Security); zmena sa uloží až tlačidlom Save, po Cancel nič.
 
 ## 42. Kalendár údržby a plánovanie (0.162 – 0.165)
@@ -437,7 +438,7 @@ Test vyžaduje dva PC (alebo dva účty Windows) so zapnutou synchronizáciou ce
 
 ## 47. Hlásenia a import z Excelu (0.168.18 – 0.169)
 
-- [ ] **Reports > Aircraft status:** sekcia **Open SOF / AMAM / ASAM messages** obsahuje len otvorené správy vybraného lietadla (aj prekročené) so stĺpcami **Days left**, **Hours limit** a **Hours left**.
+- [ ] **Reports > Aircraft status:** sekcia **Open service bulletins** obsahuje len otvorené správy vybraného lietadla (aj prekročené) so stĺpcami **Days left**, **Hours limit** a **Hours left**.
 - [ ] **Reports > Period overview:** v Administration > Aircraft dajte jednému lietadlu s letmi v období **Archive**; pri **All aircraft** ostane v hlásení označené **(archived)**, rovnako v **Inspection completions**. Potom ho vráťte cez **Unarchive**.
 - [ ] **Print preview / Save as PDF** hlásenia s veľmi dlhým textom (napr. Fault remarks): riadok, ktorý sa nezmestí na stranu, pokračuje na ďalšej.
 - [ ] **Import z Excelu – starší export:** spustite **EXPORT_DB_XLSX**, potom zmeňte údaj (napr. pridajte let) a spustite **IMPORT_DB_XLSX** s tým súborom. Náhľad ukáže čas exportu a upozornenie „WARNING: the database was changed after this export. The import overwrites these newer changes.“ s počtom zmien a poslednou z nich; potvrdzovacia otázka to zopakuje. Ak nechcete zmeny prepísať, import nepotvrďte.
@@ -475,6 +476,64 @@ Test vyžaduje dva PC (alebo dva účty Windows) so zapnutou synchronizáciou ce
 - [ ] **Store > Tool list > Save as PDF:** všetky stĺpce sa zmestia na stranu a text je čitateľný; slová sa nelámu po písmenách, hlavičky môžu byť otočené zvislo.
 - [ ] Tabuľka s dlhým textom (napr. **Maintenance records**) – **Print preview / Save as PDF:** text v bunkách aj hlavičke sa zalamuje, nič sa neorezáva.
 - [ ] **Fleet overview > Columns...:** skryte niekoľko stĺpcov – v **Save as PDF** a tlači chýbajú, v **Save as Excel** sú. Potom použite **Reset layout**.
+
+## 53. Otvorenie práce, Due list a filter (0.175)
+
+- [ ] **Reports > Due list:** voľba **Selected aircraft / All aircraft**; pri All aircraft sú v tabuľke všetky lietadlá, ktoré účet vidí. Tlač aj export idú podľa zvoleného rozsahu.
+- [ ] Dvojklik, Enter alebo **Open work** v **Due list** a **Forecast** vyberie lietadlo, otvorí kartu práce a označí jej riadok; skúste aj prácu na hoiste a bulletin.
+- [ ] Na karte Planned inspections nastavte filter, ktorý prácu skryje, a otvorte ju z Forecast – filter sa zruší a riadok je označený.
+- [ ] **Filter tabuľky:** zadajte dve slová z rôznych stĺpcov, aj bez diakritiky – ostanú riadky, ktoré obsahujú obe.
+- [ ] **Ctrl+PgUp / PgDn** prepína karty, **Ctrl+Shift+PgUp / PgDn** lietadlá.
+
+## 54. Globálne hľadanie (0.176)
+
+- [ ] **Ctrl+K** alebo tlačidlo **Search (Ctrl+K)** pod Aircraft info otvorí okno hľadania, aj bez vybraného lietadla.
+- [ ] Nájdite podľa S/N komponent na lietadle, diel v sklade a náradie; Enter alebo dvojklik otvorí kartu a označí správny riadok.
+- [ ] Zadajte číslo lietadla a slovo, napr. „9001 hoist“ – výsledky sú len z tohto lietadla.
+- [ ] Otvorte z výsledkov uzavretú poruchu a uzavretý bulletin – karta sa prepne na zobrazenie All.
+- [ ] Rola bez niektorej karty jej záznamy nenájde.
+
+## 55. Service bulletins a položky pre vybrané lietadlá (0.177 – 0.178)
+
+- [ ] Karta sa volá **Service bulletins** (slovensky Bulletiny) a šablóna **Service bulletin template**; druhy správ (AWR, SOF, ASAM, AMAM, AD, SB, TCTO) ostali.
+- [ ] **Templates > Inspection template > Add:** v poli **Applies to** vyberte **Selected aircraft only** a jedno lietadlo – prácu dostane len ono. To isté vyskúšajte pri bulletine.
+- [ ] **Edit** tej istej položky: pridajte ďalšie lietadlo – prácu dostane po potvrdení. Odoberte lietadlo – okno ukáže, koľko záznamov sa odstráni; história vykonaní a uzavreté bulletiny ostanú.
+- [ ] Stĺpec **Applicability** ukazuje čísla vybraných lietadiel.
+- [ ] Nové lietadlo položky pre vybrané lietadlá nedostane, zobrazí sa upozornenie s ich počtom.
+
+## 56. Organizácie (0.179)
+
+**Verzie 0.178 až 0.181 menia schému databázy – na všetkých PC so spoločným zdieľaným diskom musí byť rovnaká verzia.**
+
+- [ ] **Administration > Organisations (ADMIN):** vľavo je strom, vpravo lietadlá a používatelia vybranej organizácie vrátane podriadených. Pridajte, premenujte a presuňte organizáciu.
+- [ ] Organizácia sa nedá presunúť pod vlastnú podriadenú a nedá sa zmazať, kým nie je prázdna.
+- [ ] V dialógu lietadla aj používateľa je povinné pole **Organisation**; stĺpec Organisation je v Aircraft, Users a Fleet overview, v Aircraft a Users aj filter.
+- [ ] Po aktualizácii staršej databázy sú všetky lietadlá a používatelia v hlavnej organizácii a každý vidí to, čo predtým.
+
+## 57. Viditeľnosť podľa organizácie (0.180)
+
+- [ ] `TECH` vidí len lietadlá letky SQN-2, `HEADENG` lietadlá 9001 – 9010, `HEADENG2` lietadlá 9011 – 9020, `ADMIN` všetky. Skontrolujte výber lietadla, Fleet overview, kalendár, Forecast, hlásenia, okno po prihlásení aj hľadanie (Ctrl+K).
+- [ ] `HEADENG` spravuje len používateľov svojho krídla a nového používateľa nezaradí mimo neho.
+- [ ] `HEADENG` šablónu upraví, `MTXENG` nie (jeho letka nemá voľbu **Can change templates**).
+- [ ] Export a import celej databázy a prepočet všetkých lietadiel spustí `ADMIN`, `HEADENG` nie.
+
+## 58. Sklady podľa organizácií a presun (0.181 – 0.182)
+
+- [ ] `TECH` vidí v **Store** sklad svojej letky, krídla WING-A a hlavný sklad; sklad druhej letky ani krídla WING-B nevidí.
+- [ ] `TECH` diel zo skladu krídla namontuje na lietadlo svojej letky, ale nemôže ho upraviť ani zmazať.
+- [ ] **Remove from aircraft:** diel ide predvolene do skladu organizácie, ktorej patrí lietadlo, s vyplneným typom lietadla; sklad sa dá v okne zmeniť.
+- [ ] **Install:** ponúkajú sa diely typu lietadla a diely bez typu, ostatné až po začiarknutí **Show parts for other aircraft types**.
+- [ ] **Transfer (HEADENG):** v Component list začiarknite viac položiek, zvoľte cieľový sklad a potvrďte – presunú sa naraz a sú v **Store history**. To isté vyskúšajte v Tool list.
+- [ ] V okne Transfer začiarknite položku a zmeňte filter – ostane vybraná; **Select all** vyberie len zobrazené položky, **Clear selection** výber zruší.
+- [ ] Organizácia s položkami v sklade sa nedá zmazať.
+- [ ] Dva diely s rovnakým NSN a S/N „temporary“, „temp“ alebo „t“ sa dajú uložiť; iné S/N sa opakovať nesmie.
+
+## 59. Demo databáza (0.183 – 0.184)
+
+- [ ] Vytvorte novú demo databázu. **Fleet overview (ADMIN):** lietadlá 9005, 9010, 9015 a 9020 sú SERVICEABLE, ostatné LIMITED alebo UNSERVICEABLE.
+- [ ] Na lietadle 9001 a 9002 sú položky po termíne alebo tesne pred termínom v prehliadkach, komponentoch, batériách aj na karte **Hoist**; farby zodpovedajú zostatku.
+- [ ] **Maintenance records:** každé lietadlo má 2 až 6 otvorených porúch; odklady (Defer) sú platné aj po termíne.
+- [ ] **Store** má položky v každej organizácii, NSN list, Tool list, Journal aj šablóny sú naplnené.
 
 ## Nahlásenie chýb
 
