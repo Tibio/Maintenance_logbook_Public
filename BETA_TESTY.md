@@ -1,6 +1,6 @@
 # Maintenance Logbook – zoznam testov pre beta testerov (od verzie 0.70.0)
 
-Dokument je kontrolný zoznam toho, čo sa od verzie 0.70.0 zmenilo a čo má tester vyskúšať. Platí pre verziu **0.184**. Časti 1 – 20 sú z predchádzajúcich verzií (opravené podľa 0.133), nové funkcie 0.124 – 0.133 sú v častiach 21 – 27, zmeny 0.133.3 – 0.137 v častiach 28 – 31, nové funkcie 0.138 – 0.139 v častiach 32 – 33, ovládanie tabuliek a okien 0.139.2 – 0.152 v častiach 34 – 36, odznaky, prepínač vzhľadu a Status symbols 0.153 – 0.155 v častiach 37 – 38, Undo a popisky 0.156 – 0.158 v častiach 39 – 40, farebné limity a rozloženie exportu 0.158.6 – 0.161 v časti 41, kalendár údržby a plánovanie 0.162 – 0.165 v časti 42, Replace komponentov a batérií 0.166 – 0.167 v časti 43, tlačidlo Refresh 0.168 v časti 44, opravy 0.168.5 – 0.168.20 v častiach 45 – 47, import z Excelu, kalibrácie, hash-reťazec audit logu, okno s termínmi po prihlásení, kalendár, Reports a export do Excelu 0.169 – 0.173 v častiach 47 – 51, tlač tabuliek 0.174 v časti 52 a zmeny 0.175 – 0.184 (otvorenie práce, hľadanie, vybrané lietadlá, organizácie, sklady, demo databáza) v častiach 53 – 59.
+Dokument je kontrolný zoznam toho, čo sa od verzie 0.70.0 zmenilo a čo má tester vyskúšať. Platí pre verziu **0.191**. Časti 1 – 20 sú z predchádzajúcich verzií (opravené podľa 0.133), nové funkcie 0.124 – 0.133 sú v častiach 21 – 27, zmeny 0.133.3 – 0.137 v častiach 28 – 31, nové funkcie 0.138 – 0.139 v častiach 32 – 33, ovládanie tabuliek a okien 0.139.2 – 0.152 v častiach 34 – 36, odznaky, prepínač vzhľadu a Status symbols 0.153 – 0.155 v častiach 37 – 38, Undo a popisky 0.156 – 0.158 v častiach 39 – 40, farebné limity a rozloženie exportu 0.158.6 – 0.161 v časti 41, kalendár údržby a plánovanie 0.162 – 0.165 v časti 42, Replace komponentov a batérií 0.166 – 0.167 v časti 43, tlačidlo Refresh 0.168 v časti 44, opravy 0.168.5 – 0.168.20 v častiach 45 – 47, import z Excelu, kalibrácie, hash-reťazec audit logu, okno s termínmi po prihlásení, kalendár, Reports a export do Excelu 0.169 – 0.173 v častiach 47 – 51, tlač tabuliek 0.174 v časti 52 a zmeny 0.175 – 0.184 (otvorenie práce, hľadanie, vybrané lietadlá, organizácie, sklady, demo databáza) v častiach 53 – 59, súhrnné dlaždice, čísla prác WO No. a formuláre AFTO FORM 781A a 781K 0.185 – 0.191 v častiach 60 – 64.
 Názvy obrazoviek, tlačidiel a stĺpcov sú v anglickom znení (v slovenskom UI sú preložené).
 
 ## Ako testovať
@@ -534,6 +534,51 @@ Test vyžaduje dva PC (alebo dva účty Windows) so zapnutou synchronizáciou ce
 - [ ] Na lietadle 9001 a 9002 sú položky po termíne alebo tesne pred termínom v prehliadkach, komponentoch, batériách aj na karte **Hoist**; farby zodpovedajú zostatku.
 - [ ] **Maintenance records:** každé lietadlo má 2 až 6 otvorených porúch; odklady (Defer) sú platné aj po termíne.
 - [ ] **Store** má položky v každej organizácii, NSN list, Tool list, Journal aj šablóny sú naplnené.
+
+## 60. Fleet overview – súhrnné dlaždice (0.185)
+
+- [ ] Nad tabuľkou **Fleet overview** sú dlaždice **SERVICEABLE / LIMITED / UNSERVICEABLE / OVERDUE** s počtami lietadiel, ktoré účet vidí.
+- [ ] Klik na dlaždicu vyfiltruje tabuľku, ďalší klik filter zruší; zapnutá je najviac jedna. Vyskúšajte aj spolu s textovým filtrom.
+- [ ] Postupne prepnite všetky dlaždice – aplikácia nehlási chybu.
+- [ ] Podržte myš nad stĺpcom **Serviceability** – tooltip ukáže dôvody stavu.
+
+## 61. Work Order No. (0.186 – 0.188)
+
+**Verzie 0.186 až 0.188 menia schému databázy – na všetkých PC so spoločným zdieľaným diskom musí byť rovnaká verzia.**
+
+- [ ] Poruchy, prehliadky, práce hoistu, komponenty, batérie, bulletiny a PMD majú v tabuľke stĺpec **WO No.** so 7-miestnym číslom (od 1000001); žiadne číslo sa neopakuje.
+- [ ] Pridajte poruchu – po uložení dostane nové, najvyššie číslo. Číslo sa nedá prepísať.
+- [ ] **Complete** na prehliadke: staré číslo ostane v histórii, práca má nové. Po vrátení posledného vykonania má práca opäť pôvodné číslo.
+- [ ] Číslo práce je navrchu okien, napr. **Edit**, **Close fault**, **Complete** a **History**.
+- [ ] **Ctrl+K:** zadajte celé číslo aj len jeho poslednú časť (najmenej 3 číslice) – práca sa nájde a otvorí.
+- [ ] Zmažte prehliadku a pridajte novú – nová nemá históriu zmazanej.
+
+## 62. Reports > Work orders (0.189)
+
+- [ ] **Reports > Work orders** ukazuje čísla od najnovšieho; predvolený stav je **Open**.
+- [ ] Vyskúšajte filtre: lietadlo (vybrané / všetky), stav, typ, obdobie a text.
+- [ ] Dvojklik alebo Enter otvorí prácu na jej karte. Pri zrušenom čísle sa zobrazí upozornenie.
+- [ ] `TECH` vidí len čísla prác lietadiel svojej letky.
+- [ ] **Save as Excel**, **Save as PDF** a **Print preview** obsahujú riadky podľa filtra.
+
+## 63. AFTO FORM 781A (0.190)
+
+- [ ] **Reports > AFTO FORM 781A:** vyberte lietadlo a **Open faults** – v náhľade sú otvorené poruchy od najstaršej, tri na stranu. JCN = WO No.
+- [ ] Zvoľte obdobie (**Period**) – sú tam poruchy zistené alebo odstránené v ňom.
+- [ ] **Maintenance records > Print 781A:** vytlačí vybranú poruchu, otvorenú aj uzavretú.
+- [ ] Odložená otvorená porucha má začiarknuté políčko **XF 781K**.
+- [ ] Porucha s veľmi dlhým textom pokračuje v ďalšom bloku s poznámkou „(continued)“, nič sa neodreže.
+- [ ] **Save as PDF** a tlač na A4: čiary a texty sú na svojom mieste, nič nie je orezané.
+
+## 64. AFTO FORM 781K (0.191)
+
+- [ ] **Reports > AFTO FORM 781K** aj **Planned inspections > Print 781K** otvoria náhľad pre vybrané lietadlo; formulár má prednú a zadnú stranu.
+- [ ] Časť **A:** termíny PMS, PMI a PMD sú rovnaké ako vo **Fleet overview**.
+- [ ] Časť **B:** sériové čísla motorov; termín výmeny len ak je motor s rovnakým S/N v komponentoch s termínom výmeny.
+- [ ] Časť **C:** prehliadky, práce hoistu, batérie a komponenty s intervalom a termínom; pri dvojitom limite hodiny aj dátum. Nenamontované vybavenie (Not installed) chýba.
+- [ ] Časť **D:** odložené poruchy a otvorené bulletiny s WO No. a termínom.
+- [ ] Lietadlo s veľa prácami má viac strán, nič nechýba.
+- [ ] **Save as PDF** a obojstranná tlač na A4 sú čitateľné a úplné.
 
 ## Nahlásenie chýb
 
