@@ -1,6 +1,6 @@
 # Maintenance Logbook – zoznam testov pre beta testerov (od verzie 0.70.0)
 
-Dokument je kontrolný zoznam toho, čo sa od verzie 0.70.0 zmenilo a čo má tester vyskúšať. Platí pre verziu **0.191**. Časti 1 – 20 sú z predchádzajúcich verzií (opravené podľa 0.133), nové funkcie 0.124 – 0.133 sú v častiach 21 – 27, zmeny 0.133.3 – 0.137 v častiach 28 – 31, nové funkcie 0.138 – 0.139 v častiach 32 – 33, ovládanie tabuliek a okien 0.139.2 – 0.152 v častiach 34 – 36, odznaky, prepínač vzhľadu a Status symbols 0.153 – 0.155 v častiach 37 – 38, Undo a popisky 0.156 – 0.158 v častiach 39 – 40, farebné limity a rozloženie exportu 0.158.6 – 0.161 v časti 41, kalendár údržby a plánovanie 0.162 – 0.165 v časti 42, Replace komponentov a batérií 0.166 – 0.167 v časti 43, tlačidlo Refresh 0.168 v časti 44, opravy 0.168.5 – 0.168.20 v častiach 45 – 47, import z Excelu, kalibrácie, hash-reťazec audit logu, okno s termínmi po prihlásení, kalendár, Reports a export do Excelu 0.169 – 0.173 v častiach 47 – 51, tlač tabuliek 0.174 v časti 52 a zmeny 0.175 – 0.184 (otvorenie práce, hľadanie, vybrané lietadlá, organizácie, sklady, demo databáza) v častiach 53 – 59, súhrnné dlaždice, čísla prác WO No. a formuláre AFTO FORM 781A a 781K 0.185 – 0.191 v častiach 60 – 64.
+Dokument je kontrolný zoznam toho, čo sa od verzie 0.70.0 zmenilo a čo má tester vyskúšať. Platí pre verziu **0.205**. Časti 1 – 20 sú z predchádzajúcich verzií (opravené podľa 0.133), nové funkcie 0.124 – 0.133 sú v častiach 21 – 27, zmeny 0.133.3 – 0.137 v častiach 28 – 31, nové funkcie 0.138 – 0.139 v častiach 32 – 33, ovládanie tabuliek a okien 0.139.2 – 0.152 v častiach 34 – 36, odznaky, prepínač vzhľadu a Status symbols 0.153 – 0.155 v častiach 37 – 38, Undo a popisky 0.156 – 0.158 v častiach 39 – 40, farebné limity a rozloženie exportu 0.158.6 – 0.161 v časti 41, kalendár údržby a plánovanie 0.162 – 0.165 v časti 42, Replace komponentov a batérií 0.166 – 0.167 v časti 43, tlačidlo Refresh 0.168 v časti 44, opravy 0.168.5 – 0.168.20 v častiach 45 – 47, import z Excelu, kalibrácie, hash-reťazec audit logu, okno s termínmi po prihlásení, kalendár, Reports a export do Excelu 0.169 – 0.173 v častiach 47 – 51, tlač tabuliek 0.174 v časti 52 a zmeny 0.175 – 0.184 (otvorenie práce, hľadanie, vybrané lietadlá, organizácie, sklady, demo databáza) v častiach 53 – 59, súhrnné dlaždice, čísla prác WO No. a formuláre AFTO FORM 781A a 781K 0.185 – 0.191 v častiach 60 – 64 a zmeny 0.192 – 0.205 v častiach 65 – 72. Od 0.202 nie je karta **Special inspections** (práce sú v Planned inspections) a od 0.200 je **PMD / PMS / PMI** v skupine Inspections.
 Názvy obrazoviek, tlačidiel a stĺpcov sú v anglickom znení (v slovenskom UI sú preložené).
 
 ## Ako testovať
@@ -159,7 +159,7 @@ Názvy obrazoviek, tlačidiel a stĺpcov sú v anglickom znení (v slovenskom UI
 - [ ] IAFTS a FRIESBAR sa montujú a demontujú rovnako.
 - [ ] Horná tabuľka **Equipment on this aircraft** (vybavenie na tomto lietadle) má štyri stĺpce; pri namontovanom hoiste je v štvrtom stĺpci aktuálny počet udalostí (**Events: N**); ak nie sú zapísané, zobrazí sa „not recorded“.
 - [ ] Po zadaní nových udalostí hoistu (alebo po výmene kusa) sa údaj Events v hornej tabuľke aktualizuje.
-- [ ] Pod prehľadom vybavenia je mriežka **plánovaných prác na hoiste** s rovnakými stĺpcami ako Planned inspections; filter Type: All / Hours / Days / Combi / **Cycles**; Planned inspections a Special inspections práce hoistu nezobrazujú.
+- [ ] Pod prehľadom vybavenia je mriežka **plánovaných prác na hoiste** s rovnakými stĺpcami ako Planned inspections; filter Type: All / Hours / Days / Combi / **Cycles**; Planned inspections práce hoistu nezobrazujú.
 - [ ] Tlačidlo **Edit S/N** doplní S/N namontovaného vybavenia (HOIST, IAFTS, FRIESBAR); S/N vybavenia sa pri Remove equipment / Install equipment prenáša so skladom.
 - [ ] **Práce idú s vybavením:** po **Remove equipment** hoistu práce (vrátane cyklov a histórie vykonaní) zmiznú z lietadla a uložia sa k položke skladu; v okne Install equipment je pri položke „N works“; po **Install equipment** na ktorékoľvek lietadlo sa práce vrátia. Práce v hodinách si zachovajú zostávajúci potenciál (Rem. potential rovnaký ako pred demontážou); práce podľa dátumu a cyklov sa nemenia.
 - [ ] To isté platí pre **IAFTS** a **FRIESBAR** (práce s týmto slovom v Insp # alebo Narrative idú s vybavením).
@@ -171,7 +171,6 @@ Názvy obrazoviek, tlačidiel a stĺpcov sú v anglickom znení (v slovenskom UI
 - [ ] **Overview** má stĺpec **Open messages** (počet otvorených bulletinov; žltá, červená pri omeškaní); otvorené správy sú aj v **Due list** (podľa dátumu alebo limitu hodín, platí skorší).
 - [ ] **Aircraft info** je v strede obrazovky; **Prevádzkyschopnosť** je karta na celú šírku s dôvodmi v dvoch stĺpcoch a nič sa neorezáva; tabuľka **Najbližšia práca** vypĺňa šírku; pri vybavení (Hoist / IAFTS / FRIESBAR) je „Installed · S/N …“ (alebo „S/N not recorded“), pri nenamontovanom „Not installed“ so S/N a počtom prác v sklade.
 - [ ] **Planned inspections** a stránka Hoist: stĺpce Tolerance - a Tolerance + sú zlúčené do jedného **Tolerance -/+** v tvare „-2/+5“ (chýbajúca hodnota = 0, „-0/+0“).
-- [ ] **Special inspections**: tlačidlo **Delete** vedľa Edit (vidí ho len rola so správou šablóny); riadok zo šablóny sa nedá zmazať – hláška odkáže na Templates.
 - [ ] Všetky dialógy sa otvárajú **v strede obrazovky**, dajú sa zväčšiť a maximalizovať; polia a poznámky sa pri zväčšení rozťahujú. Výnimka: prihlasovacie okno má pevnú veľkosť.
 - [ ] Všetky tlačidlá majú rovnakú výšku a štandardnú šírku; text sa nikdy neorezáva. Farby: Add / Create new / Save zelené, Edit modré, Delete červené.
 - [ ] Všetky tlačidlá, ktoré mažú riadok alebo údaje, sa volajú **Delete** (slovensky Zmazať). Výnimky: **Remove from aircraft** (Demontovať) a v sklade **Delete (scrap)**.
@@ -240,7 +239,7 @@ Pravidlo: **S/N je jedinečné v rámci jedného NSN** (iné NSN môže mať rov
 ## 24. Dvojklik = vykonanie (0.131 – 0.132)
 
 - [ ] **Maintenance records:** dvojklik na otvorenú poruchu otvorí **Close fault**; dvojklik na uzavretý záznam otvorí Edit.
-- [ ] **Planned inspections**, **Special inspections**, práce na stránke **Hoist:** dvojklik = **Complete**.
+- [ ] **Planned inspections**, práce na stránke **Hoist:** dvojklik = **Complete**.
 - [ ] **Service bulletins:** dvojklik na otvorenú správu = Complete; uzavretá správa sa dvojklikom nemení.
 - [ ] **PMD / PMS / PMI:** dvojklik = Perform (časť 22).
 - [ ] **Batteries** a **Component changes:** dvojklik = **Component info** (od 0.167 aj pri batériách; predtým pri batériách Replace). **Flight log** a ostatné tabuľky: dvojklik = **Edit** (bez zmeny).
@@ -252,7 +251,7 @@ Pravidlo: **S/N je jedinečné v rámci jedného NSN** (iné NSN môže mať rov
 - [ ] Rola, ktorá mala oprávnenie na Calibrations, ho má teraz na Tool list.
 - [ ] **Journal:** všetky poznámky pod sebou v jednom posúvateľnom poli (najnovšia hore; čas, user, celý text), bez zoznamu a detailu.
 - [ ] **Components > Engine:** nová karta, zatiaľ iba „Under construction“.
-- [ ] Poradie a zmrazenie stĺpcov: **Planned inspections** a **Hoist** (Insp #, Narrative, Type; Kind a Counter sa nezobrazujú), **Special inspections** (Insp # a Narrative zmrazené), **Service bulletins** (Insp. no. a Description zmrazené, potom Type), **Batteries** (Item name zmrazený). Pri vodorovnom posune ostanú zmrazené stĺpce na mieste.
+- [ ] Poradie a zmrazenie stĺpcov: **Planned inspections** a **Hoist** (Insp #, Narrative, Type; Kind a Counter sa nezobrazujú), **Service bulletins** (Insp. no. a Description zmrazené, potom Type), **Batteries** (Item name zmrazený). Pri vodorovnom posune ostanú zmrazené stĺpce na mieste.
 
 ## 26. Názvy tlačidiel akcií a Add (0.133)
 
@@ -336,12 +335,12 @@ Pravidlo: **S/N je jedinečné v rámci jedného NSN** (iné NSN môže mať rov
 - [ ] **Fleet overview > Columns...**: odškrtnite stĺpce – po OK zmiznú a po reštarte ostanú skryté; Tail number sa skryť nedá. **Reset layout** vráti šírky, poradie, skryté stĺpce aj triedenie. **Save as Excel** obsahuje všetky stĺpce, **Save as PDF** a tlač len zobrazené (od 0.174, časť 52).
 - [ ] Popisky tlačidiel (podržte myš): Add, Edit, Delete, Refresh majú skratku; Save as Excel / Save as PDF, Close fault, Defer, History, Complete, Reopen, Set role, Reset password, Deactivate / Activate, Archive / Unarchive majú vysvetlenie.
 - [ ] **Due list** má pri karte červený odznak s počtom splatných položiek; v titulku okna je trupové číslo vybraného lietadla (po prepnutí lietadla sa mení).
-- [ ] Pod tabuľkami s termínmi (Planned / Special inspections, Hoist, komponenty, Due list, Forecast) je **legenda farieb** a zodpovedá farbám riadkov.
+- [ ] Pod tabuľkami s termínmi (Planned inspections, Hoist, komponenty, Due list, Forecast) je **legenda farieb** a zodpovedá farbám riadkov.
 - [ ] Okno zväčšite / zmenšite, maximalizujte a zrušte maximalizáciu: **vráti sa na poslednú normálnu veľkosť a polohu**.
 
 ## 37. Odznaky pri kartách a prepínač vzhľadu (0.153 – 0.154)
 
-- [ ] Odznak (červené číslo) sa ukáže pri kartách **Planned inspections, Special inspections, Batteries, Components, Hoist, Service bulletins** (počet položiek po termíne alebo v tolerancii plus) a pri **PMD / PMS / PMI** (práce po termíne + neplatné PMD). Po vykonaní práce sa číslo zmenší, karta bez položiek odznak nemá; popisok ukáže počet.
+- [ ] Odznak (červené číslo) sa ukáže pri kartách **Planned inspections, Batteries, Components, Hoist, Service bulletins** (počet položiek po termíne alebo v tolerancii plus) a pri **PMD / PMS / PMI** (práce po termíne + neplatné PMD). Po vykonaní práce sa číslo zmenší, karta bez položiek odznak nemá; popisok ukáže počet.
 - [ ] Pri **Maintenance records** sa počítajú **len otvorené poruchy RED X** (otvorená porucha so symbolom „+“ sa nepočíta). Karta **Engine** odznak zatiaľ nemá.
 - [ ] **Prepínač svetlý / tmavý režim** (v hlavičke vedľa tlačidla Mode a na prihlasovacom okne) je jeden spojený prvok s ikonami slnka a mesiaca; aktívna polovica je zvýraznená; kliknutie na druhú polovicu prepne vzhľad. Na prihlasovacom okne je menší. Skontrolujte pri 100 %, 125 % a 150 % škálovania.
 
@@ -384,13 +383,13 @@ Pravidlo: **S/N je jedinečné v rámci jedného NSN** (iné NSN môže mať rov
 - [ ] Filter **Day / Week** zmení mierku (dni, ISO týždne W51), horizont **30 / 60 / 90 / 180** dní. Dnešok je zvislá čiara, víkendy sú podfarbené. Položky po termíne sú červené v stĺpci dnešného dňa.
 - [ ] Termín je **kosoštvorec** vo farbe ako vo Forecaste; pri hodinovej položke (odhad z priemerného náletu) je šrafovaný s čiarkovaným obrysom. Tooltip nad značkou ukáže Aircraft, Type, Item, Next, Remaining FH, FH/day, Forecast date, Days, Basis.
 - [ ] Filter **All aircraft / Selected aircraft:** Selected ukáže len lietadlo vybrané v bočnom paneli (rozbalené); po zmene lietadla v paneli sa kalendár zmení. Bez vybraného lietadla sa zobrazí Select an aircraft.
-- [ ] Dvojklik na **názov položky** vľavo otvorí kartu, kde položka je (Planned inspections, Special inspections, Batteries, Component changes) pre jej lietadlo.
+- [ ] Dvojklik na **názov položky** vľavo otvorí kartu, kde položka je (Planned inspections, Batteries, Component changes) pre jej lietadlo.
 - [ ] **Plánovanie (MTXENG):** vyberte riadok položky a kliknite **Plan** (alebo dvojklik v časovej osi) – zadajte Planned date, Duration [days], Note, Save. Na riadku je pruh plánu; **termín (kosoštvorec) sa nezmení**.
 - [ ] **Ťahanie myšou:** pruh plánu sa dá posunúť po dňoch; ťahaním na prázdnom riadku sa vytvorí nový plán; Esc ťahanie zruší. Plán, ktorý končí po termíne (+ Tolerance +), je **červený** a pred uložením sa pýta potvrdenie; plán skôr ako termín − Tolerance − je **žltý**.
 - [ ] **Delete** zruší plán vybranej položky (po potvrdení). Po **Complete** prehliadky plán zmizne.
 - [ ] **Plan together with:** v okne Plan je pole Window [days] a zoznam ďalších prác toho istého lietadla s termínom v okolí plánu; začiarknuté práce dostanú po Save rovnaký dátum a trvanie (všetky naraz). Zoznam sa mení pri zmene dátumu, trvania a okna.
 - [ ] V riadku lietadla je šrafovaný **pás „lietadlo v údržbe“** (zlúčené plány); tooltip ukáže obdobie, počet dní a prác, pri lietadle vľavo je súčet plánovaných dní (napr. – 12 d).
-- [ ] Stĺpec **Planned date** je v Planned inspections, Special inspections, Batteries, Component changes a pri prácach na Hoist (pri viacdňovom pláne s počtom dní, napr. 15.01.2027 (3 d)); po zmene plánu v kalendári sa obnoví.
+- [ ] Stĺpec **Planned date** je v Planned inspections, Batteries, Component changes a pri prácach na Hoist (pri viacdňovom pláne s počtom dní, napr. 15.01.2027 (3 d)); po zmene plánu v kalendári sa obnoví.
 - [ ] Účet **TECH** (user) plány vidí, ale tlačidlá Plan a Delete nie sú dostupné a ťahanie nefunguje.
 - [ ] **Print preview / Save as PDF** vytlačí zobrazený kalendár (na šírku, svetlé farby, pruhy plánov aj pás údržby).
 
@@ -433,7 +432,7 @@ Test vyžaduje dva PC (alebo dva účty Windows) so zapnutou synchronizáciou ce
 - [ ] **Flight log:** let s dátumom v budúcnosti sa uloží s upozornením „The date of the flight is in the future - check the entry.“
 - [ ] **Maintenance records:** záporné číslo (napr. Disc hours, Landings) sa odmietne; pri uzavretej poruche sa nedá vymazať **Technician 1**.
 - [ ] **Undo last completion (MTXENG):** v Planned inspections pri dátumovej práci cez **Edit** začiarknite **Next due (manual)**, zadajte dátum a uložte; potom **Complete** a v **History** zvoľte **Undo last completion**. Vráti sa dátum vykonania aj ručný Next due; okno pred potvrdením vypíše, čo sa nevracia (plán v kalendári a spolu vykonané práce).
-- [ ] **Oprávnenia:** vytvorte vlastnú rolu (kópia roly) a odoberte jej Add / Edit / Delete na Planned inspections a Special inspections (práva na Hoist ponechajte). S ňou sa demontáž ani montáž vybavenia IAFTS / FRIESBAR, ktoré má práce na týchto kartách, nevykoná (hlásenie, nič sa nezmení). Rovnako hromadné uloženie šablóny vyžaduje oprávnenia podľa toho, čo mení. Predvolené roly pracujú ako doteraz.
+- [ ] **Oprávnenia:** vytvorte vlastnú rolu (kópia roly) a odoberte jej Add / Edit / Delete na Planned inspections (práva na Hoist ponechajte). S ňou sa demontáž ani montáž vybavenia IAFTS / FRIESBAR, ktoré má práce na tejto karte, nevykoná (hlásenie, nič sa nezmení). Rovnako hromadné uloženie šablóny vyžaduje oprávnenia podľa toho, čo mení. Predvolené roly pracujú ako doteraz.
 - [ ] **Settings > Security > Create demo db:** za cieľ nie je možné vybrať databázu, s ktorou aplikácia práve pracuje.
 
 ## 47. Hlásenia a import z Excelu (0.168.18 – 0.169)
@@ -579,6 +578,51 @@ Test vyžaduje dva PC (alebo dva účty Windows) so zapnutou synchronizáciou ce
 - [ ] Časť **D:** odložené poruchy a otvorené bulletiny s WO No. a termínom.
 - [ ] Lietadlo s veľa prácami má viac strán, nič nechýba.
 - [ ] **Save as PDF** a obojstranná tlač na A4 sú čitateľné a úplné.
+
+## 65. Hľadanie a pohľady stĺpcov (0.192)
+
+- [ ] **Ctrl+K** nájde aj text z Journal, referencií, šablón a z letu s vyplneným **Remark**; položka sa otvorí na svojej obrazovke.
+- [ ] **Fleet overview > Column view:** prepnite All columns / Operations / Planning; po úprave cez **Columns...** platí Custom.
+
+## 66. Complete multiple (0.193, 0.195)
+
+- [ ] **Planned inspections > Complete multiple:** začiarknite viac prác, zadajte dátum a technikov – všetky sa vykonajú naraz a majú záznam v histórii.
+- [ ] **Overdue only** vyberie len práce po termíne.
+- [ ] Jedno **Undo** vráti celú dávku.
+
+## 67. AFTO FORM 781A zo záznamov, osoby a WO No. (0.194, 0.196)
+
+- [ ] **Maintenance records > Print open 781A** ukáže všetky otvorené poruchy vybraného lietadla, aj pri zapnutom filtri.
+- [ ] Vo výberoch osôb je jednotný zápis (hodnosť, iniciála, priezvisko); prihlásený používateľ je predvyplnený.
+- [ ] Malé tlačidlo vedľa WO No. v okne skopíruje číslo do schránky.
+
+## 68. Nová porucha, Journal a okno Complete (0.197 – 0.199, 0.201)
+
+- [ ] V novej poruche **Use Template** otvorí výber vzoru a vyplní polia.
+- [ ] Uložte poruchu s prázdnymi povinnými poľami – zvýraznia sa všetky naraz.
+- [ ] **Fault title** je nepovinný, je v tabuľke Maintenance records a nájde ho Ctrl+K.
+- [ ] **Journal > Save as text** uloží poznámky do textového súboru.
+- [ ] V okne **Complete** sú vysvetlenia v tooltipoch.
+- [ ] Zmeňte položku šablóny z hodinovej na Combi s kalendárnym limitom – lietadlá dostanú aj kalendárny termín.
+
+## 69. PMD / PMS / PMI a zrušenie Special inspections (0.200, 0.202)
+
+- [ ] **PMD / PMS / PMI** je v skupine Inspections za Planned inspections a oprávnenia rolí platia ako predtým.
+- [ ] Karta **Special inspections** už neexistuje; jej práce sú v **Planned inspections** (Hours / Combi) s históriou a WO No.
+
+## 70. Technician 1 / 2 (0.203)
+
+- [ ] Vykonajte prehliadku s dvoma technikmi a skontrolujte históriu.
+- [ ] Vymeňte komponent alebo batériu s dvoma technikmi – obaja sú v **Store > History**.
+
+## 71. Tooltipy (0.203)
+
+- [ ] V oknách otvorených z Planned inspections a nad filtrami stránky sa zobrazujú tooltipy.
+
+## 72. Mená v histórii a audite (0.204 – 0.205)
+
+- [ ] V audit logu, histórii záznamu, histórii skladu, Journal a v hlásení vykonaných prehliadok je iniciála a priezvisko namiesto user ID.
+- [ ] Filter a export audit logu fungujú s týmito menami.
 
 ## Nahlásenie chýb
 
