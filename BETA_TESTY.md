@@ -1,6 +1,6 @@
 # Maintenance Logbook – zoznam testov pre beta testerov (od verzie 0.70.0)
 
-Dokument je kontrolný zoznam toho, čo sa od verzie 0.70.0 zmenilo a čo má tester vyskúšať. Platí pre verziu **0.205**. Časti 1 – 20 sú z predchádzajúcich verzií (opravené podľa 0.133), nové funkcie 0.124 – 0.133 sú v častiach 21 – 27, zmeny 0.133.3 – 0.137 v častiach 28 – 31, nové funkcie 0.138 – 0.139 v častiach 32 – 33, ovládanie tabuliek a okien 0.139.2 – 0.152 v častiach 34 – 36, odznaky, prepínač vzhľadu a Status symbols 0.153 – 0.155 v častiach 37 – 38, Undo a popisky 0.156 – 0.158 v častiach 39 – 40, farebné limity a rozloženie exportu 0.158.6 – 0.161 v časti 41, kalendár údržby a plánovanie 0.162 – 0.165 v časti 42, Replace komponentov a batérií 0.166 – 0.167 v časti 43, tlačidlo Refresh 0.168 v časti 44, opravy 0.168.5 – 0.168.20 v častiach 45 – 47, import z Excelu, kalibrácie, hash-reťazec audit logu, okno s termínmi po prihlásení, kalendár, Reports a export do Excelu 0.169 – 0.173 v častiach 47 – 51, tlač tabuliek 0.174 v časti 52 a zmeny 0.175 – 0.184 (otvorenie práce, hľadanie, vybrané lietadlá, organizácie, sklady, demo databáza) v častiach 53 – 59, súhrnné dlaždice, čísla prác WO No. a formuláre AFTO FORM 781A a 781K 0.185 – 0.191 v častiach 60 – 64 a zmeny 0.192 – 0.205 v častiach 65 – 72. Od 0.202 nie je karta **Special inspections** (práce sú v Planned inspections) a od 0.200 je **PMD / PMS / PMI** v skupine Inspections.
+Dokument je kontrolný zoznam toho, čo sa od verzie 0.70.0 zmenilo a čo má tester vyskúšať. Platí pre verziu **0.210**. Časti 1 – 20 sú z predchádzajúcich verzií (opravené podľa 0.133), nové funkcie 0.124 – 0.133 sú v častiach 21 – 27, zmeny 0.133.3 – 0.137 v častiach 28 – 31, nové funkcie 0.138 – 0.139 v častiach 32 – 33, ovládanie tabuliek a okien 0.139.2 – 0.152 v častiach 34 – 36, odznaky, prepínač vzhľadu a Status symbols 0.153 – 0.155 v častiach 37 – 38, Undo a popisky 0.156 – 0.158 v častiach 39 – 40, farebné limity a rozloženie exportu 0.158.6 – 0.161 v časti 41, kalendár údržby a plánovanie 0.162 – 0.165 v časti 42, Replace komponentov a batérií 0.166 – 0.167 v časti 43, tlačidlo Refresh 0.168 v časti 44, opravy 0.168.5 – 0.168.20 v častiach 45 – 47, import z Excelu, kalibrácie, hash-reťazec audit logu, okno s termínmi po prihlásení, kalendár, Reports a export do Excelu 0.169 – 0.173 v častiach 47 – 51, tlač tabuliek 0.174 v časti 52 a zmeny 0.175 – 0.184 (otvorenie práce, hľadanie, vybrané lietadlá, organizácie, sklady, demo databáza) v častiach 53 – 59, súhrnné dlaždice, čísla prác WO No. a formuláre AFTO FORM 781A a 781K 0.185 – 0.191 v častiach 60 – 64 a zmeny 0.192 – 0.205 v častiach 65 – 72 a zmeny 0.206 – 0.210 v častiach 73 – 76. Od 0.207 sa stĺpec a pole **Narrative** volá **Inspection name**. Od 0.202 nie je karta **Special inspections** (práce sú v Planned inspections) a od 0.200 je **PMD / PMS / PMI** v skupine Inspections.
 Názvy obrazoviek, tlačidiel a stĺpcov sú v anglickom znení (v slovenskom UI sú preložené).
 
 ## Ako testovať
@@ -77,7 +77,7 @@ Názvy obrazoviek, tlačidiel a stĺpcov sú v anglickom znení (v slovenskom UI
 - [ ] **Audit log** ukazuje pôvodnú aj novú hodnotu zmeny (pri zmazaní obsah záznamu) a miestny čas.
 - [ ] Záznamy archivovaného lietadla sa nedajú meniť.
 - [ ] **Journal** je zoznam poznámok (čas a user ID, najnovšia hore); tlačidlo **New note** (najviac 4000 znakov); poznámky sa nedajú upraviť ani zmazať; vybraná poznámka sa ukáže celá pod zoznamom.
-- [ ] Limity textových polí: popis poruchy a práce 4000 znakov, Remark a Narrative 500, názvy 100, S/N 40, Tail number / Insp # / Reg. no. 20.
+- [ ] Limity textových polí: popis poruchy a práce 4000 znakov, Remark a Inspection name 500, názvy 100, S/N 40, Tail number / Insp # / Reg. no. 20.
 - [ ] **Povinné polia** majú názov tučný a podčiarknutý (bez hviezdičky) v dialógoch Nová porucha, Add flight, Add aircraft, Flight log > Add multiple a Template import.
 - [ ] Viacriadkové polia v dialógoch (popis poruchy a práce) majú plnú šírku a 3 – 5 riadkov.
 
@@ -162,7 +162,7 @@ Názvy obrazoviek, tlačidiel a stĺpcov sú v anglickom znení (v slovenskom UI
 - [ ] Pod prehľadom vybavenia je mriežka **plánovaných prác na hoiste** s rovnakými stĺpcami ako Planned inspections; filter Type: All / Hours / Days / Combi / **Cycles**; Planned inspections práce hoistu nezobrazujú.
 - [ ] Tlačidlo **Edit S/N** doplní S/N namontovaného vybavenia (HOIST, IAFTS, FRIESBAR); S/N vybavenia sa pri Remove equipment / Install equipment prenáša so skladom.
 - [ ] **Práce idú s vybavením:** po **Remove equipment** hoistu práce (vrátane cyklov a histórie vykonaní) zmiznú z lietadla a uložia sa k položke skladu; v okne Install equipment je pri položke „N works“; po **Install equipment** na ktorékoľvek lietadlo sa práce vrátia. Práce v hodinách si zachovajú zostávajúci potenciál (Rem. potential rovnaký ako pred demontážou); práce podľa dátumu a cyklov sa nemenia.
-- [ ] To isté platí pre **IAFTS** a **FRIESBAR** (práce s týmto slovom v Insp # alebo Narrative idú s vybavením).
+- [ ] To isté platí pre **IAFTS** a **FRIESBAR** (práce s týmto slovom v Insp # alebo Inspection name idú s vybavením).
 - [ ] Nové vybavenie bez uložených prác dostane z aktívnych položiek šablóny tie, ktoré lietadlo ešte nemá.
 - [ ] Tlačidlá v lištách sú v skupinách oddelených zvislou čiarou (Create new / Edit / Delete | Complete / History | Install / Remove | …).
 
@@ -222,7 +222,7 @@ Pravidlo: **S/N je jedinečné v rámci jedného NSN** (iné NSN môže mať rov
 
 - [ ] **PMD / PMS / PMI** sú v skupine **Operations** (za Maintenance records), v poradí PMD, PMS, PMI.
 - [ ] **PMD:** tlačidlo **Perform PMD** (predtým Add) – čas je povinný, dvaja technici (Technician 1 predvolene prihlásený, Technician 2 voliteľný), oznam s platnosťou (Valid until, 7 dní vrátane času). Dvojklik na riadok PMD = Perform PMD; úprava záznamu ostáva tlačidlom **Edit**.
-- [ ] **PMS / PMI:** hore sú práce zo šablóny prehliadok daného druhu (Insp #, Narrative, Last done, Next, Rem. potential, Next date, Rem. days) s farbami ako v Planned inspections (červená do 5, žltá 5 – 10); dole je história vykonaní (Date, Work, Hours at completion, Technician 1, Technician 2, Inspection Record Number, Remark). Po otvorení karty nie je vybraný žiadny riadok (farba nie je prekrytá výberom).
+- [ ] **PMS / PMI:** hore sú práce zo šablóny prehliadok daného druhu (Insp #, Inspection name, Last done, Next, Rem. potential, Next date, Rem. days) s farbami ako v Planned inspections (červená do 5, žltá 5 – 10); dole je história vykonaní (Date, Work, Hours at completion, Technician 1, Technician 2, Inspection Record Number, Remark). Po otvorení karty nie je vybraný žiadny riadok (farba nie je prekrytá výberom).
 - [ ] Tlačidlo **Perform PMS** / **Perform PMI** (dvojklik na prácu robí to isté): dialóg s prácou, dátumom vykonania, Inspection Record Number, Technician 1 / 2 a Remark; hlavné tlačidlo sa volá Perform PMS / Perform PMI (nie Save).
 - [ ] **Pokrytie:** po vykonaní PMI sa k rovnakému dátumu vykonajú aj práce PMS a PMD (v histórii poznámka „Covered by PMI“); pri PMD sa zapíše záznam do tabuľky PMD.
 - [ ] Staré ručné záznamy PMS / PMI sú v histórii s poznámkou „Manual record“.
@@ -233,7 +233,7 @@ Pravidlo: **S/N je jedinečné v rámci jedného NSN** (iné NSN môže mať rov
 - [ ] **Code lists > Inspection kinds**: PMD, PMS, PMI + vlastné, stĺpec **Covers** (PMI pokrýva PMS a PMD); používaný druh sa nedá zmazať, premenovanie sa prenesie do šablóny.
 - [ ] **Templates > Inspection template**: pole **Counter** (nahrádza pôvodný Type) – interval sa zadáva v jednotke počítadla (hours = FH, day / month / year / year360 = čas); u hodinových prác je **Calendar limit counter** a **Inspection kind**; stĺpec Sort je skrytý, prvý stĺpec (názov) je zmrazený; v lište je textový **Filter** (aj v Service bulletin template).
 - [ ] Mesiace a roky sa počítajú kalendárne (31. v mesiaci → koniec kratšieho mesiaca).
-- [ ] **Planned inspections:** filter Kind; stĺpec Counter ukazuje Days / Months / Years; poradie stĺpcov Insp #, Narrative, Type (zmrazené Insp # a Narrative).
+- [ ] **Planned inspections:** filter Kind; stĺpec Counter ukazuje Days / Months / Years; poradie stĺpcov Insp #, Inspection name, Type (zmrazené Insp # a Inspection name).
 - [ ] Export a import šablóny plánovaných prác má stĺpce Calendar limit counter a Inspection kind; starý súbor (Days / Hours / Special) sa načíta.
 
 ## 24. Dvojklik = vykonanie (0.131 – 0.132)
@@ -251,7 +251,7 @@ Pravidlo: **S/N je jedinečné v rámci jedného NSN** (iné NSN môže mať rov
 - [ ] Rola, ktorá mala oprávnenie na Calibrations, ho má teraz na Tool list.
 - [ ] **Journal:** všetky poznámky pod sebou v jednom posúvateľnom poli (najnovšia hore; čas, user, celý text), bez zoznamu a detailu.
 - [ ] **Components > Engine:** nová karta, zatiaľ iba „Under construction“.
-- [ ] Poradie a zmrazenie stĺpcov: **Planned inspections** a **Hoist** (Insp #, Narrative, Type; Kind a Counter sa nezobrazujú), **Service bulletins** (Insp. no. a Description zmrazené, potom Type), **Batteries** (Item name zmrazený). Pri vodorovnom posune ostanú zmrazené stĺpce na mieste.
+- [ ] Poradie a zmrazenie stĺpcov: **Planned inspections** a **Hoist** (Insp #, Inspection name, Type; Kind a Counter sa nezobrazujú), **Service bulletins** (Insp. no. a Description zmrazené, potom Type), **Batteries** (Item name zmrazený). Pri vodorovnom posune ostanú zmrazené stĺpce na mieste.
 
 ## 26. Názvy tlačidiel akcií a Add (0.133)
 
@@ -623,6 +623,33 @@ Test vyžaduje dva PC (alebo dva účty Windows) so zapnutou synchronizáciou ce
 
 - [ ] V audit logu, histórii záznamu, histórii skladu, Journal a v hlásení vykonaných prehliadok je iniciála a priezvisko namiesto user ID.
 - [ ] Filter a export audit logu fungujú s týmito menami.
+
+## 73. Šablóna prehliadok a zjednotené okná (0.206 – 0.207)
+
+- [ ] **Templates > Inspection template:** dlhý text sa zalamuje a riadok sa zvýši; pri kalendárnom počítadle je pole počítadla kalendárneho intervalu prázdne a sivé.
+- [ ] Okná na zadávanie údajov majú rovnakú šírku polí, skupiny oddelené čiarou a Technician 1 / 2 na konci.
+- [ ] Po otvorení okna je kurzor v prvom prázdnom povinnom poli; pri zatvorení s neuloženými zmenami (aj v novej poruche) sa aplikácia opýta.
+- [ ] V **Edit last completion** a pri úprave odkladu je tlačidlo **Save**.
+- [ ] V tabuľkách, oknách a hláseniach je **Inspection name** namiesto Narrative.
+
+## 74. Kalendárny termín Combi práce (0.208)
+
+- [ ] Pridajte do šablóny Combi prácu a dajte **Update on aircraft** – lietadlá majú aj kalendárny termín od dátumu výroby.
+
+## 75. História prehliadok a záznamy údržby (0.209)
+
+- [ ] **Planned inspections > History** (aj na Hoist) ukáže vykonané prehliadky lietadla; vyskúšajte filtre, export a vrátenie posledného vykonania.
+- [ ] Po **Complete** je v **Maintenance records** uzavretý záznam s rovnakým WO No.; po vrátení vykonania zmizne.
+- [ ] **Edit last completion** upraví v zázname dátum a nálet.
+- [ ] Filter **All records / Faults / Planned inspections** ukazuje správne záznamy; prehliadky sa nerátajú medzi poruchy (hlásenia, AFTO FORM 781A).
+- [ ] Po prvom spustení sú záznamy doplnené aj k starším vykonaniam.
+- [ ] **Ctrl+K** nájde vykonanú prehliadku podľa WO No.
+
+## 76. Record info (0.210)
+
+- [ ] Dvojklik na uzavretú poruchu alebo vykonanú prehliadku otvorí **Record info** len na čítanie; text sa dá skopírovať.
+- [ ] Pri odloženej (MEL) poruche okno ukazuje aj údaje o odklade.
+- [ ] Uzavretú poruchu upravíte tlačidlom **Edit**; dvojklik na otvorenú poruchu otvorí **Close fault**.
 
 ## Nahlásenie chýb
 
