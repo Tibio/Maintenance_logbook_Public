@@ -1,6 +1,6 @@
 # Maintenance Logbook – zoznam testov pre beta testerov (od verzie 0.70.0)
 
-Dokument je kontrolný zoznam toho, čo sa od verzie 0.70.0 zmenilo a čo má tester vyskúšať. Platí pre verziu **0.210**. Časti 1 – 20 sú z predchádzajúcich verzií (opravené podľa 0.133), nové funkcie 0.124 – 0.133 sú v častiach 21 – 27, zmeny 0.133.3 – 0.137 v častiach 28 – 31, nové funkcie 0.138 – 0.139 v častiach 32 – 33, ovládanie tabuliek a okien 0.139.2 – 0.152 v častiach 34 – 36, odznaky, prepínač vzhľadu a Status symbols 0.153 – 0.155 v častiach 37 – 38, Undo a popisky 0.156 – 0.158 v častiach 39 – 40, farebné limity a rozloženie exportu 0.158.6 – 0.161 v časti 41, kalendár údržby a plánovanie 0.162 – 0.165 v časti 42, Replace komponentov a batérií 0.166 – 0.167 v časti 43, tlačidlo Refresh 0.168 v časti 44, opravy 0.168.5 – 0.168.20 v častiach 45 – 47, import z Excelu, kalibrácie, hash-reťazec audit logu, okno s termínmi po prihlásení, kalendár, Reports a export do Excelu 0.169 – 0.173 v častiach 47 – 51, tlač tabuliek 0.174 v časti 52 a zmeny 0.175 – 0.184 (otvorenie práce, hľadanie, vybrané lietadlá, organizácie, sklady, demo databáza) v častiach 53 – 59, súhrnné dlaždice, čísla prác WO No. a formuláre AFTO FORM 781A a 781K 0.185 – 0.191 v častiach 60 – 64 a zmeny 0.192 – 0.205 v častiach 65 – 72 a zmeny 0.206 – 0.210 v častiach 73 – 76. Od 0.207 sa stĺpec a pole **Narrative** volá **Inspection name**. Od 0.202 nie je karta **Special inspections** (práce sú v Planned inspections) a od 0.200 je **PMD / PMS / PMI** v skupine Inspections.
+Dokument je kontrolný zoznam toho, čo sa od verzie 0.70.0 zmenilo a čo má tester vyskúšať. Platí pre verziu **0.212**. Časti 1 – 20 sú z predchádzajúcich verzií (opravené podľa 0.133), nové funkcie 0.124 – 0.133 sú v častiach 21 – 27, zmeny 0.133.3 – 0.137 v častiach 28 – 31, nové funkcie 0.138 – 0.139 v častiach 32 – 33, ovládanie tabuliek a okien 0.139.2 – 0.152 v častiach 34 – 36, odznaky, prepínač vzhľadu a Status symbols 0.153 – 0.155 v častiach 37 – 38, Undo a popisky 0.156 – 0.158 v častiach 39 – 40, farebné limity a rozloženie exportu 0.158.6 – 0.161 v časti 41, kalendár údržby a plánovanie 0.162 – 0.165 v časti 42, Replace komponentov a batérií 0.166 – 0.167 v časti 43, tlačidlo Refresh 0.168 v časti 44, opravy 0.168.5 – 0.168.20 v častiach 45 – 47, import z Excelu, kalibrácie, hash-reťazec audit logu, okno s termínmi po prihlásení, kalendár, Reports a export do Excelu 0.169 – 0.173 v častiach 47 – 51, tlač tabuliek 0.174 v časti 52 a zmeny 0.175 – 0.184 (otvorenie práce, hľadanie, vybrané lietadlá, organizácie, sklady, demo databáza) v častiach 53 – 59, súhrnné dlaždice, čísla prác WO No. a formuláre AFTO FORM 781A a 781K 0.185 – 0.191 v častiach 60 – 64 a zmeny 0.192 – 0.205 v častiach 65 – 72 a zmeny 0.206 – 0.210 v častiach 73 – 76 a zmeny 0.211 – 0.212 v častiach 77 – 79. Od 0.207 sa stĺpec a pole **Narrative** volá **Inspection name**. Od 0.202 nie je karta **Special inspections** (práce sú v Planned inspections) a od 0.200 je **PMD / PMS / PMI** v skupine Inspections.
 Názvy obrazoviek, tlačidiel a stĺpcov sú v anglickom znení (v slovenskom UI sú preložené).
 
 ## Ako testovať
@@ -650,6 +650,26 @@ Test vyžaduje dva PC (alebo dva účty Windows) so zapnutou synchronizáciou ce
 - [ ] Dvojklik na uzavretú poruchu alebo vykonanú prehliadku otvorí **Record info** len na čítanie; text sa dá skopírovať.
 - [ ] Pri odloženej (MEL) poruche okno ukazuje aj údaje o odklade.
 - [ ] Uzavretú poruchu upravíte tlačidlom **Edit**; dvojklik na otvorenú poruchu otvorí **Close fault**.
+
+## 77. AFTO FORM 781, 781H a 781J (0.211)
+
+- [ ] **Reports > AFTO FORM 781, 781H, 781J:** vyberte lietadlo a obdobie From – To; náhľad zodpovedá letom v období.
+- [ ] Súčty letov, hodín a pristátí sedia s **Flight log**.
+- [ ] Dlhšie obdobie s veľa letmi má viac listov, nič nechýba.
+- [ ] **Save as PDF** a skutočná tlač: orientácia a mierka sú správne, nič nie je orezané. Niektoré polia ostávajú prázdne na ručné vyplnenie.
+
+## 78. Motory (0.212)
+
+- [ ] **Components > Engine > Engines:** doterajšie S/N motorov sú v tabuľke; hodiny, pristátia a štarty doplňte cez **Edit**.
+- [ ] Po pridaní letu pribudnú namontovanému motoru hodiny, pristátia a štarty.
+- [ ] **Remove from aircraft** presunie motor do skladu, **Install** ho namontuje na iné lietadlo; hodnoty sa zachovajú.
+- [ ] **Replace** vymení motor za nový; **History** ukazuje pohyby motora.
+- [ ] Dva motory nemôžu mať rovnaké S/N.
+
+## 79. Užšie okná (0.212)
+
+- [ ] Okná na zadávanie údajov nie sú zbytočne široké a nič sa v nich neorezáva (aj pri väčšej mierke Windows).
+- [ ] Technician 1 / 2 sú naspodku aj pri výmene a demontáži dielu, Perform PMS / PMI a pri motoroch.
 
 ## Nahlásenie chýb
 
