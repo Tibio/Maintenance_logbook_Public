@@ -1,17 +1,16 @@
 # Maintenance Logbook
 
-Náhrada pôvodnej aplikácie (VB.NET WinForms + MS Access `.mdb`) na vedenie údržbovej dokumentácie leteckej techniky.
+Samostatná desktopová aplikácia pre Windows na vedenie údržbovej dokumentácie leteckej techniky: lety, poruchy, prehliadky, komponenty, sklad a tlač formulárov AFTO série 781.
 Letecká technika nie je v kóde, je v databáze: pridáva, archivuje a maže sa v aplikácii.
 
 > Tento verejný repozitár obsahuje len popis projektu (README), zoznam testov pre beta testerov (BETA_TESTY) a licenciu. Zdrojové kódy, testy a interná dokumentácia sú v súkromnom repozitári.
 
 ## Stav projektu (27. 12. 2026)
-- **Aktuálna verzia 0.212.3** (build a testy potvrdené).
+- **Aktuálna verzia 0.212.4** (build a testy 0.212.3 potvrdené; 0.212.4 mení len popis projektu).
 - **Upozornenie:** verzie 0.178 až 0.181, 0.186 až 0.188, 0.201 až 0.203, 0.209 a 0.212 menia schému databázy – na všetkých PC so spoločným zdieľaným diskom musí byť rovnaká verzia.
 - **Platforma:** jeden súbor `MaintenanceLogbook.exe`, .NET Framework 4.8 x64, WinForms, SQLite zo System32 (`winsqlite3.dll`), bez knižníc tretích strán a bez sieťovej komunikácie (okrem zdieľaného disku).
-- **Databáza je lokálna** (per účet Windows, WAL); kópia sa synchronizuje cez zdieľaný disk medzi 2–3 PC (prevzatie novšej kópie, zápis počas práce na pozadí, konflikt sa uloží bokom). Databáza priamo na sieťovom disku sa nepoužíva.
+- **Databáza je lokálna** (per účet Windows); kópia sa synchronizuje cez zdieľaný disk medzi 2–3 PC (prevzatie novšej kópie, zápis počas práce na pozadí, konflikt sa uloží bokom). Databáza priamo na sieťovom disku sa nepoužíva.
 - **Bezpečnosť:** databáza je **šifrovaná** (AES-256 s kontrolou integrity; súbor na disku aj kópie na share a zálohy, počas práce sa databáza drží v pamäti), prístup chráni **heslo databázy** a **heslo používateľa**, audit log len na pridávanie s hash-reťazcom (kontroluje ho Verify database), oprávnenia kontrolované aj v dátovej vrstve. Podpis exe je odložený (chýba certifikát).
-- Pôvodná Python verzia bola ukončená a z repozitára odstránená (0.48.4).
 
 ## Funkcie aplikácie (stručne)
 | Časť | Čo robí |
@@ -28,7 +27,7 @@ Letecká technika nie je v kóde, je v databáze: pridáva, archivuje a maže sa
 | **Inspections – PMD / PMS / PMI** | PMD (povinný čas, platnosť 7 dní vrátane času, dvaja technici); **PMS / PMI** sa počítajú zo šablóny prehliadok: hore práce daného druhu so zostatkom a farbami, dole história vykonaní, tlačidlo Perform PMS / Perform PMI (PMI pokrýva PMS a PMD). |
 | **Templates** | Vzory prác (Work template): v novej poruche tlačidlo Save as template, pri ďalšej poruche výber vzoru v poli Template. **NSN list** (od 0.105 v skupine Records pod Code lists; NSN vľavo 2/3, P/N varianty vpravo 1/3) – katalóg dielov spoločný pre celú flotilu (NSN, VČM, P/N, CAGE, výrobca, názov dielu, životnosť / interval; jedno NSN môže mať viac variantov P/N + CAGE, vyhľadávanie, import a export). Šablóna prehliadok (pre každú verziu leteckej techniky) a šablóna bulletinov (druh správy, číslo, evidenčné číslo, popis, dátum prijatia a termín; správa sa pridá naraz); položka platí pre všetky lietadlá verzie alebo **len pre vybrané lietadlá**; tlačidlo „Aktualizovať na lietadlách“. |
 | **Records** | Referencie, Journal (zoznam poznámok s časom a autorom), NSN list, zoznam kódov (Code lists vrátane AWR types, Deferral categories, Counters a Inspection kinds). |
-| **Administration** | Letecká technika (typy, verzie, pridanie, archivácia), **strom organizácií** (Organisations), používatelia, **roly a oprávnenia** (Roles), audit log, Data transfer (export / import databázy cez Excel s kontrolou všetkých hárkov, export / import kópie súboru databázy, import pôvodnej `.mdb` s kontrolou hodnôt, export / import šablóny plánovaných prác a prázdny vzor na nahrávanie nových prác; export / import katalógu NSN a prázdny vzor; zoznam chýb sa dá uložiť do textového súboru), **Verify database** (kontrola integrity, schémy, hash-reťazca audit logu a duplicitných S/N). |
+| **Administration** | Letecká technika (typy, verzie, pridanie, archivácia), **strom organizácií** (Organisations), používatelia, **roly a oprávnenia** (Roles), audit log, Data transfer (export / import databázy cez Excel s kontrolou všetkých hárkov, export / import kópie súboru databázy, import `.mdb` s kontrolou hodnôt, export / import šablóny plánovaných prác a prázdny vzor na nahrávanie nových prác; export / import katalógu NSN a prázdny vzor; zoznam chýb sa dá uložiť do textového súboru), **Verify database** (kontrola integrity, schémy, hash-reťazca audit logu a duplicitných S/N). |
 | **Ďalšie** | **Work Order No. (WO No.)** – každá práca (porucha, prehliadka, práca hoistu, komponent, batéria, bulletin, PMD) má jedinečné 7-miestne číslo, ktoré prideľuje aplikácia. **Globálne hľadanie (Ctrl+K)** v lietadlách, záznamoch, sklade, náradí, NSN, Journal, referenciách, šablónach a letoch s poznámkou, aj podľa WO No. alebo jeho časti, Settings v záložkách, záznam chýb (fault log), export do Excelu (.xlsx) a PDF, tlač (široké tabuľky sa prispôsobia strane), okno s termínmi všetkých lietadiel po prihlásení (dá sa vypnúť), návod (Guide / F1), slovenské a anglické UI, automatické odhlásenie po nečinnosti, **toast hlásenia** vpravo dole, zálohy, indikátor stavu databázy a zdieľaného disku, okná s meniteľnou veľkosťou, **limity textových polí**, **tmavý režim** (Settings alebo tlačidlá slniečko / mesiac), oznámenie novšej verzie aplikácie na inom PC, **demo databáza** s fiktívnymi údajmi pre beta testerov, **šifrovanie databázy heslom** (zmena hesla, zobrazenie technického kľúča, zmazanie kľúča na PC). |
 
 Osoby (crew chief, technik, PID) sa vyberajú zo zoznamu používateľov (user name veľkými písmenami).
@@ -37,7 +36,7 @@ Osoby (crew chief, technik, PID) sa vyberajú zo zoznamu používateľov (user n
 - Prihlasuje sa menom (**user name**, vždy veľkými písmenami) a **heslom** (Password; veľké a malé písmená sa rozlišujú).
 - Heslo musí mať aspoň 6 znakov, aspoň jedno písmeno a jednu číslicu a nesmie byť rovnaké ako user name.
 - Nový používateľ a používateľ po **Reset password** dostane **dočasné náhodné heslo**, ktoré administrátor uvidí raz a odovzdá mu ho; pri prvom prihlásení si musí nastaviť nové heslo (od 0.91).
-- Používatelia po aktualizácii na verziu 0.90 (aj po importe pôvodnej `.mdb`) sa prvýkrát prihlásia **heslom rovnakým ako user name** a hneď potom si musia nastaviť nové heslo.
+- Používatelia po aktualizácii na verziu 0.90 (aj po importe `.mdb`) sa prvýkrát prihlásia **heslom rovnakým ako user name** a hneď potom si musia nastaviť nové heslo.
 - Pred zobrazením technického kľúča a zmenou hesla databázy aplikácia znova overí heslo administrátora.
 - Demo databáza (fiktívne údaje, postup nižšie): účty `ADMIN`, `HEADENG`, `MTXENG`, `TECH`, `HEADENG2`, `MTXENG2`, `TECH2`, prvé heslo = user name.
 
@@ -76,7 +75,7 @@ Roly a ich oprávnenia sú uložené v databáze a spravuje ich administrátor v
 ## Prehľad zmien
 | Verzia | Zmena |
 |---|---|
-| 0.21–0.23 | **Data transfer:** export celej databázy do Excelu, import späť s náhľadom zmien, import pôvodnej `.mdb` priamo v aplikácii. |
+| 0.21–0.23 | **Data transfer:** export celej databázy do Excelu, import späť s náhľadom zmien, import `.mdb` priamo v aplikácii. |
 | 0.24 | **Fault log:** každá chyba sa zapíše do súboru (rotácia, bez PIN-ov a hesiel). |
 | 0.25 | **Settings v záložkách.** |
 | 0.26 | Súbory a nastavenia aplikácie v app data (predvolené umiestnenie). |
@@ -108,7 +107,7 @@ Roly a ich oprávnenia sú uložené v databáze a spravuje ich administrátor v
 | 0.62 | **Demo databáza pre beta testerov** – generátor fiktívnych údajov (10 lietadiel, lety, 50 záznamov údržby na lietadlo, výmeny komponentov, montáž / demontáž vybavenia, prehliadky, SAF / AWR, demo používatelia pre každú rolu), aby sa na testovanie nemusela posielať skutočná databáza. Refaktoring kódu bez zmeny správania: rozdelenie veľkých tried na menšie súbory, stav synchronizácie ako samostatný objekt (lepšia testovateľnosť), spoločné jadro zápisu a ovládania tabuliek. |
 | 0.63–0.65 | **Šifrovanie databázy:** súbor databázy, zálohy a kópie na zdieľanom disku sú zašifrované (AES-256 s kontrolou integrity); počas práce je databáza v pamäti a ukladá sa priebežne; kľúč chránený na úrovni PC, okno na zadanie kľúča pri prvom spustení. |
 | 0.66 | **Zmena kľúča databázy** (aj s novou kópiou na zdieľanom disku pre ostatné PC); nové usporiadanie prihlasovacieho okna. |
-| 0.67 | **Heslo databázy** namiesto dlhého technického kľúča (min. 8 znakov, aspoň jedno písmeno, číslica a špeciálny znak; podmienky sa vyhodnocujú priamo v okne). Import z Excelu kontroluje všetky hárky naraz a uvádza nájdenú chybnú hodnotu; náhľad importu sa dá uložiť do textového súboru. Import pôvodnej `.mdb` kontroluje číselné hodnoty a priraďuje stĺpce podľa názvov (aj pri inom poradí stĺpcov v tabuľkách). |
+| 0.67 | **Heslo databázy** namiesto dlhého technického kľúča (min. 8 znakov, aspoň jedno písmeno, číslica a špeciálny znak; podmienky sa vyhodnocujú priamo v okne). Import z Excelu kontroluje všetky hárky naraz a uvádza nájdenú chybnú hodnotu; náhľad importu sa dá uložiť do textového súboru. Import `.mdb` kontroluje číselné hodnoty a priraďuje stĺpce podľa názvov (aj pri inom poradí stĺpcov v tabuľkách). |
 | 0.68 | Podnety testera: zmrazený stĺpec trupového čísla vo Fleet overview, výraznejšie označená platná hodnota Hoist events, stránka SAF / AWR premenovaná na SOF / AMAM / ASAM. |
 | 0.69 | **PMD:** zrušený stĺpec „PMD Next date“, čas je povinný, stĺpce Technician 1 / Technician 2, výber technika v okne Add, oznam s vypočítanou platnosťou (Valid until). |
 | 0.70–0.71 | **Planned inspections:** tabuľky prehliadok podľa dátumu a podľa hodín zlúčené do jednej tabuľky s filtrom (All / Hours / Days / Combi), usporiadanie podľa karty Rem.Pot (jeden riadok = jeden limit, zostatok v jednom stĺpci). |
@@ -125,7 +124,7 @@ Roly a ich oprávnenia sú uložené v databáze a spravuje ich administrátor v
 | 0.86 | Administrátorská rola je len jedna – `admin`. |
 | 0.87 | Zmena oprávnení roly sa prejaví bez odhlásenia (bočný zoznam a obrazovky sa obnovia). |
 | 0.88–0.89 | **Toast hlásenia** vpravo dole: Information (zelené, 5 s), Warning (žlté, 8 s), Error (červené, do zatvorenia); po uložení súboru toast s tlačidlom Open file namiesto informačného okna. Otázky a chyby zastavujúce akciu ostávajú ako okná. |
-| 0.90 | **Heslo namiesto PIN-u:** aspoň 6 znakov, písmeno aj číslica, iné ako user name; reset hesla = prvé prihlásenie heslom rovnakým ako user name a povinná zmena; user name sa píše a ukladá veľkými písmenami. Po aktualizácii (aj po importe pôvodnej `.mdb`) majú všetci používatelia resetované heslo. |
+| 0.90 | **Heslo namiesto PIN-u:** aspoň 6 znakov, písmeno aj číslica, iné ako user name; reset hesla = prvé prihlásenie heslom rovnakým ako user name a povinná zmena; user name sa píše a ukladá veľkými písmenami. Po aktualizácii (aj po importe `.mdb`) majú všetci používatelia resetované heslo. |
 | 0.90.6–0.91 | Opravy z bezpečnostného auditu kódu: zo zdieľaného disku sa pri šifrovanej databáze prijme len šifrovaná kópia so správnym kľúčom; **dočasné náhodné heslo** pre nového používateľa a po Reset password (administrátor ho uvidí raz); opätovné overenie hesla pred zobrazením kľúča a zmenou hesla databázy. |
 | 0.92–0.93 | Oprávnenia na obrazovky (Add / Edit / Remove) kontrolované aj v dátovej vrstve, nielen skrytím tlačidiel; **ochrana proti vráteniu staršej kópie databázy** na zdieľaný disk (staršia kópia sa neprevezme a aktuálna sa zapíše znova); ak sa oprávnenia nedajú načítať, prístup má len admin; najmenšia veľkosť okien podľa veľkosti písma. |
 | 0.94 | Uzavretie staršieho auditu kódu: **audit log ukladá pôvodnú aj novú hodnotu** (pri odstránení obsah záznamu) a zobrazuje **miestny čas**; záznamy archivovaného lietadla sa nedajú meniť; Journal pri otvorení nič nezapisuje; opravené prihlásenie používateľov s diakritikou v mene po aktualizácii na 0.90; vnútorné rozdelenie importu `.mdb` na menšie časti. |
